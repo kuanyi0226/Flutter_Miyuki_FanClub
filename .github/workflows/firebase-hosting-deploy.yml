@@ -30,7 +30,9 @@ jobs:
         run: flutter build web --release
 
       - name: Verify bounded image decoding and cache reuse
-        run: flutter test test/bounded_network_image_test.dart
+        run: |
+          flutter test test/bounded_network_image_test.dart
+          flutter test --platform chrome test/bounded_network_image_test.dart
 
       - name: Deploy live Firebase Hosting sites
         uses: FirebaseExtended/action-hosting-deploy@v0
