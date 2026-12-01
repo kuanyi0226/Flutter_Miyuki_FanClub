@@ -1,6 +1,7 @@
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'BoundedNetworkImage.dart';
 
 class ClubCachedImage extends StatelessWidget {
   const ClubCachedImage({
@@ -37,20 +38,22 @@ class ClubCachedImage extends StatelessWidget {
           final logicalWidth = constraints.hasBoundedWidth
               ? constraints.maxWidth
               : 480.0;
-          final targetWidth = cacheWidth ??
+          final targetWidth =
+              cacheWidth ??
               (logicalWidth * MediaQuery.devicePixelRatioOf(context))
                   .ceil()
                   .clamp(64, 720)
                   .toInt();
-          return Image.network(
-            url,
+          // Bucket sizes to share thumbnails across small layout changes.
+          final bucket = ((targetWidth + 63) ~/ 64) * 64;
+          return Image(
+            image: BoundedNetworkImage(url, bucket),
             key: ValueKey(url),
             fit: fit,
-            cacheWidth: targetWidth,
             filterQuality: FilterQuality.low,
             gaplessPlayback: false,
-            loadingBuilder: (_, child, progress) =>
-                progress == null ? child : loading,
+            frameBuilder: (_, child, frame, synchronous) =>
+                synchronous || frame != null ? child : loading,
             errorBuilder: (_, __, ___) => failed,
           );
         },

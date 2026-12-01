@@ -208,17 +208,23 @@ class WebHomeDashboard extends StatelessWidget {
                         ? Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Expanded(flex: 3, child: primary),
+                              Expanded(
+                                flex: 3,
+                                child: RepaintBoundary(child: primary),
+                              ),
                               const SizedBox(width: 24),
-                              Expanded(flex: 2, child: board),
+                              Expanded(
+                                flex: 2,
+                                child: RepaintBoundary(child: board),
+                              ),
                             ],
                           )
                         : Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              primary,
+                              RepaintBoundary(child: primary),
                               const SizedBox(height: 24),
-                              board,
+                              RepaintBoundary(child: board),
                             ],
                           ),
                   ),

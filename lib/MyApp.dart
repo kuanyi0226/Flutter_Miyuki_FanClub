@@ -21,6 +21,7 @@ class MyApp extends StatelessWidget {
     return StreamProvider<InternetConnectionStatus>(
       initialData: InternetConnectionStatus.connected,
       create: (_) {
+        if (kIsWeb) return Stream.value(InternetConnectionStatus.connected);
         return InternetConnectionChecker().onStatusChange;
       },
       child: MaterialApp(

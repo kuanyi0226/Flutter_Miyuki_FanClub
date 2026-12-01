@@ -67,32 +67,11 @@
       #home-snow span { animation-play-state: paused; }
     }
   </style>
-  <script src="flutter.js" defer></script>
 </head>
 <body>
   <div id="flutter-app"></div>
   <div id="home-snow" aria-hidden="true" hidden></div>
-  <script src="home-snow.js?v=20261127-home-3"></script>
-  <script>
-    window.addEventListener('load', () => {
-      const loader = _flutter.loader;
-      const config = { hostElement: document.getElementById('flutter-app') };
-      const onEntrypointLoaded = async (engineInitializer) => {
-        const appRunner = await engineInitializer.initializeEngine(config);
-        await appRunner.runApp();
-        document.getElementById('splash')?.remove();
-      };
-
-      // Older Flutter builds expose only loadEntrypoint.
-      if (loader.load && _flutter.buildConfig) {
-        loader.load({ config, onEntrypointLoaded });
-      } else {
-        loader.loadEntrypoint({
-          entrypointUrl: 'main.dart.js?v=20261127-home-4',
-          onEntrypointLoaded,
-        });
-      }
-    });
-  </script>
+  <script src="home-snow.js?v=20261202"></script>
+  <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

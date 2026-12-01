@@ -48,10 +48,10 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
 
   @override
   void dispose() {
-    super.dispose();
     _scrollController.dispose();
     _text_controller1.dispose();
-    countdownTimer!.cancel();
+    countdownTimer?.cancel();
+    super.dispose();
   }
 
   void _loadStream() {

@@ -22,7 +22,7 @@ class _PromoCarouselWidgetState extends State<PromoCarouselWidget> {
           .snapshots();
   final PageController _pageController = PageController(
     initialPage: 25200,
-    viewportFraction: 0.6,
+    viewportFraction: kIsWeb ? 1.0 : 0.6,
   );
   Timer? _carouselTimer;
   int _currentPage = 25200;
@@ -107,6 +107,7 @@ class _PromoCarouselWidgetState extends State<PromoCarouselWidget> {
                   return AnimatedBuilder(
                     animation: _pageController,
                     builder: (context, child) {
+                      if (kIsWeb) return RepaintBoundary(child: child!);
                       final page =
                           _pageController.hasClients &&
                               _pageController.position.haveDimensions
@@ -140,13 +141,15 @@ class _PromoCarouselWidgetState extends State<PromoCarouselWidget> {
                         decoration: BoxDecoration(
                           color: Colors.black87, // background color
                           borderRadius: BorderRadius.circular(12),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Colors.black26,
-                              blurRadius: 4,
-                              offset: Offset(0, 2),
-                            ),
-                          ],
+                          boxShadow: kIsWeb
+                              ? const []
+                              : const [
+                                  BoxShadow(
+                                    color: Colors.black26,
+                                    blurRadius: 4,
+                                    offset: Offset(0, 2),
+                                  ),
+                                ],
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(12),
