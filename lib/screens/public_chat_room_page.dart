@@ -259,7 +259,6 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
         }
         final room = ChatroomService();
         final messageId = await room.createMessage(
-          sender_email: InitData.miyukiUser.email!,
           text: asking ? '@Yuki $question' : draft,
           senderImgUrl: (InitData.miyukiUser.imgUrl != null)
               ? InitData.miyukiUser.imgUrl!
@@ -372,7 +371,6 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
                                         listen: false) ==
                                     InternetConnectionStatus.connected) {
                               await ChatroomService().createMessage(
-                                sender_email: InitData.miyukiUser.email!,
                                 text: '###song_name###' + _chosenSong,
                                 senderImgUrl:
                                     (InitData.miyukiUser.imgUrl != null)
@@ -688,7 +686,7 @@ Widget buildMessage(ChatMessage message, BuildContext context) {
   } else {
     messageName = message.senderName!;
   }
-  bool isMe = message.sender_email == InitData.miyukiUser.email;
+  bool isMe = message.sender_uid == InitData.miyukiUser.uid;
 
   return Container(
     margin: EdgeInsets.only(top: 10),

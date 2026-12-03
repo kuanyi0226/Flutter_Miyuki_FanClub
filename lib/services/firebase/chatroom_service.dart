@@ -67,7 +67,6 @@ class ChatroomService {
 
   // create data
   Future<String> createMessage({
-    required String sender_email,
     required String text,
     required String senderName,
     required String? senderImgUrl,
@@ -91,7 +90,7 @@ class ChatroomService {
 
     final message = ChatMessage(
       text: text,
-      sender_email: InitData.miyukiUser.email!,
+      sender_uid: InitData.miyukiUser.uid!,
       senderName: senderName,
       senderImgUrl: senderImgUrl,
       sentTime: DateTime(
