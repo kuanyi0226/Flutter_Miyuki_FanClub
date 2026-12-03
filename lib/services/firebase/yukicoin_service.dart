@@ -4,18 +4,18 @@ import 'package:project5_miyuki/materials/InitData.dart';
 class YukicoinService {
   //add coins
   static Future addCoins(int amount) async {
-    int currCoins = InitData.miyukiUser.coin!;
-    String curr_email = InitData.miyukiUser.email!;
-    int newCoins;
+    String? curr_email = InitData.miyukiUser.email;
 
-    if (currCoins != null && amount != 0 && curr_email != null) {
-      newCoins = currCoins + amount;
+    if (InitData.miyukiUser.coin != null && amount != 0 && curr_email != null) {
       try {
-        InitData.miyukiUser.coin = newCoins;
-        await FirebaseFirestore.instance
-            .collection('miyukiusers')
-            .doc(curr_email)
-            .update({'coin': newCoins});
+        // 用 increment 而不是寫回快取的餘額，避免蓋掉 Yuki Worker 在伺服器端扣的 Coin。
+        final doc =
+            FirebaseFirestore.instance.collection('miyukiusers').doc(curr_email);
+        await doc.update({'coin': FieldValue.increment(amount)});
+        final latest = await doc.get();
+        InitData.miyukiUser.coin =
+            (latest.data()?['coin'] as num?)?.toInt() ??
+                InitData.miyukiUser.coin! + amount;
       } catch (e) {}
 
       print('current yuki coins: \$' + InitData.miyukiUser.coin.toString());

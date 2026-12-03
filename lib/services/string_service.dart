@@ -1,4 +1,81 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart';
+
 class StringService {
+  static final Set<int> _warmedRunes = {};
+
+  /// 網頁版的中日文字型是 Flutter 遇到新字才臨時下載，捲動中下載會卡頓；
+  /// 資料一載入就先把會用到的字排版一次，讓字型提前下載好。
+  static void warmWebFonts(Iterable<String?> texts) {
+    if (!kIsWeb) return;
+    final chars = StringBuffer();
+    for (final text in texts) {
+      for (final rune in (text ?? '').runes) {
+        if (rune > 0x7F && _warmedRunes.add(rune)) chars.writeCharCode(rune);
+      }
+    }
+    if (chars.isEmpty) return;
+    (ui.ParagraphBuilder(ui.ParagraphStyle())..addText(chars.toString()))
+        .build()
+        .layout(const ui.ParagraphConstraints(width: 4000));
+  }
+
+  /// Return original Firestore IDs from the song list already loaded at login.
+  static List<String> matchYukiSongIds(
+    String question,
+    Iterable<String> songs,
+  ) {
+    const aliases = {
+      '銀の龍の背に乗って': ['銀龍の背に乗って', '騎在銀龍的背上', '銀龍'],
+      '地上の星': ['地上的星'],
+      '空と君のあいだに': ['天空與你之間', '天空和你之間'],
+      '糸': ['いと'],
+    };
+    // Keep spaces in the searchable form so short Latin titles cannot match
+    // inside ordinary words. Normalize underscores as title separators.
+    String searchForm(String text) => katakanaToHiragana(
+      fullwidthToHalfwidth(dashToSpace(text.toLowerCase())),
+    ).replaceAll(RegExp(r'\s+'), ' ').trim();
+
+    final prompt = searchForm(question);
+    final matches = <({String id, int start, int end})>[];
+    for (final id in songs) {
+      for (final title in [id, ...(aliases[id] ?? const <String>[])]) {
+        final key = searchForm(title);
+        if (key.isEmpty) continue;
+        final escaped = RegExp.escape(key);
+        final pattern = RegExp(
+          key.runes.length == 1
+              ? '^$escaped\$|[「『《〈【"“]$escaped[」』》〉】"”]|'
+                    '^$escaped(?=の|を|は|が|について|的|怎麼|何時|？|\\?)'
+              : (RegExp(r'[a-z0-9]').hasMatch(key[0]) ? r'\b' : '') +
+                    escaped +
+                    (RegExp(r'[a-z0-9]').hasMatch(key[key.length - 1])
+                        ? r'\b'
+                        : ''),
+        );
+        for (final match in pattern.allMatches(prompt)) {
+          matches.add((id: id, start: match.start, end: match.end));
+        }
+      }
+    }
+    matches.sort((a, b) => (b.end - b.start).compareTo(a.end - a.start));
+    final selected = <({String id, int start, int end})>[];
+    final ids = <String>{};
+    for (final match in matches) {
+      if (selected.any(
+        (other) => other.start < match.end && match.start < other.end,
+      )) {
+        continue;
+      }
+      selected.add(match);
+      ids.add(match.id);
+      if (ids.length == 2) break;
+    }
+    return ids.toList();
+  }
+
   //judge the matched song in searching system
   static bool judgeSearchSongMatched(String query, String song) {
     bool matched = false;

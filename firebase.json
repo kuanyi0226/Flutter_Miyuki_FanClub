@@ -12,7 +12,7 @@
             "rewrites":[{"source":"**","destination":"/index.html"}]
         },  
         {
-            "site":"miyuki-b1c80",
+            "target":"app",
             "public":"build/web",
             "headers":[
                 {"source":"/","headers":[{"key":"Cache-Control","value":"no-cache"}]},

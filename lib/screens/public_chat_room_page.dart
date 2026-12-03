@@ -15,6 +15,7 @@ import '../materials/colors.dart';
 import '../materials/web_theme.dart';
 import '../widgets/web_page_shell.dart';
 import '../widgets/ClubCachedImage.dart';
+import '../services/string_service.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 
 class PublicChatRoomPage extends StatefulWidget {
@@ -33,6 +34,16 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
   String _chosenSong = '';
   bool _isBottom = true;
   int _messageLimit = 20;
+  final _composerFocus = FocusNode();
+  bool _showYukiOption = false;
+  bool _askMode = false;
+  bool _writingQuestion = false;
+  bool _waitingForYuki = false;
+
+  bool get _canAskYuki =>
+      kIsWeb &&
+      ChatroomService.askYukiUrl.isNotEmpty &&
+      InitData.miyukiUser.vip == true;
 
   bool isCountdownActive = false;
   int countdownSeconds = 10;
@@ -50,8 +61,129 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
   void dispose() {
     _scrollController.dispose();
     _text_controller1.dispose();
+    _composerFocus.dispose();
     countdownTimer?.cancel();
     super.dispose();
+  }
+
+  // 點輸入框時（含關掉鍵盤後再打開）捲到最新訊息，讓輸入框和最後幾則訊息都留在鍵盤上方。
+  void _keepComposerVisible() {
+    Future.delayed(const Duration(milliseconds: 350), () {
+      if (!mounted || !_scrollController.hasClients) return;
+      if (_scrollController.offset < 200) {
+        _scrollController.animateTo(0,
+            duration: const Duration(milliseconds: 200), curve: Curves.easeOut);
+      }
+    });
+  }
+
+  void _onComposerChanged(String text) {
+    final show = _canAskYuki &&
+        !_askMode &&
+        RegExp(r'(?:^|\s)@(?:y(?:u(?:k(?:i)?)?)?)?$', caseSensitive: false)
+            .hasMatch(text);
+    if (show != _showYukiOption) setState(() => _showYukiOption = show);
+  }
+
+  void _selectYuki() {
+    final draft = _text_controller1.text
+        .replaceFirst(RegExp(r'@[a-z]*$', caseSensitive: false), '')
+        .trimRight();
+    _text_controller1.value = TextEditingValue(
+      text: draft,
+      selection: TextSelection.collapsed(offset: draft.length),
+    );
+    setState(() {
+      _showYukiOption = false;
+      _askMode = true;
+    });
+    _composerFocus.requestFocus();
+  }
+
+  /// 回傳 null 表示不送出；true 表示使用者已同意花 1 枚 Yuki Coin。
+  Future<bool?> _checkYukiQuota() async {
+    final YukiQuota quota;
+    try {
+      quota = await ChatroomService().fetchYukiQuota();
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(error is FormatException
+              ? error.message.toString()
+              : '暫時無法確認提問額度，請稍後再試。'),
+        ));
+      }
+      return null;
+    }
+    if (!mounted) return null;
+    String? notice;
+    if (quota.siteFull) {
+      notice = 'Yuki 今天全站已回答 ${quota.siteLimit} 次，已達上限，請明天再來問。';
+    } else if (quota.userFull) {
+      notice = '你今天已詢問 ${quota.userLimit} 次，已達每日上限，請明天再來問。';
+    } else if (quota.needsCoin && quota.coin < 1) {
+      notice = '今天的 ${quota.free} 次免費提問已用完，Yuki Coin 餘額不足。';
+    }
+    if (notice != null) {
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('提問已達上限'),
+          content: Text(notice!),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('知道了'),
+            ),
+          ],
+        ),
+      );
+      return null;
+    }
+    if (!quota.needsCoin) return false;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('花費 Yuki Coin'),
+        content: Text(
+          '今天的 ${quota.free} 次免費提問已用完。\n'
+          '這次提問會花費 1 枚 Yuki Coin（目前 ${quota.coin} 枚），'
+          '今天還可以再問 ${quota.userLimit - quota.used} 次。\n確定要送出嗎？',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('取消'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('花費 1 枚並送出'),
+          ),
+        ],
+      ),
+    );
+    return confirmed == true ? true : null;
+  }
+
+  Future<void> _waitForYuki(
+    ChatroomService room,
+    String messageId,
+    String question,
+    bool confirmCoin,
+  ) async {
+    try {
+      await room.askYuki(messageId, question, confirmCoin: confirmCoin);
+    } catch (error) {
+      if (!mounted) return;
+      final message = error is FormatException
+          ? error.message.toString()
+          : '提問已發送，但 Yuki 暫時無法回覆。';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message)),
+      );
+    } finally {
+      if (mounted) setState(() => _waitingForYuki = false);
+    }
   }
 
   void _loadStream() {
@@ -104,10 +236,31 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
             InternetConnectionStatus.connected) {
       try {
         //send message
-        final text = _text_controller1.text;
-        await ChatroomService().createMessage(
+        if (_askMode && !_canAskYuki) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Yuki 詢問模式暫時無法使用，請重新整理後再試。'),
+            ),
+          );
+          return;
+        }
+        final asking = _askMode;
+        if (_writingQuestion || (asking && _waitingForYuki)) return;
+        final draft = _text_controller1.text;
+        final question = draft.trim();
+        if (asking && question.isEmpty) return;
+        if (asking) setState(() => _writingQuestion = true);
+        // 提問前先查今日額度：超過上限就提示，需要花 Yuki Coin 時先確認。
+        var confirmCoin = false;
+        if (asking) {
+          final allowed = await _checkYukiQuota();
+          if (allowed == null) return;
+          confirmCoin = allowed;
+        }
+        final room = ChatroomService();
+        final messageId = await room.createMessage(
           sender_email: InitData.miyukiUser.email!,
-          text: text,
+          text: asking ? '@Yuki $question' : draft,
           senderImgUrl: (InitData.miyukiUser.imgUrl != null)
               ? InitData.miyukiUser.imgUrl!
               : '',
@@ -115,7 +268,25 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
               ? InitData.miyukiUser.name!
               : '❆ ${InitData.miyukiUser.name}',
         );
+        if (!mounted) {
+          if (asking) {
+            unawaited(_waitForYuki(room, messageId, question, confirmCoin));
+          }
+          return;
+        }
         _text_controller1.text = '';
+        if (asking || _showYukiOption) {
+          setState(() {
+            _showYukiOption = false;
+            if (asking) {
+              _askMode = false;
+              _waitingForYuki = true;
+            }
+          });
+        }
+        if (asking) {
+          unawaited(_waitForYuki(room, messageId, question, confirmCoin));
+        }
 
         if (!kIsWeb) FocusScope.of(context).unfocus();
         _startCountdown();
@@ -128,7 +299,16 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
           );
         }
       } catch (e) {
+        if (mounted && _writingQuestion) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('提問未送出，請稍後再試。')),
+          );
+        }
         print(e.toString());
+      } finally {
+        if (mounted && _writingQuestion) {
+          setState(() => _writingQuestion = false);
+        }
       }
     } else {
       snackBarString = AppLocalizations.of(context)!.no_wifi;
@@ -236,6 +416,7 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
   Widget build(BuildContext context) {
     return Scaffold(
       key: _scaffoldKey,
+      resizeToAvoidBottomInset: true,
       //App Bar
       appBar: AppBar(
         title: Text('パブリックチャット\nPublic Chat Room'),
@@ -247,149 +428,219 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
           child: Container(
             padding: EdgeInsets.all(10),
             child: Column(
-            //messages & textfield
-            children: [
-              SizedBox(height: 10),
-              Expanded(
-                child: StreamBuilder<List<ChatMessage>>(
-                  stream: _firebaseStream,
-                  builder: (context, snapshot) {
-                    if (snapshot.hasError) {
-                      return const Text('Something went wrong!');
-                    } else if (snapshot.hasData) {
-                      final messages = snapshot.data!;
-                      print("Message Amount: ${messages.length}");
+              //messages & textfield
+              children: [
+                SizedBox(height: 10),
+                Expanded(
+                  child: StreamBuilder<List<ChatMessage>>(
+                    stream: _firebaseStream,
+                    builder: (context, snapshot) {
+                      if (snapshot.hasError) {
+                        return const Text('Something went wrong!');
+                      } else if (snapshot.hasData) {
+                        final messages = snapshot.data!;
+                        StringService.warmWebFonts(
+                            messages.expand((m) => [m.text, m.senderName]));
 
-                      return NotificationListener<ScrollNotification>(
-                        onNotification: (ScrollNotification notification) {
-                          final metrics = notification.metrics;
+                        return NotificationListener<ScrollNotification>(
+                          onNotification: (ScrollNotification notification) {
+                            final metrics = notification.metrics;
 
-                          // Update the FAB visibility state
-                          WidgetsBinding.instance.addPostFrameCallback((_) {
-                            setState(() {
-                              // In a reversed ListView, pixels == 0 is the bottom of the screen.
-                              // If the user scrolls up by more than 200 pixels, show the button.
-                              if (metrics.pixels > 200) {
-                                _isBottom = false;
-                              } else {
-                                _isBottom = true;
-                              }
-                            });
-                          });
+                            // In a reversed ListView, pixels == 0 is the bottom of the screen.
+                            // 只在狀態改變時才 setState，避免捲動時每一幀重建整頁。
+                            final isBottom = metrics.pixels <= 200;
+                            if (isBottom != _isBottom) {
+                              WidgetsBinding.instance.addPostFrameCallback((_) {
+                                if (mounted && _isBottom != isBottom) {
+                                  setState(() => _isBottom = isBottom);
+                                }
+                              });
+                            }
 
-                          // Trigger loading more messages when reaching the top
-                          // (which is maxScrollExtent in a reversed list)
-                          if (notification is ScrollEndNotification &&
-                              metrics.pixels >= metrics.maxScrollExtent - 50) {
-                            _loadMoreMessages();
-                          }
+                            // Trigger loading more messages when reaching the top
+                            // (which is maxScrollExtent in a reversed list)
+                            // 已載入全部訊息時不再加大查詢，避免重複讀取。
+                            if (notification is ScrollEndNotification &&
+                                metrics.pixels >=
+                                    metrics.maxScrollExtent - 50 &&
+                                messages.length >= _messageLimit) {
+                              _loadMoreMessages();
+                            }
 
-                          return false;
-                        },
-                        child: ListView(
-                          controller: _scrollController,
-                          reverse:
-                              true, // This forces the newest message to the bottom
-                          children: messages
-                              .map((message) => buildMessage(message, context))
-                              .toList(),
+                            return false;
+                          },
+                          child: ListView.builder(
+                            controller: _scrollController,
+                            reverse:
+                                true, // This forces the newest message to the bottom
+                            itemCount: messages.length,
+                            itemBuilder: (context, index) =>
+                                buildMessage(messages[index], context),
+                          ),
+                        );
+                      } else {
+                        return const Center(
+                          child: CircularProgressIndicator(),
+                        );
+                      }
+                    },
+                  ),
+                ),
+                if (_showYukiOption && !_waitingForYuki)
+                  Padding(
+                    padding:
+                        const EdgeInsets.only(left: 66, right: 8, bottom: 6),
+                    child: SizedBox(
+                      width: double.infinity,
+                      height: 46,
+                      child: OutlinedButton(
+                        onPressed: _selectYuki,
+                        style: OutlinedButton.styleFrom(
+                          alignment: Alignment.centerLeft,
+                          foregroundColor: Colors.white,
+                          backgroundColor: yukiWebSurfaceHigh,
+                          side: const BorderSide(color: yukiWebBorder),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
                         ),
-                      );
-                    } else {
-                      return const Center(
-                        child: CircularProgressIndicator(),
-                      );
-                    }
-                  },
-                ),
-              ),
-              //textfield
-              Container(
-                padding: kIsWeb
-                    ? const EdgeInsets.all(8)
-                    : const EdgeInsets.symmetric(horizontal: 20),
-                height: kIsWeb ? 72 : 80,
-                decoration: BoxDecoration(
-                  color: kIsWeb ? yukiWebSurface : theme_dark,
-                  borderRadius:
-                      kIsWeb ? BorderRadius.circular(16) : null,
-                  border: kIsWeb
-                      ? Border.all(color: yukiWebBorder)
-                      : null,
-                ),
-                child: Row(
-                  children: [
-                    IconButton(
-                      icon: Icon(
-                        Icons.library_music,
-                        color: kIsWeb ? yukiWebAccent : theme_purple,
+                        child: const Text(
+                          '問問Yuki',
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
                       ),
-                      onPressed: _shareSong,
                     ),
-                    SizedBox(
-                      width: 10,
-                    ),
-                    Expanded(
-                      child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: 14),
-                        height: 50,
-                        decoration: BoxDecoration(
-                          color: kIsWeb
-                              ? yukiWebSurfaceHigh
-                              : Colors.grey[200],
-                          borderRadius:
-                              BorderRadius.circular(kIsWeb ? 14 : 30),
-                          border: kIsWeb
-                              ? Border.all(color: yukiWebBorder)
-                              : null,
+                  ),
+                if (_waitingForYuki)
+                  Padding(
+                    padding:
+                        const EdgeInsets.only(left: 66, right: 8, bottom: 4),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          'Yuki 正在查詢資料中…',
+                          style: TextStyle(color: yukiWebMuted),
                         ),
-                        child: Row(
-                          children: [
-                            SizedBox(
-                              width: 10,
-                            ),
-                            Expanded(
-                              child: TextField(
+                      ),
+                    ),
+                  ),
+                //textfield（仿主流通訊軟體：輸入框隨內容長高，「問問Yuki」標籤放在輸入框上方）
+                Container(
+                  padding: kIsWeb
+                      ? const EdgeInsets.fromLTRB(4, 6, 4, 6)
+                      : const EdgeInsets.fromLTRB(12, 8, 12, 8),
+                  decoration: BoxDecoration(
+                    color: kIsWeb ? yukiWebSurface : theme_dark,
+                    borderRadius: kIsWeb ? BorderRadius.circular(16) : null,
+                    border: kIsWeb ? Border.all(color: yukiWebBorder) : null,
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      IconButton(
+                        icon: Icon(
+                          Icons.library_music,
+                          color: kIsWeb ? yukiWebAccent : theme_purple,
+                        ),
+                        onPressed: _shareSong,
+                      ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
+                          constraints: const BoxConstraints(minHeight: 44),
+                          decoration: BoxDecoration(
+                            color:
+                                kIsWeb ? yukiWebSurfaceHigh : Colors.grey[200],
+                            borderRadius: BorderRadius.circular(22),
+                            border: kIsWeb
+                                ? Border.all(color: yukiWebBorder)
+                                : null,
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (_askMode)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 6),
+                                  child: InputChip(
+                                    label: const Text('問問Yuki'),
+                                    labelStyle: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 13,
+                                    ),
+                                    visualDensity: VisualDensity.compact,
+                                    materialTapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                    backgroundColor: yukiWebSurface,
+                                    side:
+                                        const BorderSide(color: yukiWebAccent),
+                                    deleteIconColor: yukiWebMuted,
+                                    deleteButtonTooltipMessage: '取消詢問模式',
+                                    onDeleted: _writingQuestion
+                                        ? null
+                                        : () =>
+                                            setState(() => _askMode = false),
+                                  ),
+                                ),
+                              TextField(
                                 inputFormatters: [
                                   LengthLimitingTextInputFormatter(100)
                                 ],
                                 controller: _text_controller1,
+                                focusNode: _composerFocus,
+                                onChanged:
+                                    _canAskYuki ? _onComposerChanged : null,
+                                onTap: _keepComposerVisible,
                                 style: TextStyle(
                                   color: kIsWeb ? Colors.white : theme_dark,
+                                  fontSize: 16,
+                                  height: 1.35,
                                 ),
                                 cursorColor:
                                     kIsWeb ? yukiWebAccent : theme_purple,
-                                maxLines: null,
+                                keyboardType: TextInputType.multiline,
+                                minLines: 1,
+                                maxLines: 5,
                                 maxLength: 500,
                                 decoration: InputDecoration(
                                   counterText: "",
                                   filled: false,
+                                  isDense: true,
+                                  contentPadding:
+                                      const EdgeInsets.symmetric(vertical: 8),
                                   border: InputBorder.none,
                                   enabledBorder: InputBorder.none,
                                   focusedBorder: InputBorder.none,
-                                  hintText:
-                                      AppLocalizations.of(context)!.type_here,
-                                  hintStyle: TextStyle(color: Colors.grey[500]),
+                                  hintText: _askMode
+                                      ? '輸入想問的問題…'
+                                      : AppLocalizations.of(context)!
+                                          .type_here,
+                                  hintStyle:
+                                      TextStyle(color: Colors.grey[500]),
                                 ),
                               ),
-                            ),
-                            IconButton(
-                              onPressed: () {
-                                if (_text_controller1.text.isNotEmpty) {
-                                  _sentMessage();
-                                }
-                              },
-                              icon: Icon(Icons.send),
-                              color: kIsWeb ? yukiWebAccent : theme_purple,
-                            )
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                      IconButton(
+                        onPressed: () {
+                          if (_text_controller1.text.isNotEmpty) {
+                            _sentMessage();
+                          }
+                        },
+                        icon: Icon(Icons.send),
+                        color: kIsWeb ? yukiWebAccent : theme_purple,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
             ),
           ),
         ),

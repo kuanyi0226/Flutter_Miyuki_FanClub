@@ -1,0 +1,286 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get language => 'English';
+
+  @override
+  String get yakai => 'Yakai';
+
+  @override
+  String get concert => 'Concert';
+
+  @override
+  String get chat_room => 'Chat\nRoom';
+
+  @override
+  String get yuki_world => 'Yuki\nWorld';
+
+  @override
+  String get message_board => 'Message Board(type here...)';
+
+  @override
+  String get home_announcements => 'Announcements';
+
+  @override
+  String get home_message_board => 'Message Board';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get forgot_password => 'Forgot Password';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get login => 'Login';
+
+  @override
+  String get or => 'Or';
+
+  @override
+  String get not_a_member => 'Not a member?';
+
+  @override
+  String get sign_up => 'Sign Up';
+
+  @override
+  String get user_name => 'User Name(Nickname)';
+
+  @override
+  String get password_type_again => 'Type the password again';
+
+  @override
+  String get already_have_account => 'Already have an account?';
+
+  @override
+  String get sign_up_warning =>
+      'If you have any concerns about personal info,\nplease use fake info';
+
+  @override
+  String get type_username => 'Please type your username';
+
+  @override
+  String get password_length_error => 'Passwords has to be at least 6 letters';
+
+  @override
+  String get password_not_match => 'Passwords don\'t match!';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get lives => 'Lives';
+
+  @override
+  String get lyrics => 'Lyrics';
+
+  @override
+  String get comment => 'Comment';
+
+  @override
+  String get message_board_confirm => 'Sure To Send Message\nto channel';
+
+  @override
+  String get money_not_enough => 'Your Yuki Coin is not enough';
+
+  @override
+  String get no_wifi => 'No Wifi Connection';
+
+  @override
+  String get send => 'send';
+
+  @override
+  String get cancel => 'cancel';
+
+  @override
+  String get share => 'share';
+
+  @override
+  String get share_song => 'share a song';
+
+  @override
+  String get choose_song => 'choose a song from the list';
+
+  @override
+  String get song_name => 'Song Name';
+
+  @override
+  String get type_here => 'type here...';
+
+  @override
+  String get comment_thank => 'Thanks for your comment~';
+
+  @override
+  String get comment_length_error => 'Please enter at least 15 letters';
+
+  @override
+  String get comment_delete => 'Delete this comment';
+
+  @override
+  String get comment_deleted => 'This comment has been deleted';
+
+  @override
+  String get comment_delete_confirm => 'Sure to delete this comment?';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get comment_report => 'Report This Comment';
+
+  @override
+  String get comment_received => 'We have Received your report!';
+
+  @override
+  String get report => 'Report';
+
+  @override
+  String get more_info_support => 'More Info & Support';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get about_app => 'About This App';
+
+  @override
+  String get check_update => 'Check Update';
+
+  @override
+  String get privacy_policy => 'Privacy Policy';
+
+  @override
+  String get copyright => 'Copyright';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get yuki_coin => 'Yuki Coin';
+
+  @override
+  String get sign_out => 'Sign Out';
+
+  @override
+  String get sign_out_confirm => 'Sure To Sign Out?';
+
+  @override
+  String get mirage_hotel => 'Mirage Hotel';
+
+  @override
+  String get yuki_store => 'Yuki Store';
+
+  @override
+  String get garment => 'Garment';
+
+  @override
+  String get garment_info =>
+      'You can put on a garment in \"Yuki World\", changing your current garment to another if you have already purchased it.(You can only pay by \"Yuki Coin\")';
+
+  @override
+  String get garment_change => 'Change the current garment to:';
+
+  @override
+  String get garment_put_on_already => 'You have already put on this garment.';
+
+  @override
+  String get garment_changed => 'Successfully changed your current garment!';
+
+  @override
+  String get purchased => 'purchased';
+
+  @override
+  String get purchase_confirm => 'Sure to purchase?';
+
+  @override
+  String get price => 'Price(Yuki Coin)';
+
+  @override
+  String get remaining_yukicoin => 'Remaining Yuki Coin';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get current_garment => 'Current Garment';
+
+  @override
+  String get daily_check_in => 'Daily Check-in';
+
+  @override
+  String get daily_check_in_success => 'Successfully checked in today!';
+
+  @override
+  String get daily_check_in_fail => 'You have already checked in today';
+
+  @override
+  String get daily_check_in_tomorrow =>
+      'You can check in again tomorrow and get yuki coin.';
+
+  @override
+  String get username_edit => 'Edit Username';
+
+  @override
+  String get username_edit_error =>
+      'Please type your name, and it should be 1~17 letters.';
+
+  @override
+  String get new_username => 'New Username';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get user_type => 'User Type';
+
+  @override
+  String get password_reset => 'Reset Password';
+
+  @override
+  String get password_reset_info =>
+      'Enter Your Email\nwe will sent you a password reset link';
+
+  @override
+  String get password_reset_sent =>
+      'Password Reset Link Sent!\nPlease Check Your Email.';
+
+  @override
+  String get password_reset_fail => 'Please type the correct Email';
+
+  @override
+  String get check_in_days => 'Check-in Days';
+
+  @override
+  String get user_not_found => 'User Not Found';
+
+  @override
+  String get invalid_email => 'Invalid Email';
+
+  @override
+  String get channel_error => 'Something wrong happened';
+
+  @override
+  String get wrong_password => 'Wrong Password';
+
+  @override
+  String get email_already_in_use => 'Email Already In Use';
+
+  @override
+  String get rate => 'Rate';
+
+  @override
+  String get rated => 'You have rated';
+}

@@ -1,8 +1,6 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
-import 'package:project5_miyuki/materials/InitData.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 import '../../services/firebase/auth_service.dart';
 
@@ -168,36 +166,20 @@ class _RegisterPageState extends State<RegisterPage> {
             SquareTile(
               imagePath: 'assets/images/google_icon.png',
               onTap: () async {
-                AuthService().signInWithGoogle();
                 try {
-                  await Future.delayed(Duration(seconds: 3));
-                  final user = await FirebaseAuth.instance.currentUser!;
-                  var userInfo = await FirebaseFirestore.instance
-                      .collection('miyukiusers')
-                      .doc(user.email)
-                      .get();
-                  if (userInfo.exists == false) {
-                    InitData.miyukiUser.coin = 1023;
-                    await MiyukiUser.createUser(
-                        name: 'No Name', email: user.email!);
-                    InitData.miyukiUser = await MiyukiUser.readUser(
-                        FirebaseAuth.instance.currentUser!.email!);
-                  }
+                  await AuthService().signInWithGoogle();
+                } on FirebaseAuthException catch (err) {
+                  if (err.code == 'popup-closed-by-user' ||
+                      err.code == 'cancelled-popup-request') return;
+                  if (!mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(err.message ?? err.code)),
+                  );
                 } catch (err) {
-                  //do again
-                  await Future.delayed(Duration(seconds: 3));
-                  final user = await FirebaseAuth.instance.currentUser!;
-                  var userInfo = await FirebaseFirestore.instance
-                      .collection('miyukiusers')
-                      .doc(user.email)
-                      .get();
-                  if (userInfo.exists == false) {
-                    InitData.miyukiUser.coin = 1023;
-                    await MiyukiUser.createUser(
-                        name: 'No Name', email: user.email!);
-                    InitData.miyukiUser = await MiyukiUser.readUser(
-                        FirebaseAuth.instance.currentUser!.email!);
-                  }
+                  if (!mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(err.toString())),
+                  );
                 }
               },
             ),

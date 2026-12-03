@@ -8,6 +8,7 @@ import 'package:project5_miyuki/materials/colors.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 import '../../class/Concert.dart';
 import 'songlist_page.dart';
+import '../../services/string_service.dart';
 
 class ConcertPage extends StatefulWidget {
   @override
@@ -26,6 +27,7 @@ class _ConcertPageState extends State<ConcertPage>
     if (InitData.concertList.isEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         InitData.concertList = await readConcerts();
+        StringService.warmWebFonts(InitData.concertList.map((c) => c.name));
         if (mounted) setState(() {});
       });
     }

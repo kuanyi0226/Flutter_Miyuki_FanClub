@@ -45,3 +45,12 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+.venv-kb/
+.claude/
+miyuki_kb/
+CLAUDE.md
+yuki_worker/
+test/
+scripts/
+macos/

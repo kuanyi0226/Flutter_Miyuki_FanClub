@@ -1,0 +1,281 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Japanese (`ja`).
+class AppLocalizationsJa extends AppLocalizations {
+  AppLocalizationsJa([String locale = 'ja']) : super(locale);
+
+  @override
+  String get language => '日本語';
+
+  @override
+  String get yakai => '夜会';
+
+  @override
+  String get concert => 'コンサート';
+
+  @override
+  String get chat_room => 'チャット\nルーム';
+
+  @override
+  String get yuki_world => '雪の世界';
+
+  @override
+  String get message_board => '伝言板(ここに入力...)';
+
+  @override
+  String get home_announcements => 'お知らせ';
+
+  @override
+  String get home_message_board => '掲示板';
+
+  @override
+  String get account => 'アカウント';
+
+  @override
+  String get forgot_password => 'パスワードを忘れた場合';
+
+  @override
+  String get email => 'メールアドレス';
+
+  @override
+  String get password => 'パスワード';
+
+  @override
+  String get login => 'ログイン';
+
+  @override
+  String get or => 'または';
+
+  @override
+  String get not_a_member => 'アカウントをお持ちでない？';
+
+  @override
+  String get sign_up => '登録する';
+
+  @override
+  String get user_name => 'ユーザー名(ニックネーム)';
+
+  @override
+  String get password_type_again => 'パスワードをもう一度入力してください';
+
+  @override
+  String get already_have_account => 'アカウントをお持ちですか？';
+
+  @override
+  String get sign_up_warning => 'データ漏洩が心配な場合があったら、\n偽の情報をお書きください!';
+
+  @override
+  String get type_username => 'ユーザー名を入力してください';
+
+  @override
+  String get password_length_error => 'パスワードは6文字以上である必要があります';
+
+  @override
+  String get password_not_match => 'パスワードが一致しません!';
+
+  @override
+  String get home => 'ホーム';
+
+  @override
+  String get lives => 'ライブ';
+
+  @override
+  String get lyrics => '歌詞';
+
+  @override
+  String get comment => 'コメント';
+
+  @override
+  String get message_board_confirm => 'メッセージを残しますか？\nチャネル：';
+
+  @override
+  String get money_not_enough => 'すみません。ユキコイン(Yuki Coin)の残高が不足しています';
+
+  @override
+  String get no_wifi => 'Wi-Fi接続なし';
+
+  @override
+  String get send => '送る';
+
+  @override
+  String get cancel => 'キャンセルする';
+
+  @override
+  String get share => 'シェアする';
+
+  @override
+  String get share_song => '曲をシェアする';
+
+  @override
+  String get choose_song => '曲を選択してください';
+
+  @override
+  String get song_name => '曲名';
+
+  @override
+  String get type_here => 'ここに入力...';
+
+  @override
+  String get comment_thank => 'コメントありがとうございます~';
+
+  @override
+  String get comment_length_error => '少なくとも 15 文字を入力してください';
+
+  @override
+  String get comment_delete => 'コメントを削除する';
+
+  @override
+  String get comment_deleted => 'このコメントが削除されました';
+
+  @override
+  String get comment_delete_confirm => 'このコメントを削除したいですか？';
+
+  @override
+  String get delete => '削除する';
+
+  @override
+  String get comment_report => 'コメントを報告する';
+
+  @override
+  String get comment_received => 'ご報告を受け取りました！';
+
+  @override
+  String get report => '報告する';
+
+  @override
+  String get more_info_support => '詳細情報とサポート';
+
+  @override
+  String get profile => 'プロフィール';
+
+  @override
+  String get about_app => 'このアプリについて';
+
+  @override
+  String get check_update => 'アップデートを確認する';
+
+  @override
+  String get privacy_policy => 'プライバシーポリシー';
+
+  @override
+  String get copyright => '著作権';
+
+  @override
+  String get all => '全部';
+
+  @override
+  String get yuki_coin => 'ユキコイン';
+
+  @override
+  String get sign_out => 'サインアウト';
+
+  @override
+  String get sign_out_confirm => 'サインアウトしますか？';
+
+  @override
+  String get mirage_hotel => 'ミラージュ・ホテル';
+
+  @override
+  String get yuki_store => '雪の店';
+
+  @override
+  String get garment => '衣装';
+
+  @override
+  String get garment_info =>
+      '「衣装」なんて、「雪の世界」で着ることができます。この店で、購入した衣装に着替えることができます。(支払いは「ユキコイン」のみ可能です)';
+
+  @override
+  String get garment_change => '衣装変え:';
+
+  @override
+  String get garment_put_on_already => 'もうこの衣装を着ました。';
+
+  @override
+  String get garment_changed => '衣装変えました!';
+
+  @override
+  String get purchased => '購入済み';
+
+  @override
+  String get purchase_confirm => '購入しますか?';
+
+  @override
+  String get price => '価格(ユキコイン)';
+
+  @override
+  String get remaining_yukicoin => 'ユキコインの残高';
+
+  @override
+  String get yes => 'はい';
+
+  @override
+  String get current_garment => '現在の衣装';
+
+  @override
+  String get daily_check_in => '毎日のチェックイン';
+
+  @override
+  String get daily_check_in_success => 'チェックインしました！';
+
+  @override
+  String get daily_check_in_fail => '本日はすでにチェックインされています';
+
+  @override
+  String get daily_check_in_tomorrow => '明日再度チェックインするとユキコインがもらえます。';
+
+  @override
+  String get username_edit => 'ユーザー名の編集';
+
+  @override
+  String get username_edit_error => 'お名前を1～17文字で入力してください。';
+
+  @override
+  String get new_username => '新しいユーザー名';
+
+  @override
+  String get edit => '編集';
+
+  @override
+  String get user_type => 'ユーザータイプ';
+
+  @override
+  String get password_reset => 'パスワードのリセット';
+
+  @override
+  String get password_reset_info => 'メールアドレスを入力してください\nパスワードのリセットのリンクを送信します';
+
+  @override
+  String get password_reset_sent => 'パスワードのリセットのリンクを送信しました!\nメールを確認してください。';
+
+  @override
+  String get password_reset_fail => '正しい電子メールを入力してください';
+
+  @override
+  String get check_in_days => 'チェックイン日数';
+
+  @override
+  String get user_not_found => 'ユーザーが見つかりません';
+
+  @override
+  String get invalid_email => '間違った電子メール形式';
+
+  @override
+  String get channel_error => '何か間違ったことが起こった';
+
+  @override
+  String get wrong_password => '間違ったパスワード';
+
+  @override
+  String get email_already_in_use => 'メールが使用されました';
+
+  @override
+  String get rate => 'レート';
+
+  @override
+  String get rated => 'レートしました';
+}

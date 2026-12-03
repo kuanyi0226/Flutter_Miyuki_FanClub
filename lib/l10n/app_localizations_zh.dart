@@ -1,0 +1,281 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Chinese (`zh`).
+class AppLocalizationsZh extends AppLocalizations {
+  AppLocalizationsZh([String locale = 'zh']) : super(locale);
+
+  @override
+  String get language => '中文';
+
+  @override
+  String get yakai => '夜会';
+
+  @override
+  String get concert => '演唱會';
+
+  @override
+  String get chat_room => '聊天室';
+
+  @override
+  String get yuki_world => '雪的世界';
+
+  @override
+  String get message_board => '留言板(在此輸入...)';
+
+  @override
+  String get home_announcements => '公告';
+
+  @override
+  String get home_message_board => '留言板';
+
+  @override
+  String get account => '帳戶';
+
+  @override
+  String get forgot_password => '忘記密碼';
+
+  @override
+  String get email => '電子郵件';
+
+  @override
+  String get password => '密碼';
+
+  @override
+  String get login => '登入';
+
+  @override
+  String get or => '或';
+
+  @override
+  String get not_a_member => '還沒有帳號嗎?';
+
+  @override
+  String get sign_up => '註冊';
+
+  @override
+  String get user_name => '用戶名稱(綽號)';
+
+  @override
+  String get password_type_again => '請再次輸入密碼';
+
+  @override
+  String get already_have_account => '已經有帳號了?';
+
+  @override
+  String get sign_up_warning => '若擔憂個資外洩，\n請使用假的個人資料';
+
+  @override
+  String get type_username => '請輸入您的用戶名稱';
+
+  @override
+  String get password_length_error => '請至少輸入6個字以上的密碼';
+
+  @override
+  String get password_not_match => '與原先密碼不相符';
+
+  @override
+  String get home => '主頁';
+
+  @override
+  String get lives => '現場';
+
+  @override
+  String get lyrics => '歌詞';
+
+  @override
+  String get comment => '留言';
+
+  @override
+  String get message_board_confirm => '是否留下一則訊息\n至頻道';
+
+  @override
+  String get money_not_enough => '您的Yuki幣(Yuki Coin)餘額不足';
+
+  @override
+  String get no_wifi => '目前沒有網路連線';
+
+  @override
+  String get send => '傳送';
+
+  @override
+  String get cancel => '取消';
+
+  @override
+  String get share => '分享';
+
+  @override
+  String get share_song => '分享歌曲';
+
+  @override
+  String get choose_song => '請選擇一首歌曲';
+
+  @override
+  String get song_name => '歌名';
+
+  @override
+  String get type_here => '輸入訊息...';
+
+  @override
+  String get comment_thank => '感謝您對歌曲的留言~';
+
+  @override
+  String get comment_length_error => '請至少輸入15個字元';
+
+  @override
+  String get comment_delete => '刪除留言';
+
+  @override
+  String get comment_deleted => '此則留言已被刪除';
+
+  @override
+  String get comment_delete_confirm => '確認刪除此留言?';
+
+  @override
+  String get delete => '刪除';
+
+  @override
+  String get comment_report => '檢舉留言';
+
+  @override
+  String get comment_received => '我們已收到您的舉報，謝謝!';
+
+  @override
+  String get report => '檢舉';
+
+  @override
+  String get more_info_support => '更多資訊及協助';
+
+  @override
+  String get profile => '個人資料';
+
+  @override
+  String get about_app => '關於此應用程式';
+
+  @override
+  String get check_update => '檢查更新';
+
+  @override
+  String get privacy_policy => '隱私政策';
+
+  @override
+  String get copyright => '著作權';
+
+  @override
+  String get all => '全部';
+
+  @override
+  String get yuki_coin => 'Yuki幣';
+
+  @override
+  String get sign_out => '登出';
+
+  @override
+  String get sign_out_confirm => '確定要登出嗎?';
+
+  @override
+  String get mirage_hotel => '幻景酒店';
+
+  @override
+  String get yuki_store => '雪的商店';
+
+  @override
+  String get garment => '衣裝';
+
+  @override
+  String get garment_info =>
+      '衣裝可於「雪的世界」中顯示，點擊已購入的衣裝，可以更換目前的衣裝樣式。(只能使用Yuki幣付費，不接受其他方式)';
+
+  @override
+  String get garment_change => '更換目前衣裝:';
+
+  @override
+  String get garment_put_on_already => '您已穿上此衣裝。';
+
+  @override
+  String get garment_changed => '成功更換您的衣裝!';
+
+  @override
+  String get purchased => '已購入';
+
+  @override
+  String get purchase_confirm => '確定購買嗎?';
+
+  @override
+  String get price => '價格(Yuki幣)';
+
+  @override
+  String get remaining_yukicoin => '剩餘Yuki幣';
+
+  @override
+  String get yes => '是';
+
+  @override
+  String get current_garment => '目前的衣裝';
+
+  @override
+  String get daily_check_in => '每日簽到';
+
+  @override
+  String get daily_check_in_success => '每日簽到成功!';
+
+  @override
+  String get daily_check_in_fail => '您今天已簽到過了';
+
+  @override
+  String get daily_check_in_tomorrow => '您可以於明天再次簽到獲得Yuki幣。';
+
+  @override
+  String get username_edit => '編輯用戶名稱(綽號)';
+
+  @override
+  String get username_edit_error => '請輸入1~17字的用戶名稱';
+
+  @override
+  String get new_username => '新的用戶名稱';
+
+  @override
+  String get edit => '編輯';
+
+  @override
+  String get user_type => '用戶類別';
+
+  @override
+  String get password_reset => '重設密碼';
+
+  @override
+  String get password_reset_info => '輸入您的電子信箱\n我們會將重設密碼的連結寄給您';
+
+  @override
+  String get password_reset_sent => '已經將重設密碼的連結傳至您的信箱，請您確認';
+
+  @override
+  String get password_reset_fail => '請輸入正確的電子信箱';
+
+  @override
+  String get check_in_days => '簽到日數';
+
+  @override
+  String get user_not_found => '用戶不存在';
+
+  @override
+  String get invalid_email => '錯誤的電子郵件格式';
+
+  @override
+  String get channel_error => '發生錯誤';
+
+  @override
+  String get wrong_password => '密碼錯誤';
+
+  @override
+  String get email_already_in_use => '電子郵件已被註冊';
+
+  @override
+  String get rate => '評分';
+
+  @override
+  String get rated => '您已評分';
+}

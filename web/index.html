@@ -17,7 +17,21 @@
 
   <title>雪クラブ Yuki Club</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+
+  <script>
+    // 手機 DPR 常為 3，CanvasKit 每幀要畫約 9 倍像素；上限設為 2 可大幅減少 GPU 負擔與記憶體（須在 Flutter 載入前執行）。
+    (() => {
+      const nativeDpr = window.devicePixelRatio || 1;
+      if (nativeDpr <= 2) return;
+      try {
+        Object.defineProperty(window, 'devicePixelRatio', {
+          configurable: true,
+          get: () => 2,
+        });
+      } catch (_) {}
+    })();
+  </script>
 
   <link rel="stylesheet" type="text/css" href="splash/style.css">
   <script src="splash/splash.js"></script>
@@ -26,19 +40,26 @@
     html, body {
       margin: 0;
       width: 100%;
-      height: 100%;
+      height: var(--app-height, 100dvh);
       overflow: hidden;
       overscroll-behavior: none;
       background: #10121a;
     }
     body {
       position: fixed;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: auto;
+      left: 0;
     }
+    /* 鍵盤開啟時對齊 visualViewport（iOS 會平移可見區域），避免輸入框被鍵盤擋住 */
     #flutter-app {
+      position: fixed;
+      top: var(--app-top, 0px);
+      left: 0;
+      right: 0;
       width: 100%;
-      height: 100%;
-      height: 100dvh;
+      height: var(--app-height, 100dvh);
       margin: 0 auto;
       overflow: hidden;
       overscroll-behavior: none;
@@ -72,6 +93,61 @@
   <div id="flutter-app"></div>
   <div id="home-snow" aria-hidden="true" hidden></div>
   <script src="home-snow.js?v=20261202"></script>
+  <script>
+    (() => {
+      const editing = () => /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName ?? '');
+      const debug = new URLSearchParams(location.search).has('kbdebug') && document.createElement('div');
+      if (debug) {
+        debug.style.cssText = 'position:fixed;z-index:99;top:0;left:0;font:11px monospace;color:#0f0;background:#000a;pointer-events:none';
+        document.body.appendChild(debug);
+      }
+      let last = '';
+      let lastInset = -1;
+      let fullHeight = 0;
+      const syncAppHeight = () => {
+        // iOS 叫出鍵盤時可能捲動整頁；app 是 fixed 版面，頁面本身不該捲動，拉回原位。
+        if (window.scrollY || document.documentElement.scrollTop) window.scrollTo(0, 0);
+        const viewport = window.visualViewport;
+        const height = Math.round(viewport?.height ?? window.innerHeight);
+        const top = Math.round(Math.max(0, viewport?.offsetTop ?? 0));
+        // Flutter 在手機上輸入時會忽略外框縮放，所以輸入中外框維持原高度，
+        // 鍵盤高度另外交給 Flutter（yukiKeyboardInset）當 viewInsets。
+        if (!editing() || !fullHeight) fullHeight = height;
+        const inset = Math.max(0, fullHeight - height);
+        if (debug) debug.textContent = `vv ${height} top ${top} inner ${window.innerHeight} sy ${window.scrollY} inset ${inset} ${editing() ? 'edit' : ''}`;
+        if (inset !== lastInset && window.yukiKeyboardInset) {
+          lastInset = inset;
+          window.yukiKeyboardInset(inset);
+        }
+        if (`${fullHeight}/${top}` === last) return;
+        last = `${fullHeight}/${top}`;
+        const style = document.documentElement.style;
+        style.setProperty('--app-height', `${fullHeight}px`);
+        style.setProperty('--app-top', `${top}px`);
+      };
+      // iOS 鍵盤開關時，resize 事件常在動畫結束前就送出（數值還是舊的），
+      // 關掉再打開時甚至可能不送；所以每次有變化都逐格對齊 1 秒，輸入框有焦點時則持續對齊。
+      let until = 0;
+      const follow = () => {
+        syncAppHeight();
+        if (performance.now() < until || editing()) requestAnimationFrame(follow);
+        else running = false;
+      };
+      let running = false;
+      const track = () => {
+        until = performance.now() + 1000;
+        if (!running) { running = true; follow(); }
+      };
+      syncAppHeight();
+      window.addEventListener('resize', track);
+      window.addEventListener('scroll', track);
+      window.visualViewport?.addEventListener('resize', track);
+      window.visualViewport?.addEventListener('scroll', track);
+      document.addEventListener('focusin', track);
+      document.addEventListener('focusout', track);
+      document.addEventListener('touchend', track, { passive: true });
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
