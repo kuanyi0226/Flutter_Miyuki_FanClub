@@ -47,6 +47,13 @@ class MyDecoder {
           year: '2007',
           live_name: 'TOUR 2007',
           file: '2007_0_red_dress');
+    else if (name == '2024_0_color_dress')
+      return Garment(
+          name: '歌会 VOL.1 カラフルスカート',
+          price: 200,
+          year: '2024',
+          live_name: '歌会 VOL.1',
+          file: '2024_0_color_dress');
     else if (name == 'y2006_black_dress')
       return Garment(
           name: '夜会VOL.14 黒いドレス',

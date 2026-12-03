@@ -67,6 +67,8 @@ class YukiSekaiService {
         return [11, 4, 1, 1];
       case '2007_0_red_dress':
         return [8, 4, 1, 1];
+      case '2024_0_color_dress':
+        return [4, 6, 1, 1];
       default:
         return [11, 4, 1, 1];
     }
@@ -99,6 +101,9 @@ class YukiSekaiService {
         break;
       case '2007_0_red_dress':
         stepTime = [1.5, 0.2, 0.05, 0.05];
+        break;
+      case '2024_0_color_dress':
+        stepTime = [0.2, 0.12, 0.05, 0.05];
         break;
       default:
         stepTime = [0.05, 0.1, 0.05, 0.05];
