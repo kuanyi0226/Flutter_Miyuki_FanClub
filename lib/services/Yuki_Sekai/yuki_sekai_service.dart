@@ -2,6 +2,7 @@ import 'package:flame/camera.dart';
 import 'package:flame/components.dart';
 import 'package:flame/experimental.dart';
 import 'package:project5_miyuki/widgets/Yuki_Sekai/levels/levels/level_2007_0.dart';
+import 'package:project5_miyuki/widgets/Yuki_Sekai/levels/levels/level_2024_0.dart';
 import 'package:project5_miyuki/widgets/Yuki_Sekai/levels/levels/level_y2006.dart';
 import 'package:project5_miyuki/widgets/Yuki_Sekai/players/player.dart';
 
@@ -34,13 +35,22 @@ class YukiSekaiService {
   World generateLevel(String levelName, Player player) {
     if (levelName == '2007_0')
       return Level_2007_0(levelName: levelName, player: player);
+    else if (levelName == '2024_0')
+      return Level_2024_0(levelName: levelName, player: player);
     else
       return Level_y2006(levelName: levelName, player: player);
   }
 
   CameraComponent generateCamera(World world, String levelName, Player player) {
     CameraComponent cam;
-    if (levelName == '2007_0') {
+    if (levelName == '2024_0') {
+      // 視野固定在整個舞台（不跟著角色上下移動）
+      cam = CameraComponent.withFixedResolution(
+          world: world, width: 800, height: 350);
+      cam.viewfinder.anchor = Anchor.centerLeft;
+      cam.viewfinder.position = Vector2(0, 310);
+      cam.priority = 0;
+    } else if (levelName == '2007_0') {
       cam = CameraComponent.withFixedResolution(
           world: world, width: 800, height: 350);
       cam.viewfinder.anchor = Anchor.centerLeft;

@@ -49,7 +49,7 @@ class MyDecoder {
           file: '2007_0_red_dress');
     else if (name == '2024_0_color_dress')
       return Garment(
-          name: '歌会 VOL.1 カラフルスカート',
+          name: '歌会 VOL.1 カラフルドレス',
           price: 200,
           year: '2024',
           live_name: '歌会 VOL.1',

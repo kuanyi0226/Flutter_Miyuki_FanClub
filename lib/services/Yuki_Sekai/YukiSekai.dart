@@ -107,14 +107,15 @@ class YukiSekai extends FlameGame
         player.horizontalMovement = 1;
         break;
       default:
-        player.horizontalMovement = 0;
+        player.horizontalMovement = player.keyboardMovement;
         break;
     }
     //jump
     if (player.isOnGround) {
       if (joystick.direction == JoystickDirection.up ||
           joystick.direction == JoystickDirection.upLeft ||
-          joystick.direction == JoystickDirection.upRight) {
+          joystick.direction == JoystickDirection.upRight ||
+          player.keyboardJump) {
         player.hasJumped = true;
       }
     }

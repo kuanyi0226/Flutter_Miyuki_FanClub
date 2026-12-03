@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
+import 'package:flutter/services.dart';
 import 'package:project5_miyuki/class/Yuki_Sekai/PlayerInfo.dart';
 import 'package:project5_miyuki/materials/InitData.dart';
 import 'package:project5_miyuki/services/Yuki_Sekai/YukiSekai.dart';
@@ -19,6 +20,8 @@ class Player extends SpriteAnimationGroupComponent
 
   String costume;
   double horizontalMovement = 0;
+  double keyboardMovement = 0;
+  bool keyboardJump = false;
   double moveSpeed = 110;
   Vector2 velocity = Vector2.zero();
   bool isOnGround = false;
@@ -71,24 +74,24 @@ class Player extends SpriteAnimationGroupComponent
     super.update(dt);
   }
 
-  // @override
-  // bool onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
-  //   horizontalMovement = 0;
-  //   //left
-  //   final isLeftKeyPressed = keysPressed.contains(LogicalKeyboardKey.keyA) ||
-  //       keysPressed.contains(LogicalKeyboardKey.arrowLeft);
-  //   //right
-  //   final isRightKeyPressed = keysPressed.contains(LogicalKeyboardKey.keyD) ||
-  //       keysPressed.contains(LogicalKeyboardKey.arrowRight);
-  //   //jump
-  //   hasJumped = keysPressed.contains(LogicalKeyboardKey.space) ||
-  //       keysPressed.contains(LogicalKeyboardKey.arrowUp);
+  // 鍵盤只記錄按鍵狀態，由 YukiSekai.updateJoystick 與搖桿合併（搖桿優先），
+  // 否則搖桿每幀把 horizontalMovement 歸零會蓋掉鍵盤輸入。
+  @override
+  bool onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
+    final isLeftKeyPressed = keysPressed.contains(LogicalKeyboardKey.keyA) ||
+        keysPressed.contains(LogicalKeyboardKey.arrowLeft);
+    final isRightKeyPressed = keysPressed.contains(LogicalKeyboardKey.keyD) ||
+        keysPressed.contains(LogicalKeyboardKey.arrowRight);
+    keyboardJump = keysPressed.contains(LogicalKeyboardKey.keyW) ||
+        keysPressed.contains(LogicalKeyboardKey.arrowUp) ||
+        keysPressed.contains(LogicalKeyboardKey.space);
 
-  //   horizontalMovement += isLeftKeyPressed ? -1 : 0;
-  //   horizontalMovement += isRightKeyPressed ? 1 : 0;
+    keyboardMovement = 0;
+    keyboardMovement += isLeftKeyPressed ? -1 : 0;
+    keyboardMovement += isRightKeyPressed ? 1 : 0;
 
-  //   return super.onKeyEvent(event, keysPressed);
-  // }
+    return super.onKeyEvent(event, keysPressed);
+  }
 
   void _loadAllAnimations() {
     List<int> amountInfo = YukiSekaiService.getGarmentAnimationAmount(costume);
