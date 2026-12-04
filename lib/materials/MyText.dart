@@ -1,8 +1,9 @@
-const CURR_VERSION = 'V1.5.0';
+const CURR_VERSION = 'V1.6.0';
 const APPNAME_EN = 'YUKI CLUB';
 const APPNAME_JP = '雪クラブ';
 
 const UPDATE_CONTENT = [
+  '--V1.6.0-- 2026/12/04\nnew: New Yuki World(2024年歌会 VOL.1 夜会組曲), New Costume(歌会 VOL.1 colorful dress); fix: keyboard control in Yuki World',
   '--V1.5.0-- 2026/12/03\nnew: Yuki Bot, new UI\nfix: website memory usage',
   '--V1.4.2-- 2026/05/28\nnew: comment translation in song page',
   '--V1.4.1-- 2026/05/25\nfix: fix bug of rating system, comment system optimization',
