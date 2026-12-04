@@ -15,6 +15,7 @@ import 'package:project5_miyuki/services/Yuki_Sekai/yuki_sekai_service.dart';
 import 'package:project5_miyuki/widgets/Yuki_Sekai/levels/levels/level_y2006.dart';
 import 'package:project5_miyuki/widgets/Yuki_Sekai/players/player.dart';
 import 'package:flame/experimental.dart'; // Gives you the Rectangle
+import 'package:flame_tiled/flame_tiled.dart';
 
 enum PlayerState { idle, running, jumping, falling }
 
@@ -30,7 +31,13 @@ class YukiSekai extends FlameGame
   Color backgroundColor() => Color.fromARGB(255, 0, 0, 0);
   late final CameraComponent cam;
   late JoystickComponent joystick;
-  bool showControl = true;
+  bool showControl = true; // false：改用畫面下方的觸控按鈕（手機直式）
+
+  // 手機直式的觸控按鈕狀態（由 YukiSekaiPage 的按鈕設定）
+  double touchMovement = 0;
+  bool touchJump = false;
+  bool _hasJoystick = false;
+  bool zoomedView = false; // 手機直式：畫面放大，視野左右跟著角色捲動
 
   @override
   FutureOr<void> onLoad() async {
@@ -38,8 +45,10 @@ class YukiSekai extends FlameGame
         .ref('Yuki_Sekai/${InitData.curr_worldName}');
     InitData.playersInfo.clear();
     player.costume = InitData.curr_garment;
-    //load all images into cache
-    await images.loadAllImages();
+    // 只載入這張地圖與自己服裝的圖（其他玩家的服裝在他們出現時才載入）
+    player.costume = await YukiSekaiService.loadCostume(images, player.costume);
+    await YukiSekaiService.loadWorldImages(
+        images, InitData.curr_worldName, player.costume);
     if (_disposed) return;
 
     final world =
@@ -48,8 +57,7 @@ class YukiSekai extends FlameGame
     if (_disposed) return;
     //create other players
     readPlayerInfo();
-    cam = YukiSekaiService()
-        .generateCamera(world, InitData.curr_worldName, player);
+    cam = buildCamera(world, InitData.curr_worldName);
     addAll([cam, world]);
 
     if (showControl) {
@@ -66,6 +74,9 @@ class YukiSekai extends FlameGame
       unawaited(subscription.cancel());
     }
     _playerSubscriptions.clear();
+    // 離開 Yuki World 時釋放所有遊戲圖片（含 Tiled 圖塊），不留在記憶體
+    images.clearCache();
+    TiledAtlas.clearCache();
     super.onDispose();
   }
 
@@ -73,6 +84,21 @@ class YukiSekai extends FlameGame
   void update(double dt) {
     updateJoystick();
     super.update(dt);
+  }
+
+  /// 建立鏡頭；直式放大時另外加上水平跟隨
+  CameraComponent buildCamera(World world, String levelName) {
+    final camera = YukiSekaiService()
+        .generateCamera(world, levelName, player, zoomed: zoomedView);
+    if (zoomedView) {
+      add(HorizontalCameraFollow(
+        cam: camera,
+        player: player,
+        viewWidth: YukiSekaiService.viewSize(levelName, zoomed: true).x,
+        worldWidth: YukiSekaiService.worldWidth(levelName),
+      ));
+    }
+    return camera;
   }
 
   void addJoystick() {
@@ -91,11 +117,14 @@ class YukiSekai extends FlameGame
     );
 
     cam.viewport.add(joystick);
+    _hasJoystick = true;
   }
 
   void updateJoystick() {
+    final direction =
+        _hasJoystick ? joystick.direction : JoystickDirection.idle;
     //horizontal
-    switch (joystick.direction) {
+    switch (direction) {
       case JoystickDirection.upLeft:
       case JoystickDirection.downLeft:
       case JoystickDirection.left:
@@ -107,15 +136,18 @@ class YukiSekai extends FlameGame
         player.horizontalMovement = 1;
         break;
       default:
-        player.horizontalMovement = player.keyboardMovement;
+        player.horizontalMovement = player.keyboardMovement != 0
+            ? player.keyboardMovement
+            : touchMovement;
         break;
     }
     //jump
     if (player.isOnGround) {
-      if (joystick.direction == JoystickDirection.up ||
-          joystick.direction == JoystickDirection.upLeft ||
-          joystick.direction == JoystickDirection.upRight ||
-          player.keyboardJump) {
+      if (direction == JoystickDirection.up ||
+          direction == JoystickDirection.upLeft ||
+          direction == JoystickDirection.upRight ||
+          player.keyboardJump ||
+          touchJump) {
         player.hasJumped = true;
       }
     }

@@ -21,5 +21,22 @@ Future<void> main() async {
     await ClubCachedImage.initializeCache();
   }
 
+  if (kIsWeb) _warmUpCjkFonts();
   runApp(const MyApp());
+}
+
+/// 網頁版的中日文字型是第一次遇到該字才從網路下載，下載完成前文字會顯示成方塊。
+/// 啟動時先排版一段常用假名與漢字，讓字型在登入畫面時就開始下載。
+void _warmUpCjkFonts() {
+  const sample =
+      'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽゃゅょっー'
+      'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポャュョッ'
+      '中島美雪歌会夜旅演唱会歌詞曲作詞作曲時代生涯愛心人日本東京小店寺竹林銀河鉄道幻景酒店縁切寺光風月花雪星空夢恋涙'
+      '我你他她的是在有不了人這個們來到說要就會時也出對生能而子那得於著下自之年過發後作裡用道行所然家種事成方多經麼去法學如都同現當沒動起看定天分還進好小部其些主樣理心她本前開但因只從想實'
+      '中国国际说这个们时会对发经过还进学现开实东应长将问记题';
+  final painter = TextPainter(
+    text: const TextSpan(text: sample),
+    textDirection: TextDirection.ltr,
+  )..layout();
+  painter.dispose();
 }

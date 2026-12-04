@@ -1,91 +1,112 @@
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
 import 'package:flame/extensions.dart';
+import 'package:project5_miyuki/widgets/Yuki_Sekai/players/player.dart';
 import 'dart:math';
+import 'dart:ui' as ui;
 
+/// 跟隨角色的追蹤燈（2006 地圖）。
+/// - 每幀直接讀角色的位置與面向（轉身時不會閃動）。
+/// - 光圈以平滑追蹤的方式跟上角色，像燈控手動跟光。
+/// - 光柱為柔和的錐形漸層（愈往下愈亮、邊緣柔化）；地板光圈由 [SpotlightPool] 畫在角色後面。
 class FollowingSpotlight extends PositionComponent {
-  late Paint _shadowPaint;
-  late Paint _lightPaint;
-  late Vector2 _characterPosition;
-  late Vector2 _playerSize;
-  late Vector2 _source;
-  bool _playerFaceRight = true;
+  final Player player;
+  final Vector2 source;
+  final Color lightColor;
   bool enable = true;
 
-  FollowingSpotlight(
-      {required Vector2 playerSize,
-      required Vector2 source,
-      required Color lightColor}) {
-    _shadowPaint = Paint()
-      ..color = Color.fromARGB(255, 251, 251, 251).withOpacity(0.3)
-      ..style = PaintingStyle.fill;
-    _lightPaint = Paint()
-      ..color = lightColor
-      ..style = PaintingStyle.fill;
-    _characterPosition = Vector2.zero();
-    this._playerSize = playerSize;
-    this._source = source;
-  }
+  /// 目前光束落點（角色腳下中央），平滑追蹤
+  Vector2? target;
 
-  void updateCharacterPosition(Vector2 characterPosition, bool faceRight) {
-    _characterPosition = characterPosition;
-    _playerFaceRight = faceRight;
-  }
+  FollowingSpotlight({
+    required this.player,
+    required this.source,
+    required this.lightColor,
+  });
 
-  @override
-  void render(Canvas canvas) {
-    super.render(canvas);
-
-    if (enable) {
-      // Draw the cone-shaped spotlight first
-      final path = Path();
-      path.moveTo(_source.x, _source.y);
-      final double ovalHeight = 12.5;
-      final double ovalWidth = 100;
-
-      if (_playerFaceRight) {
-        // Left side of the cone to the left side of the shadow
-        path.lineTo(_characterPosition.x - ovalWidth / 2 + _playerSize.x / 2,
-            _characterPosition.y + _playerSize.y);
-
-        // Right side of the cone to the right side of the shadow
-        path.lineTo(_characterPosition.x + ovalWidth / 2 + _playerSize.x / 2,
-            _characterPosition.y + _playerSize.y);
-      } else {
-        path.lineTo(_characterPosition.x - ovalWidth / 2 - _playerSize.x / 2,
-            _characterPosition.y + _playerSize.y);
-        path.lineTo(_characterPosition.x + ovalWidth / 2 - _playerSize.x / 2,
-            _characterPosition.y + _playerSize.y);
-      }
-      path.close();
-
-      canvas.drawPath(path, _lightPaint);
-
-      // Draw the shadow (an ellipse) at the bottom of the character on top of the light
-      final shadowRect;
-      if (_playerFaceRight) {
-        shadowRect = Rect.fromCenter(
-          center: Offset(_characterPosition.x + _playerSize.x / 2,
-              _characterPosition.y + _playerSize.y),
-          width: ovalWidth,
-          height: ovalHeight,
-        );
-      } else {
-        shadowRect = Rect.fromCenter(
-          center: Offset(_characterPosition.x - _playerSize.x / 2,
-              _characterPosition.y + _playerSize.y),
-          width: 100,
-          height: 12.5,
-        );
-      }
-
-      canvas.drawOval(shadowRect, _shadowPaint);
-    }
+  /// 角色腳下中央（依面向修正翻轉後的座標）
+  Vector2 get _playerFeet {
+    final w = player.size.x;
+    final centerX = player.position.x + (player.scale.x > 0 ? w / 2 : -w / 2);
+    return Vector2(centerX, player.position.y + player.size.y - 2);
   }
 
   @override
   void update(double dt) {
     super.update(dt);
+    final goal = _playerFeet;
+    final t = target;
+    if (t == null || (goal - t).length > 200) {
+      target = goal;
+    } else {
+      t.add((goal - t) * min(1.0, dt * 9));
+    }
+  }
+
+  @override
+  void render(Canvas canvas) {
+    super.render(canvas);
+    final t = target;
+    if (!enable || t == null) return;
+    final src = Offset(source.x, source.y);
+    final dst = Offset(t.x, t.y);
+    final dir = dst - src;
+    final normal = Offset(-dir.dy, dir.dx) / dir.distance;
+    Path cone(double top, double bottom) => Path()
+      ..moveTo(src.dx + normal.dx * top / 2, src.dy + normal.dy * top / 2)
+      ..lineTo(dst.dx + normal.dx * bottom / 2, dst.dy + normal.dy * bottom / 2)
+      ..lineTo(dst.dx - normal.dx * bottom / 2, dst.dy - normal.dy * bottom / 2)
+      ..lineTo(src.dx - normal.dx * top / 2, src.dy - normal.dy * top / 2)
+      ..close();
+    Paint paint(double a, double b, double blur) => Paint()
+      ..blendMode = BlendMode.plus
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, blur)
+      ..shader = ui.Gradient.linear(src, dst, [
+        lightColor.withOpacity(a),
+        lightColor.withOpacity(b),
+      ]);
+    // 外層柔光＋內層光束，近光源處淡、靠近角色處較亮
+    canvas.drawPath(cone(16, 150), paint(0.01, 0.03, 14));
+    canvas.drawPath(cone(8, 86), paint(0.02, 0.06, 4));
+    canvas.drawPath(
+        cone(3, 36),
+        paint(0.02, 0.06, 2)
+          ..shader = ui.Gradient.linear(src, dst, [
+            Colors.white.withOpacity(0.01),
+            Colors.white.withOpacity(0.03),
+          ]));
+  }
+}
+
+/// 追蹤燈照在地板上的光圈：畫在角色後面，角色身上不會蓋到亮斑。
+class SpotlightPool extends PositionComponent {
+  final FollowingSpotlight light;
+  SpotlightPool(this.light);
+
+  @override
+  void render(Canvas canvas) {
+    super.render(canvas);
+    final t = light.target;
+    if (!light.enable || t == null) return;
+    const rx = 58.0, ry = 9.0;
+    canvas.save();
+    canvas.translate(t.x, t.y);
+    canvas.scale(1, ry / rx);
+    canvas.drawCircle(
+        Offset.zero,
+        rx,
+        Paint()
+          ..blendMode = BlendMode.plus
+          ..shader = ui.Gradient.radial(Offset.zero, rx, [
+            Colors.white.withOpacity(0.30),
+            light.lightColor.withOpacity(0.18),
+            light.lightColor.withOpacity(0),
+          ], [
+            0,
+            0.45,
+            1
+          ]));
+    canvas.restore();
   }
 }
 
@@ -149,7 +170,6 @@ class FixedSpotlight extends PositionComponent {
     super.update(dt);
   }
 }
-
 
 // import 'package:flutter/material.dart';
 // import 'dart:math';

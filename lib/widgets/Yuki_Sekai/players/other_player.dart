@@ -1,8 +1,8 @@
 import 'dart:async';
-import 'dart:math';
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
 import 'package:project5_miyuki/materials/InitData.dart';
 import 'package:project5_miyuki/services/Yuki_Sekai/YukiSekai.dart';
 import 'package:project5_miyuki/services/Yuki_Sekai/yuki_sekai_service.dart';
@@ -47,22 +47,37 @@ class OtherPlayer extends SpriteAnimationGroupComponent
       this.name = 'No Name'});
 
   @override
-  FutureOr<void> onLoad() {
+  FutureOr<void> onLoad() async {
+    // 這位玩家的服裝在他出現時才載入
+    costume = await YukiSekaiService.loadCostume(game.images, costume);
     //init animation
     _loadAllAnimations();
-    //init name tag
+    //init name tag（置中於角色上方；轉身時用 scale 抵銷鏡像）
     nameTag = TextComponent(text: name)
-      ..textRenderer =
-          TextPaint(style: TextStyle(fontSize: 13, color: Colors.white))
+      ..textRenderer = _nameStyle()
       ..anchor = Anchor.topCenter
-      ..position = Vector2(sqrt((75 - name.length.toDouble()) * 15), -16.0)
+      ..position = Vector2(size.x / 2, -16.0)
       ..priority = 300;
     add(nameTag);
+    // 網頁版中日文字型是用到才下載，下載完成前名字會變成方塊；
+    // 字型載入後重新排版名字
+    PaintingBinding.instance.systemFonts.addListener(_refreshNameTag);
     add(RectangleHitbox(
       position: Vector2(hitbox.offsetX, hitbox.offsetY),
       size: Vector2(hitbox.width, hitbox.height),
     ));
     return super.onLoad();
+  }
+
+  static TextPaint _nameStyle() =>
+      TextPaint(style: const TextStyle(fontSize: 13, color: Colors.white));
+
+  void _refreshNameTag() => nameTag.textRenderer = _nameStyle();
+
+  @override
+  void onRemove() {
+    PaintingBinding.instance.systemFonts.removeListener(_refreshNameTag);
+    super.onRemove();
   }
 
   @override
@@ -151,9 +166,14 @@ class OtherPlayer extends SpriteAnimationGroupComponent
       removeFromParent();
     }
 
-    if ((velocity.x < 0 && scale.x > 0) || (velocity.x > 0 && scale.x < 0)) {
-      flipHorizontallyAroundCenter();
-      nameTag.flipHorizontallyAroundCenter();
+    // 對方送來的 x 已經包含他轉身時的位移，這裡只切換面向（不再額外位移），
+    // 避免轉身那一刻多移一次造成殘影；靜止時維持上一次的面向
+    if (velocity.x != 0) {
+      final facing = velocity.x < 0 ? -1.0 : 1.0;
+      if (scale.x != facing) {
+        scale.x = facing;
+        nameTag.scale.x = facing; // 抵銷父層鏡像，名字保持正向
+      }
     }
   }
 }

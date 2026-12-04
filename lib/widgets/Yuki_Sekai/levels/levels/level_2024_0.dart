@@ -669,21 +669,52 @@ class YakaiSuiteLights extends PositionComponent {
   }
 
   /// 緣切寺地板的藍白斑紋
-  void _enkiriFloor(Canvas canvas) {
+  // 斑紋位置固定，只在第一次畫成圖片（2 倍解析度），之後每幀直接貼上，
+  // 省去每幀數百次模糊運算；外觀與逐一繪製相同
+  Image? _blotImage;
+  static const Rect _blotArea = Rect.fromLTWH(-20, 436, 840, 60);
+
+  Image _buildBlotImage() {
+    final recorder = PictureRecorder();
+    final c = Canvas(recorder);
+    c.scale(2);
+    c.translate(-_blotArea.left, -_blotArea.top);
     final blue = Paint()
       ..blendMode = BlendMode.plus
-      ..color = const Color(0xFF3A5CFF).withOpacity(0.15 * fade)
+      ..color = const Color(0xFF3A5CFF).withOpacity(0.15)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.5);
     final white = Paint()
       ..blendMode = BlendMode.plus
-      ..color = const Color(0xFFDCE6F5).withOpacity(0.10 * fade)
+      ..color = const Color(0xFFDCE6F5).withOpacity(0.10)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.5);
-    for (int i = 0; i < _blots.length; i++) {
-      final b = _blots[i];
-      canvas.drawOval(
-          Rect.fromCenter(center: b.center, width: b.w, height: b.h),
+    for (final b in _blots) {
+      c.drawOval(Rect.fromCenter(center: b.center, width: b.w, height: b.h),
           b.white ? white : blue);
     }
+    final picture = recorder.endRecording();
+    final image = picture.toImageSync(
+        (_blotArea.width * 2).toInt(), (_blotArea.height * 2).toInt());
+    picture.dispose();
+    return image;
+  }
+
+  void _enkiriFloor(Canvas canvas) {
+    final img = _blotImage ??= _buildBlotImage();
+    canvas.drawImageRect(
+        img,
+        Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
+        _blotArea,
+        Paint()
+          ..blendMode = BlendMode.plus
+          ..filterQuality = FilterQuality.medium
+          ..color = Color.fromRGBO(255, 255, 255, fade));
+  }
+
+  @override
+  void onRemove() {
+    _blotImage?.dispose();
+    _blotImage = null;
+    super.onRemove();
   }
 
   // 第三幕：中央三束黃橘色光從上往下
