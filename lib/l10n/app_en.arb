@@ -95,6 +95,7 @@
     "yuki_ask": "Ask Yuki",
     "yuki_ask_cancel": "Exit ask mode",
     "yuki_ask_hint": "Type your question…",
+    "yuki_checking": "Checking your question quota…",
     "yuki_searching": "Yuki is looking it up…",
     "yuki_unavailable": "Ask Yuki is unavailable right now. Please reload and try again.",
     "yuki_not_sent": "Your question was not sent. Please try again later.",

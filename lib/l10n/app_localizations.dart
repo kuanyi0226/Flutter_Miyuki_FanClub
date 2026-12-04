@@ -658,6 +658,12 @@ abstract class AppLocalizations {
   /// **'Type your question…'**
   String get yuki_ask_hint;
 
+  /// No description provided for @yuki_checking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your question quota…'**
+  String get yuki_checking;
+
   /// No description provided for @yuki_searching.
   ///
   /// In en, this message translates to:

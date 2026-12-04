@@ -289,6 +289,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get yuki_ask_hint => '輸入想問的問題…';
 
   @override
+  String get yuki_checking => '確認提問次數中…';
+
+  @override
   String get yuki_searching => 'Yuki 正在查詢資料中…';
 
   @override

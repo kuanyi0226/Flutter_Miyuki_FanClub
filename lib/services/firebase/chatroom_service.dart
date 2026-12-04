@@ -150,6 +150,25 @@ class ChatroomService {
     }
   }
 
+  /// Worker 會把回答寫成 `yuki-{提問 id}`。連線中斷時 Worker 仍會做完，
+  /// 所以改看聊天室有沒有出現回答；[timeout] 內出現就回傳 true。
+  Future<bool> waitForYukiReply(String messageId,
+      {Duration timeout = const Duration(minutes: 2)}) async {
+    try {
+      await FirebaseFirestore.instance
+          .collection('public-chat-room')
+          .doc(chatRoomId)
+          .collection('messages')
+          .doc('yuki-$messageId')
+          .snapshots()
+          .firstWhere((doc) => doc.exists)
+          .timeout(timeout);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   String? _responseCode(String body) {
     try {
       final data = jsonDecode(body);

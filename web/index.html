@@ -170,6 +170,15 @@
       document.addEventListener('focusin', track);
       document.addEventListener('focusout', track);
       document.addEventListener('touchend', track, { passive: true });
+      // 鍵盤開著時點到輸入框以外（例如「問問Yuki」）：手機瀏覽器會把焦點移到可聚焦的 Flutter 根元素，
+      // 鍵盤因此收起。攔下這個預設行為；需要收鍵盤時由 Flutter 自己處理。
+      document.addEventListener('touchend', (event) => {
+        if (!editing()) return;
+        const target = event.target;
+        if (!(target instanceof Element) ||
+            target.closest('input, textarea, flt-semantics-host')) return;
+        event.preventDefault();
+      }, { capture: true, passive: false });
     })();
   </script>
   <script src="flutter_bootstrap.js" async></script>

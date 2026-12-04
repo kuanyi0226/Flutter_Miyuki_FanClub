@@ -55,6 +55,7 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
   bool _askMode = false;
   bool _writingQuestion = false;
   bool _waitingForYuki = false;
+  bool _checkingQuota = false;
 
   bool get _canAskYuki =>
       kIsWeb &&
@@ -119,6 +120,7 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
   /// 回傳 null 表示不送出；true 表示使用者已同意花 1 枚 Yuki Coin。
   Future<bool?> _checkYukiQuota() async {
     final YukiQuota quota;
+    setState(() => _checkingQuota = true);
     try {
       quota = await ChatroomService().fetchYukiQuota();
     } catch (error) {
@@ -128,6 +130,8 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
         ));
       }
       return null;
+    } finally {
+      if (mounted) setState(() => _checkingQuota = false);
     }
     if (!mounted) return null;
     String? notice;
@@ -185,6 +189,15 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
     try {
       await room.askYuki(messageId, question, confirmCoin: confirmCoin);
     } catch (error) {
+      // 額度、權限等明確的錯誤直接顯示。其餘（連線中斷、逾時、伺服器錯誤）時
+      // Worker 可能已經或仍會寫入回答，先等聊天室出現回答，沒有才顯示無法回覆。
+      if (error is! FormatException &&
+          await room.waitForYukiReply(messageId,
+              timeout: error is StateError
+                  ? const Duration(seconds: 10)
+                  : const Duration(minutes: 2))) {
+        return;
+      }
       if (!mounted) return;
       final message = _yukiError(error, _l10n.yuki_no_reply);
       ScaffoldMessenger.of(context).showSnackBar(
@@ -258,7 +271,7 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
         final draft = _text_controller1.text;
         final question = draft.trim();
         if (asking && question.isEmpty) return;
-        // 按下傳送就立即清空輸入框並顯示處理中；取消、超過上限或送出失敗時再放回。
+        // 按下傳送就立即清空輸入框；取消、超過上限或送出失敗時再放回。
         _text_controller1.clear();
         if (asking || _showYukiOption) {
           setState(() {
@@ -266,7 +279,6 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
             if (asking) {
               _writingQuestion = true;
               _askMode = false;
-              _waitingForYuki = true;
             }
           });
         }
@@ -293,6 +305,8 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
               return;
             }
             confirmCoin = allowed;
+            // 確定要送出（含同意花費 Yuki Coin）後才顯示「查詢中」。
+            if (mounted) setState(() => _waitingForYuki = true);
           }
           messageId = await room.createMessage(
             text: asking ? '@Yuki $question' : draft,
@@ -515,7 +529,9 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
                   ),
                 ),
                 if (_showYukiOption && !_waitingForYuki)
-                  Padding(
+                  // 視為輸入框的一部分：網頁版點到框外會先失焦收鍵盤再彈回，畫面會閃一下。
+                  TextFieldTapRegion(
+                      child: Padding(
                     padding:
                         const EdgeInsets.only(left: 66, right: 8, bottom: 6),
                     child: SizedBox(
@@ -538,8 +554,8 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
                         ),
                       ),
                     ),
-                  ),
-                if (_waitingForYuki)
+                  )),
+                if (_waitingForYuki || _checkingQuota)
                   Padding(
                     padding:
                         const EdgeInsets.only(left: 66, right: 8, bottom: 4),
@@ -548,7 +564,9 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
                       child: Semantics(
                         liveRegion: true,
                         child: Text(
-                          _l10n.yuki_searching,
+                          _checkingQuota
+                              ? _l10n.yuki_checking
+                              : _l10n.yuki_searching,
                           style: TextStyle(color: yukiWebMuted),
                         ),
                       ),
@@ -592,7 +610,8 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               if (_askMode)
-                                Padding(
+                                TextFieldTapRegion(
+                                    child: Padding(
                                   padding: const EdgeInsets.only(top: 6),
                                   child: InputChip(
                                     label: Text(_l10n.yuki_ask),
@@ -615,7 +634,7 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
                                         : () =>
                                             setState(() => _askMode = false),
                                   ),
-                                ),
+                                )),
                               TextField(
                                 inputFormatters: [
                                   LengthLimitingTextInputFormatter(100)

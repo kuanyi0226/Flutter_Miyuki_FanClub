@@ -92,6 +92,7 @@
     "yuki_ask": "Yukiに聞く",
     "yuki_ask_cancel": "質問モードを終了",
     "yuki_ask_hint": "質問を入力してください…",
+    "yuki_checking": "質問回数を確認しています…",
     "yuki_searching": "Yuki が調べています…",
     "yuki_unavailable": "Yuki への質問は現在利用できません。ページを再読み込みしてからお試しください。",
     "yuki_not_sent": "質問を送信できませんでした。しばらくしてからお試しください。",

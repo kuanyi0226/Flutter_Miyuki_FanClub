@@ -294,6 +294,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yuki_ask_hint => 'Type your question…';
 
   @override
+  String get yuki_checking => 'Checking your question quota…';
+
+  @override
   String get yuki_searching => 'Yuki is looking it up…';
 
   @override

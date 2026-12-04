@@ -289,6 +289,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get yuki_ask_hint => '質問を入力してください…';
 
   @override
+  String get yuki_checking => '質問回数を確認しています…';
+
+  @override
   String get yuki_searching => 'Yuki が調べています…';
 
   @override
