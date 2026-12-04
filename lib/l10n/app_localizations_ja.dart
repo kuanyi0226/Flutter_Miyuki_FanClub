@@ -278,4 +278,64 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rated => 'レートしました';
+
+  @override
+  String get yuki_ask => 'Yukiに聞く';
+
+  @override
+  String get yuki_ask_cancel => '質問モードを終了';
+
+  @override
+  String get yuki_ask_hint => '質問を入力してください…';
+
+  @override
+  String get yuki_searching => 'Yuki が調べています…';
+
+  @override
+  String get yuki_unavailable => 'Yuki への質問は現在利用できません。ページを再読み込みしてからお試しください。';
+
+  @override
+  String get yuki_not_sent => '質問を送信できませんでした。しばらくしてからお試しください。';
+
+  @override
+  String get yuki_no_reply => '質問は送信されましたが、Yuki は今お返事できません。';
+
+  @override
+  String get yuki_quota_failed => '質問回数を確認できません。しばらくしてからお試しください。';
+
+  @override
+  String get yuki_need_vip => 'Yuki への質問には、メール認証済みの VIP アカウントが必要です。';
+
+  @override
+  String get yuki_site_limit => '本日のサイト全体の回答回数が上限に達しました。明日また質問してください。';
+
+  @override
+  String get yuki_user_limit => '本日の質問回数が上限に達しました。明日また質問してください。';
+
+  @override
+  String get yuki_too_fast => '質問の間隔が短すぎます。しばらくしてからお試しください。';
+
+  @override
+  String get yuki_coin_confirm =>
+      '本日の無料質問は使い切りました。ユキコインの使用を確認してから、もう一度質問してください。';
+
+  @override
+  String get yuki_no_coin => '本日の無料質問は使い切りました。ユキコインが不足しています。';
+
+  @override
+  String get yuki_limit_title => '質問回数の上限';
+
+  @override
+  String get yuki_ok => 'OK';
+
+  @override
+  String get yuki_spend_title => 'ユキコインを使う';
+
+  @override
+  String yuki_spend_body(int free, int coin, int left) {
+    return '本日の無料質問（$free回）は使い切りました。\nこの質問にはユキコイン1枚が必要です（残高 $coin枚）。本日はあと $left回質問できます。\n送信しますか？';
+  }
+
+  @override
+  String get yuki_spend_send => '1枚使って送信';
 }

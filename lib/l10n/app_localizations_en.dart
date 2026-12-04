@@ -283,4 +283,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rated => 'You have rated';
+
+  @override
+  String get yuki_ask => 'Ask Yuki';
+
+  @override
+  String get yuki_ask_cancel => 'Exit ask mode';
+
+  @override
+  String get yuki_ask_hint => 'Type your question…';
+
+  @override
+  String get yuki_searching => 'Yuki is looking it up…';
+
+  @override
+  String get yuki_unavailable =>
+      'Ask Yuki is unavailable right now. Please reload and try again.';
+
+  @override
+  String get yuki_not_sent =>
+      'Your question was not sent. Please try again later.';
+
+  @override
+  String get yuki_no_reply =>
+      'Your question was sent, but Yuki cannot reply right now.';
+
+  @override
+  String get yuki_quota_failed =>
+      'Could not check your question quota. Please try again later.';
+
+  @override
+  String get yuki_need_vip =>
+      'Ask Yuki requires a VIP account with a verified email.';
+
+  @override
+  String get yuki_site_limit =>
+      'Yuki has reached today\'s site-wide limit. Please ask again tomorrow.';
+
+  @override
+  String get yuki_user_limit =>
+      'You have reached your daily question limit. Please ask again tomorrow.';
+
+  @override
+  String get yuki_too_fast =>
+      'Too many questions in a short time. Please try again later.';
+
+  @override
+  String get yuki_coin_confirm =>
+      'You have used today\'s free questions. Confirm spending a Yuki Coin and ask again.';
+
+  @override
+  String get yuki_no_coin =>
+      'You have used today\'s free questions and do not have enough Yuki Coin.';
+
+  @override
+  String get yuki_limit_title => 'Question limit reached';
+
+  @override
+  String get yuki_ok => 'OK';
+
+  @override
+  String get yuki_spend_title => 'Spend Yuki Coin';
+
+  @override
+  String yuki_spend_body(int free, int coin, int left) {
+    return 'You have used today\'s $free free questions.\nThis question costs 1 Yuki Coin (balance: $coin). You can ask $left more today.\nSend it?';
+  }
+
+  @override
+  String get yuki_spend_send => 'Spend 1 and send';
 }

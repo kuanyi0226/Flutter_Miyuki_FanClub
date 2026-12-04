@@ -27,6 +27,22 @@ class PublicChatRoomPage extends StatefulWidget {
 
 class _PublicChatRoomPage extends State<PublicChatRoomPage>
     with WidgetsBindingObserver {
+  AppLocalizations get _l10n => AppLocalizations.of(context)!;
+
+  /// ChatroomService 只回傳錯誤代碼，這裡轉成目前語言的提示。
+  String _yukiError(Object error, String fallback) {
+    if (error is! FormatException) return fallback;
+    return switch (error.message) {
+      'VIP_REQUIRED' => _l10n.yuki_need_vip,
+      'SITE_DAILY_LIMIT' => _l10n.yuki_site_limit,
+      'USER_DAILY_LIMIT' => _l10n.yuki_user_limit,
+      'TOO_FAST' => _l10n.yuki_too_fast,
+      'COIN_CONFIRM' => _l10n.yuki_coin_confirm,
+      'NO_COIN' => _l10n.yuki_no_coin,
+      _ => fallback,
+    };
+  }
+
   GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   final _text_controller1 = TextEditingController();
@@ -108,9 +124,7 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(error is FormatException
-              ? error.message.toString()
-              : '暫時無法確認提問額度，請稍後再試。'),
+          content: Text(_yukiError(error, _l10n.yuki_quota_failed)),
         ));
       }
       return null;
@@ -118,22 +132,22 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
     if (!mounted) return null;
     String? notice;
     if (quota.siteFull) {
-      notice = 'Yuki 今天全站已回答 ${quota.siteLimit} 次，已達上限，請明天再來問。';
+      notice = _l10n.yuki_site_limit;
     } else if (quota.userFull) {
-      notice = '你今天已詢問 ${quota.userLimit} 次，已達每日上限，請明天再來問。';
+      notice = _l10n.yuki_user_limit;
     } else if (quota.needsCoin && quota.coin < 1) {
-      notice = '今天的 ${quota.free} 次免費提問已用完，Yuki Coin 餘額不足。';
+      notice = _l10n.yuki_no_coin;
     }
     if (notice != null) {
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('提問已達上限'),
+          title: Text(_l10n.yuki_limit_title),
           content: Text(notice!),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('知道了'),
+              child: Text(_l10n.yuki_ok),
             ),
           ],
         ),
@@ -144,20 +158,17 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('花費 Yuki Coin'),
-        content: Text(
-          '今天的 ${quota.free} 次免費提問已用完。\n'
-          '這次提問會花費 1 枚 Yuki Coin（目前 ${quota.coin} 枚），'
-          '今天還可以再問 ${quota.userLimit - quota.used} 次。\n確定要送出嗎？',
-        ),
+        title: Text(_l10n.yuki_spend_title),
+        content: Text(_l10n.yuki_spend_body(
+            quota.free, quota.coin, quota.userLimit - quota.used)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('取消'),
+            child: Text(_l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('花費 1 枚並送出'),
+            child: Text(_l10n.yuki_spend_send),
           ),
         ],
       ),
@@ -175,9 +186,7 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
       await room.askYuki(messageId, question, confirmCoin: confirmCoin);
     } catch (error) {
       if (!mounted) return;
-      final message = error is FormatException
-          ? error.message.toString()
-          : '提問已發送，但 Yuki 暫時無法回覆。';
+      final message = _yukiError(error, _l10n.yuki_no_reply);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(message)),
       );
@@ -238,8 +247,8 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
         //send message
         if (_askMode && !_canAskYuki) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Yuki 詢問模式暫時無法使用，請重新整理後再試。'),
+            SnackBar(
+              content: Text(_l10n.yuki_unavailable),
             ),
           );
           return;
@@ -249,39 +258,60 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
         final draft = _text_controller1.text;
         final question = draft.trim();
         if (asking && question.isEmpty) return;
-        if (asking) setState(() => _writingQuestion = true);
-        // 提問前先查今日額度：超過上限就提示，需要花 Yuki Coin 時先確認。
-        var confirmCoin = false;
-        if (asking) {
-          final allowed = await _checkYukiQuota();
-          if (allowed == null) return;
-          confirmCoin = allowed;
+        // 按下傳送就立即清空輸入框並顯示處理中；取消、超過上限或送出失敗時再放回。
+        _text_controller1.clear();
+        if (asking || _showYukiOption) {
+          setState(() {
+            _showYukiOption = false;
+            if (asking) {
+              _writingQuestion = true;
+              _askMode = false;
+              _waitingForYuki = true;
+            }
+          });
         }
+        void restoreDraft() {
+          if (!mounted) return;
+          if (_text_controller1.text.isEmpty) _text_controller1.text = draft;
+          if (asking) {
+            setState(() {
+              _askMode = true;
+              _waitingForYuki = false;
+            });
+          }
+        }
+
         final room = ChatroomService();
-        final messageId = await room.createMessage(
-          text: asking ? '@Yuki $question' : draft,
-          senderImgUrl: (InitData.miyukiUser.imgUrl != null)
-              ? InitData.miyukiUser.imgUrl!
-              : '',
-          senderName: (InitData.miyukiUser.vip == false)
-              ? InitData.miyukiUser.name!
-              : '❆ ${InitData.miyukiUser.name}',
-        );
+        var confirmCoin = false;
+        final String messageId;
+        try {
+          // 提問前先查今日額度：超過上限就提示，需要花 Yuki Coin 時先確認。
+          if (asking) {
+            final allowed = await _checkYukiQuota();
+            if (allowed == null) {
+              restoreDraft();
+              return;
+            }
+            confirmCoin = allowed;
+          }
+          messageId = await room.createMessage(
+            text: asking ? '@Yuki $question' : draft,
+            senderImgUrl: (InitData.miyukiUser.imgUrl != null)
+                ? InitData.miyukiUser.imgUrl!
+                : '',
+            senderName: (InitData.miyukiUser.vip == false)
+                ? InitData.miyukiUser.name!
+                : '❆ ${InitData.miyukiUser.name}',
+          );
+        } catch (_) {
+          restoreDraft();
+          rethrow;
+        }
         if (!mounted) {
           if (asking) {
             unawaited(_waitForYuki(room, messageId, question, confirmCoin));
           }
           return;
-        }
-        _text_controller1.text = '';
-        if (asking || _showYukiOption) {
-          setState(() {
-            _showYukiOption = false;
-            if (asking) {
-              _askMode = false;
-              _waitingForYuki = true;
-            }
-          });
         }
         if (asking) {
           unawaited(_waitForYuki(room, messageId, question, confirmCoin));
@@ -300,7 +330,7 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
       } catch (e) {
         if (mounted && _writingQuestion) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('提問未送出，請稍後再試。')),
+            SnackBar(content: Text(_l10n.yuki_not_sent)),
           );
         }
         print(e.toString());
@@ -502,8 +532,8 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
-                        child: const Text(
-                          '問問Yuki',
+                        child: Text(
+                          _l10n.yuki_ask,
                           style: TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ),
@@ -518,7 +548,7 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
                       child: Semantics(
                         liveRegion: true,
                         child: Text(
-                          'Yuki 正在查詢資料中…',
+                          _l10n.yuki_searching,
                           style: TextStyle(color: yukiWebMuted),
                         ),
                       ),
@@ -565,7 +595,7 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
                                 Padding(
                                   padding: const EdgeInsets.only(top: 6),
                                   child: InputChip(
-                                    label: const Text('問問Yuki'),
+                                    label: Text(_l10n.yuki_ask),
                                     labelStyle: const TextStyle(
                                       color: Colors.white,
                                       fontWeight: FontWeight.w600,
@@ -578,7 +608,8 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
                                     side:
                                         const BorderSide(color: yukiWebAccent),
                                     deleteIconColor: yukiWebMuted,
-                                    deleteButtonTooltipMessage: '取消詢問模式',
+                                    deleteButtonTooltipMessage:
+                                        _l10n.yuki_ask_cancel,
                                     onDeleted: _writingQuestion
                                         ? null
                                         : () =>
@@ -615,11 +646,9 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
                                   enabledBorder: InputBorder.none,
                                   focusedBorder: InputBorder.none,
                                   hintText: _askMode
-                                      ? '輸入想問的問題…'
-                                      : AppLocalizations.of(context)!
-                                          .type_here,
-                                  hintStyle:
-                                      TextStyle(color: Colors.grey[500]),
+                                      ? _l10n.yuki_ask_hint
+                                      : AppLocalizations.of(context)!.type_here,
+                                  hintStyle: TextStyle(color: Colors.grey[500]),
                                 ),
                               ),
                             ],

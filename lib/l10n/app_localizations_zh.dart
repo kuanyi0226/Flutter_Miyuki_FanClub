@@ -278,4 +278,63 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get rated => '您已評分';
+
+  @override
+  String get yuki_ask => '問問Yuki';
+
+  @override
+  String get yuki_ask_cancel => '取消詢問模式';
+
+  @override
+  String get yuki_ask_hint => '輸入想問的問題…';
+
+  @override
+  String get yuki_searching => 'Yuki 正在查詢資料中…';
+
+  @override
+  String get yuki_unavailable => 'Yuki 詢問模式暫時無法使用，請重新整理後再試。';
+
+  @override
+  String get yuki_not_sent => '提問未送出，請稍後再試。';
+
+  @override
+  String get yuki_no_reply => '提問已發送，但 Yuki 暫時無法回覆。';
+
+  @override
+  String get yuki_quota_failed => '暫時無法確認提問額度，請稍後再試。';
+
+  @override
+  String get yuki_need_vip => 'Yuki 詢問模式需要已驗證信箱的 VIP 帳號。';
+
+  @override
+  String get yuki_site_limit => 'Yuki 今天全站回答次數已達上限，請明天再來問。';
+
+  @override
+  String get yuki_user_limit => '你今天的提問次數已達每日上限，請明天再來問。';
+
+  @override
+  String get yuki_too_fast => '詢問太頻繁，請稍後再試。';
+
+  @override
+  String get yuki_coin_confirm => '今天的免費提問已用完，請確認花費 Yuki Coin 後再問一次。';
+
+  @override
+  String get yuki_no_coin => '今天的免費提問已用完，Yuki Coin 餘額不足。';
+
+  @override
+  String get yuki_limit_title => '提問已達上限';
+
+  @override
+  String get yuki_ok => '知道了';
+
+  @override
+  String get yuki_spend_title => '花費 Yuki Coin';
+
+  @override
+  String yuki_spend_body(int free, int coin, int left) {
+    return '今天的 $free 次免費提問已用完。\n這次提問會花費 1 枚 Yuki Coin（目前 $coin 枚），今天還可以再問 $left 次。\n確定要送出嗎？';
+  }
+
+  @override
+  String get yuki_spend_send => '花費 1 枚並送出';
 }

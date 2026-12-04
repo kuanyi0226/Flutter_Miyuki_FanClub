@@ -11,7 +11,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="yuki_club_web">
+  <meta name="apple-mobile-web-app-title" content="Yuki Club">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 
@@ -31,6 +31,30 @@
         });
       } catch (_) {}
     })();
+  </script>
+
+  <script>
+    // PWA 安裝：Android／電腦版 Chrome 會送出 beforeinstallprompt，先存起來給選單的「Download App」使用。
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      window.yukiInstallEvent = event;
+    });
+    window.addEventListener('appinstalled', () => { window.yukiInstallEvent = null; });
+    // 能直接安裝就跳出系統安裝視窗；否則回傳裝置類型，由網站顯示安裝教學。
+    window.yukiInstall = () => {
+      if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return 'installed';
+      const event = window.yukiInstallEvent;
+      if (event) {
+        window.yukiInstallEvent = null;
+        event.prompt();
+        return 'prompted';
+      }
+      const ua = navigator.userAgent;
+      const ios = /iPad|iPhone|iPod/.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (ios) return /CriOS/.test(ua) ? 'ios-chrome' : 'ios-safari';
+      return /Android/.test(ua) ? 'android' : 'desktop';
+    };
   </script>
 
   <link rel="stylesheet" type="text/css" href="splash/style.css">

@@ -13,8 +13,8 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 import '../services/firebase/official_service.dart';
+import '../widgets/InstallGuideDialog.dart';
 import 'concert/concert_page.dart';
 import './setting_system/settings_page.dart';
 import 'Yuki_Sekai/yuki_world_entry.dart';
@@ -244,9 +244,8 @@ class _HomeDrawerPageState extends State<HomeDrawerPage> {
           (kIsWeb)
               ? ListTile(
                   leading: Icon(Icons.android),
-                  title: Text('アプリをダウンロードする Download Android App'),
-                  onTap: () => launchUrlString(Uri.decodeComponent(
-                      'https://play.google.com/store/apps/details?id=com.yukiclub.yukiclub')),
+                  title: Text('アプリをダウンロードする Download App'),
+                  onTap: () => installWebApp(context),
                 )
               : Container(),
           (kIsWeb)

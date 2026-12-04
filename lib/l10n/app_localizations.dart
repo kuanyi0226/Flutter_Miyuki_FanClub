@@ -639,6 +639,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have rated'**
   String get rated;
+
+  /// No description provided for @yuki_ask.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Yuki'**
+  String get yuki_ask;
+
+  /// No description provided for @yuki_ask_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit ask mode'**
+  String get yuki_ask_cancel;
+
+  /// No description provided for @yuki_ask_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your question…'**
+  String get yuki_ask_hint;
+
+  /// No description provided for @yuki_searching.
+  ///
+  /// In en, this message translates to:
+  /// **'Yuki is looking it up…'**
+  String get yuki_searching;
+
+  /// No description provided for @yuki_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Yuki is unavailable right now. Please reload and try again.'**
+  String get yuki_unavailable;
+
+  /// No description provided for @yuki_not_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question was not sent. Please try again later.'**
+  String get yuki_not_sent;
+
+  /// No description provided for @yuki_no_reply.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question was sent, but Yuki cannot reply right now.'**
+  String get yuki_no_reply;
+
+  /// No description provided for @yuki_quota_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check your question quota. Please try again later.'**
+  String get yuki_quota_failed;
+
+  /// No description provided for @yuki_need_vip.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Yuki requires a VIP account with a verified email.'**
+  String get yuki_need_vip;
+
+  /// No description provided for @yuki_site_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Yuki has reached today\'s site-wide limit. Please ask again tomorrow.'**
+  String get yuki_site_limit;
+
+  /// No description provided for @yuki_user_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached your daily question limit. Please ask again tomorrow.'**
+  String get yuki_user_limit;
+
+  /// No description provided for @yuki_too_fast.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many questions in a short time. Please try again later.'**
+  String get yuki_too_fast;
+
+  /// No description provided for @yuki_coin_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used today\'s free questions. Confirm spending a Yuki Coin and ask again.'**
+  String get yuki_coin_confirm;
+
+  /// No description provided for @yuki_no_coin.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used today\'s free questions and do not have enough Yuki Coin.'**
+  String get yuki_no_coin;
+
+  /// No description provided for @yuki_limit_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Question limit reached'**
+  String get yuki_limit_title;
+
+  /// No description provided for @yuki_ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get yuki_ok;
+
+  /// No description provided for @yuki_spend_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend Yuki Coin'**
+  String get yuki_spend_title;
+
+  /// No description provided for @yuki_spend_body.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used today\'s {free} free questions.\nThis question costs 1 Yuki Coin (balance: {coin}). You can ask {left} more today.\nSend it?'**
+  String yuki_spend_body(int free, int coin, int left);
+
+  /// No description provided for @yuki_spend_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend 1 and send'**
+  String get yuki_spend_send;
 }
 
 class _AppLocalizationsDelegate

@@ -36,7 +36,10 @@ class ChatroomService {
     if (token == null || askYukiUrl.isEmpty) {
       throw StateError('Yuki Ask Mode is unavailable.');
     }
-    return {'Authorization': 'Bearer $token', 'Content-Type': 'application/json'};
+    return {
+      'Authorization': 'Bearer $token',
+      'Content-Type': 'application/json'
+    };
   }
 
   /// 送出提問前查詢今日額度，用來顯示上限提示與 Yuki Coin 確認。
@@ -46,7 +49,7 @@ class ChatroomService {
             headers: await _yukiHeaders(), body: '{}')
         .timeout(const Duration(seconds: 15));
     if (response.statusCode == 403) {
-      throw const FormatException('Yuki 詢問模式需要已驗證信箱的 VIP 帳號。');
+      throw const FormatException('VIP_REQUIRED');
     }
     if (response.statusCode != 200) {
       throw StateError('Yuki quota failed (${response.statusCode}).');
@@ -93,13 +96,8 @@ class ChatroomService {
       sender_uid: InitData.miyukiUser.uid!,
       senderName: senderName,
       senderImgUrl: senderImgUrl,
-      sentTime: DateTime(
-        now.year,
-        now.month,
-        now.day,
-        now.hour,
-        now.minute,
-      ),
+      // 存完整時間（含秒）：只存到分鐘會讓同一分鐘內的新提問排到 Yuki 上一則回答之前。
+      sentTime: now,
     );
     final json = message.toJson();
 
@@ -127,21 +125,21 @@ class ChatroomService {
     if (response.statusCode == 429) {
       final code = _responseCode(response.body);
       if (code == 'SITE_DAILY_LIMIT') {
-        throw const FormatException('Yuki 今天全站已回答 300 次，請明天再問。');
+        throw const FormatException('SITE_DAILY_LIMIT');
       }
       if (code == 'USER_DAILY_LIMIT') {
-        throw const FormatException('你今天已詢問 30 次，請明天再問。');
+        throw const FormatException('USER_DAILY_LIMIT');
       }
-      throw const FormatException('詢問太頻繁，請稍後再試。');
+      throw const FormatException('TOO_FAST');
     }
     if (response.statusCode == 402) {
       if (_responseCode(response.body) == 'COIN_CONFIRM') {
-        throw const FormatException('今天的免費提問已用完，請確認花費 Yuki Coin 後再問一次。');
+        throw const FormatException('COIN_CONFIRM');
       }
-      throw const FormatException('今天的 5 次免費額度已用完，Yuki Coin 餘額不足。');
+      throw const FormatException('NO_COIN');
     }
     if (response.statusCode == 403) {
-      throw const FormatException('Yuki 詢問模式需要已驗證信箱的 VIP 帳號。');
+      throw const FormatException('VIP_REQUIRED');
     }
     if (response.statusCode != 200) {
       throw StateError('Yuki request failed (${response.statusCode}).');
