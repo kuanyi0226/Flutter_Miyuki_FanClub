@@ -155,7 +155,8 @@
     { "name": "ハッピー・マグカップ", "spec": "", "price": "￥1,000", "image": "goods09.jpg" },
     { "name": "オリジナル・フォトタオル", "spec": "", "price": "￥3,000", "image": "goods10.jpg" },
     { "name": "プリクラ・シール", "spec": "２種", "price": "￥1,000", "image": "goods11.jpg" },
-    { "name": "ブリキトランポ", "spec": "", "price": "￥2,000", "image": "goods12.jpg" }
+    { "name": "ブリキトランポ", "spec": "", "price": "￥2,000", "image": "goods12.jpg" },
+    { "name": "'98ツアーＴシャツ", "spec": "", "price": "", "image": "goods13.jpg" }
   ],
   "source": "https://web.archive.org/web/20160313084006/http://miyuki-lab.jp/live/music/c1998/01.shtml"
 }

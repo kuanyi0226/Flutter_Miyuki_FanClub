@@ -685,10 +685,16 @@
       "image": "goods06.jpg"
     },
     {
-      "name": "香水３点セット",
-      "spec": "（MID NIGHT FOREST・２月すみれ・７月夢）",
-      "price": "￥6,000",
+      "name": "香水「２月すみれ」",
+      "spec": "",
+      "price": "￥2,500",
       "image": "goods07.jpg"
+    },
+    {
+      "name": "香水「７月夢」",
+      "spec": "",
+      "price": "￥2,500",
+      "image": "goods08.jpg"
     }
   ],
   "source": "https://web.archive.org/web/20160518041527/http://miyuki-lab.jp/live/music/c1990/01.shtml"

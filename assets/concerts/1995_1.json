@@ -50,6 +50,9 @@
     { "date": "1995-04-26", "venue": "香港文化中心大劇院", "area": "香港市", "org": "耀榮娯樂（中國）有限公司・三葉推廣有限公司", "start": "19:30", "fees": ["＄580", "＄480", "＄380", "＄280"], "setlist": 1 }
   ],
   "credits": [],
-  "goods": [],
+  "goods": [
+    { "name": "LOVE OR NOTHING 中島美雪 '95演唱會紀念版（四枚組）", "spec": "", "price": "", "image": "goods01.jpg" },
+    { "name": "公演パンフレット", "spec": "", "price": "", "image": "goods02.jpg" }
+  ],
   "source": "https://web.archive.org/web/20160524143621/http://miyuki-lab.jp/live/music/c1995b/01.shtml"
 }
