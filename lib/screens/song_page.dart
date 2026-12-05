@@ -136,7 +136,9 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
               content: TextField(
                 autofocus: true,
                 minLines: 2,
-                maxLines: 5,
+                // 不限行數，讓整個對話框捲動：網頁版輸入框內部捲動後，瀏覽器接收點擊的
+                // 隱藏輸入框不會跟著捲，手機上點哪裡指標都會跑到別行
+                maxLines: null,
                 keyboardType: TextInputType.multiline,
                 controller: commentController,
                 decoration: InputDecoration(
