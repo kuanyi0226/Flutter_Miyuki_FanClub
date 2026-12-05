@@ -4,12 +4,15 @@ import '../class/Concert.dart';
 import '../class/MiyukiUser.dart';
 
 class InitData {
-  static MiyukiUser miyukiUser =
+  static MiyukiUser miyukiUser = emptyMiyukiUser();
+  static const defaultGarment = 'y2006_pink_dress';
+
+  static MiyukiUser emptyMiyukiUser() =>
       MiyukiUser(name: 'No Name', email: 'No data', vip: false);
   static String todaySong = 'No Song';
   //static YukiSekai yukiSekai = YukiSekai();
   static String curr_worldName = 'y2006';
-  static String curr_garment = 'y2006_pink_dress';
+  static String curr_garment = defaultGarment;
   static bool isInSekai = false;
   static List<PlayerInfo> playersInfo = [];
   static bool turnOnEffect = true;

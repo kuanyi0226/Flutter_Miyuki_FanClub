@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_weather_bg_null_safety/flutter_weather_bg.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:in_app_update/in_app_update.dart';
@@ -30,6 +31,7 @@ import './web_home_viewport.dart'
     if (dart.library.html) './web_home_viewport_web.dart';
 
 import '../class/Message.dart';
+import '../navigation/web_paths.dart';
 import '../materials/colors.dart';
 
 import '../services/firebase/message_service.dart';
@@ -260,6 +262,10 @@ class _MyHomePageState extends State<MyHomePage>
 
   Future<void> _openTodaySong() async {
     if (InitData.todaySong == 'No Song') return;
+    if (kIsWeb) {
+      context.push(WebPaths.song(InitData.todaySong));
+      return;
+    }
     final song = await Song.readSong(InitData.todaySong);
     if (!mounted) return;
     Navigator.of(context).push(
@@ -277,18 +283,12 @@ class _MyHomePageState extends State<MyHomePage>
         openSong: _openTodaySong,
         openSearch: () =>
             showSearch(context: context, delegate: CustomSearchDelegate()),
-        openChat: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => PublicChatRoomPage()),
-        ),
-        openConcert: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => ConcertPage()),
-        ),
+        openChat: () => context.push(WebPaths.chat),
+        openConcert: () => context.push(WebPaths.concerts),
         openYakai: () => Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => YakaiPage()),
         ),
-        openWorld: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const YukiWorldEntry()),
-        ),
+        openWorld: () => context.push(WebPaths.world),
         messages: _messageStream,
         messageController: controller1,
         messageChannel: currentMessage,

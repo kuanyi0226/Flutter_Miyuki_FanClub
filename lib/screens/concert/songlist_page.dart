@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 import 'package:project5_miyuki/widgets/web_page_shell.dart';
 
@@ -7,6 +10,8 @@ import '../../class/ConcertInfo.dart';
 import '../../class/MyDecoder.dart';
 import '../../class/Song.dart';
 import '../../services/string_service.dart';
+import '../../navigation/web_paths.dart';
+import '../../navigation/web_session.dart';
 import '../song_page.dart';
 import 'concert_info_view.dart';
 
@@ -14,15 +19,22 @@ import 'concert_info_view.dart';
 class SonglistPage extends StatefulWidget {
   final Concert? concert;
   final String? concert_type;
-  const SonglistPage({super.key, this.concert, required this.concert_type});
+  final String? concertId;
+  const SonglistPage({
+    super.key,
+    this.concert,
+    this.concertId,
+    required this.concert_type,
+  });
 
   @override
   State<SonglistPage> createState() => _PageState();
 }
 
 class _PageState extends State<SonglistPage> {
-  Concert get concert => widget.concert!;
-  String get _id => '${concert.year}_${concert.year_index}';
+  String get _id =>
+      widget.concertId ??
+      '${widget.concert!.year}_${widget.concert!.year_index}';
 
   late final Future<ConcertInfo?> _info = ConcertInfo.load(_id).then((info) {
     // 網頁版中日文字型是遇到新字才下載，先排版一次避免切分頁時缺字
@@ -75,30 +87,40 @@ class _PageState extends State<SonglistPage> {
     }
     final videoConcert = await _videoConcert();
     if (!mounted) return;
-    Navigator.of(context).push(MaterialPageRoute(
-        builder: (context) => SongPage(
-              concert: videoConcert,
-              song_index: _videoIndex(videoConcert, item),
-              song: Song(
-                name: item.song,
-                author: (song.author != '') ? song.author : '中島みゆき',
-                composer: (song.composer != '') ? song.composer : '中島みゆき',
-                live: song.live,
-                lyrics_jp: song.lyrics_jp,
-                lyrics_cn: song.lyrics_cn,
-                lyrics_en: song.lyrics_en,
-                comment: song.comment,
-                review_cn: song.review_cn,
-                review_en: song.review_en,
-                ratings: song.ratings,
-              ),
-            )));
+    final track = _videoIndex(videoConcert, item);
+    final page = SongPage(
+      concert: videoConcert,
+      song_index: track,
+      song: Song(
+        name: item.song,
+        author: song.author != '' ? song.author : '中島みゆき',
+        composer: song.composer != '' ? song.composer : '中島みゆき',
+        live: song.live,
+        lyrics_jp: song.lyrics_jp,
+        lyrics_cn: song.lyrics_cn,
+        lyrics_en: song.lyrics_en,
+        comment: song.comment,
+        review_cn: song.review_cn,
+        review_en: song.review_en,
+        ratings: song.ratings,
+      ),
+    );
+    if (kIsWeb) {
+      final session = context.read<WebSession>();
+      context.push(
+        WebPaths.song(item.song, concertId: _id, track: track),
+        extra: (session.generation, page),
+      );
+      return;
+    }
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
   }
 
   /// 歌曲頁的影片仍用舊 songs 陣列的位置命名（{位置}_0.mp4），
   /// 沒帶 songs 時讀一次 Firestore concerts/{id} 取得。
   Concert? _videoConcertCache;
   Future<Concert> _videoConcert() async {
+    final concert = widget.concert ?? (await _info)!.toConcert();
     if (concert.songs != null) return concert;
     if (_videoConcertCache == null) {
       final read = await Concert.readConcert(_id);

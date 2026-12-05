@@ -30,10 +30,21 @@ class _LoginPageState extends State<LoginPage> {
 
   //sign in method
   void signIn() async {
-    //show loading circle(continuous)
-    showDialog(
-        context: context,
-        builder: (context) => Center(child: CircularProgressIndicator()));
+    final navigator = Navigator.of(context, rootNavigator: true);
+    final loadingDialog = DialogRoute<void>(
+      context: context,
+      builder: (context) => const Center(child: CircularProgressIndicator()),
+    );
+    navigator.push(loadingDialog);
+
+    void closeLoading() {
+      if (loadingDialog.isCurrent) {
+        navigator.pop();
+      } else if (loadingDialog.isActive) {
+        navigator.removeRoute(loadingDialog);
+      }
+    }
+
     //try to sign in
     try {
       await FirebaseAuth.instance.signInWithEmailAndPassword(
@@ -41,8 +52,10 @@ class _LoginPageState extends State<LoginPage> {
         password: _passwordController.text.trim(),
       );
       //pop the loading circle: successfully login
-      Navigator.pop(context);
+      closeLoading();
     } on FirebaseAuthException catch (err) {
+      closeLoading();
+      if (!mounted) return;
       String errMessage = err.code;
       if (err.code.toString() == 'user-not-found')
         errMessage = AppLocalizations.of(context)!.user_not_found;
@@ -54,8 +67,6 @@ class _LoginPageState extends State<LoginPage> {
         errMessage = AppLocalizations.of(context)!.channel_error;
       else if (err.code.toString() == 'wrong_password')
         errMessage = AppLocalizations.of(context)!.wrong_password;
-      //pop the loading circle: failed to login
-      Navigator.pop(context);
       //show error to user
       _showErrorMessage(errMessage);
     }

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../navigation/web_paths.dart';
 import 'package:flutter/services.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:project5_miyuki/class/ChatMessage.dart';
@@ -799,6 +801,10 @@ Widget buildMessage(ChatMessage message, BuildContext context) {
                       onTap: () async {
                         //remove label: ###song_name###
                         String final_name = message.text.substring(15);
+                        if (kIsWeb) {
+                          context.push(WebPaths.song(final_name));
+                          return;
+                        }
                         //create song object
                         Song shareSong = await Song.readSong(final_name);
                         Navigator.of(context).push(MaterialPageRoute(

@@ -1,6 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:provider/provider.dart';
+import '../../navigation/web_session.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 import '../../services/firebase/auth_service.dart';
 
@@ -32,53 +34,79 @@ class _RegisterPageState extends State<RegisterPage> {
 
   //sign up method
   void signUp() async {
-    //show loading circle(continuous)
-    showDialog(
-        context: context,
-        builder: (context) => Center(child: CircularProgressIndicator()));
+    final navigator = Navigator.of(context, rootNavigator: true);
+    final loadingDialog = DialogRoute<void>(
+      context: context,
+      builder: (context) => const Center(child: CircularProgressIndicator()),
+    );
+    navigator.push(loadingDialog);
+
+    void closeLoading() {
+      if (loadingDialog.isCurrent) {
+        navigator.pop();
+      } else if (loadingDialog.isActive) {
+        navigator.removeRoute(loadingDialog);
+      }
+    }
+
     //try to creating user
     try {
       //check whether the name is empty
       if (_userNameController.text.trim() == '') {
         //pop the loading circle: failed to sign up
-        Navigator.pop(context);
+        closeLoading();
         _showErrorMessage(AppLocalizations.of(context)!.type_username);
         return;
       }
       //check the number of password is longer than 6
       if (_passwordController.text.trim().length < 6) {
         //pop the loading circle: failed to sign up
-        Navigator.pop(context);
+        closeLoading();
         _showErrorMessage(AppLocalizations.of(context)!.password_length_error);
         return;
       }
       //check whether the confirm password is correct
       if (_passwordController.text.trim() ==
           _confirmPasswordController.text.trim()) {
+        final email = _emailController.text.trim();
+        final password = _passwordController.text.trim();
+        final name = _userNameController.text.trim();
+        final webSession = kIsWeb ? context.read<WebSession?>() : null;
+        if (webSession != null) {
+          await webSession.register(() async {
+            await FirebaseAuth.instance.createUserWithEmailAndPassword(
+              email: email,
+              password: password,
+            );
+            await MiyukiUser.createUser(name: name, email: email);
+          });
+          closeLoading();
+          return;
+        }
         await FirebaseAuth.instance.createUserWithEmailAndPassword(
-          email: _emailController.text.trim(),
-          password: _passwordController.text.trim(),
+          email: email,
+          password: password,
         );
         //pop the loading circle: failed to sign up
-        Navigator.pop(context);
+        closeLoading();
         //create miyuki user info
         MiyukiUser.createUser(
             name: _userNameController.text.trim(),
             email: _emailController.text.trim());
       } else {
         //pop the loading circle: successfully sign up
-        Navigator.pop(context);
+        closeLoading();
         //confirm password doesn't match
         _showErrorMessage(AppLocalizations.of(context)!.password_not_match);
       }
-    } on FirebaseAuthException catch (err) {
+    } on FirebaseException catch (err) {
       String errMessage = err.code.toString();
       if (errMessage == 'email-already-in-use')
         errMessage = AppLocalizations.of(context)!.email_already_in_use;
       //pop the loading circle: failed to sign up
-      Navigator.pop(context);
+      closeLoading();
       //show error to user
-      _showErrorMessage(err.code);
+      if (mounted) _showErrorMessage(err.code);
     }
   }
 

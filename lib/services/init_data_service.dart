@@ -23,25 +23,56 @@ class InitDataService {
   }
 
   static Future<MiyukiUser> readMiyukiUser() async {
-    User? user;
-    String? userEmail;
-    user = await FirebaseAuth.instance.currentUser;
-    userEmail = user!.email;
-    InitData.miyukiUser = await MiyukiUser.readUser(userEmail!);
-    InitData.miyukiUser.uid = user.uid;
-    InitData.miyukiUser.imgUrl = user.photoURL;
-    print('welcome ${InitData.miyukiUser.name} ${user.uid}');
+    final user = FirebaseAuth.instance.currentUser!;
+    final member = await _loadMiyukiUser(user);
+    _applyMiyukiUser(member);
+    return member;
+  }
 
-    //init current garment
-    for (String collection in InitData.miyukiUser.collections!) {
-      if (collection.startsWith('[garment]')) {
-        if (collection.contains('[current]')) {
-          InitData.curr_garment =
-              collection.replaceFirst('[garment][current]', '');
-        }
+  static Future<void> initializeWebSession(
+    User user, {
+    required bool Function() isCurrentSession,
+  }) async {
+    final member = await _loadMiyukiUser(
+      user,
+      isCurrentSession: isCurrentSession,
+    );
+    if (!isCurrentSession()) return;
+    final songs = await RemoteConfigService().fetchAllSongs();
+    if (!isCurrentSession()) return;
+
+    _applyMiyukiUser(member);
+    InitData.allSongs = songs;
+  }
+
+  static void clearWebAccountData() {
+    InitData.miyukiUser = InitData.emptyMiyukiUser();
+    InitData.curr_garment = InitData.defaultGarment;
+    InitData.checkinDate = '';
+  }
+
+  static Future<MiyukiUser> _loadMiyukiUser(
+    User user, {
+    bool Function()? isCurrentSession,
+  }) async {
+    final member = await MiyukiUser.readUser(
+      user.email!,
+      isCurrentSession: isCurrentSession,
+    );
+    member.uid = user.uid;
+    member.imgUrl = user.photoURL;
+    return member;
+  }
+
+  static void _applyMiyukiUser(MiyukiUser member) {
+    InitData.miyukiUser = member;
+    for (final collection in member.collections ?? const []) {
+      if (collection is String &&
+          collection.startsWith('[garment]') &&
+          collection.contains('[current]')) {
+        InitData.curr_garment =
+            collection.replaceFirst('[garment][current]', '');
       }
     }
-
-    return InitData.miyukiUser;
   }
 }

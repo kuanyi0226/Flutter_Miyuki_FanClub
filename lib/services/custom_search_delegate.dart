@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../navigation/web_paths.dart';
 import '../services/string_service.dart';
 import '../class/Song.dart';
 import '../materials/InitData.dart';
@@ -45,6 +48,10 @@ class CustomSearchDelegate extends SearchDelegate {
         return ListTile(
           title: Text(result_display),
           onTap: () async {
+            if (kIsWeb) {
+              context.push(WebPaths.song(result));
+              return;
+            }
             Song currSong = await Song.readSong(result);
             Navigator.of(context).push(MaterialPageRoute(
                 builder: (context) => SongPage(
@@ -74,6 +81,10 @@ class CustomSearchDelegate extends SearchDelegate {
         return ListTile(
           title: Text(result_display),
           onTap: () async {
+            if (kIsWeb) {
+              context.push(WebPaths.song(result));
+              return;
+            }
             Song currSong = await Song.readSong(result);
             Navigator.of(context).push(MaterialPageRoute(
                 builder: (context) => SongPage(

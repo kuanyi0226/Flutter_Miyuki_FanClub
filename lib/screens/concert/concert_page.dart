@@ -2,12 +2,14 @@ import 'package:project5_miyuki/widgets/ClubCachedImage.dart';
 import 'package:project5_miyuki/widgets/web_page_shell.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:project5_miyuki/materials/InitData.dart';
 import 'package:project5_miyuki/materials/colors.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 import '../../class/Concert.dart';
 import '../../class/ConcertInfo.dart';
 import 'songlist_page.dart';
+import '../../navigation/web_paths.dart';
 import '../../services/string_service.dart';
 
 class ConcertPage extends StatefulWidget {
@@ -150,13 +152,8 @@ Widget _buildWebConcertCard(Concert concert, BuildContext context) {
     key: ValueKey('concert-${concert.year}-${concert.year_index}'),
     child: InkWell(
       borderRadius: BorderRadius.circular(18),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => SonglistPage(
-            concert: concert,
-            concert_type: "Concert",
-          ),
-        ),
+      onTap: () => context.push(
+        WebPaths.concert('${concert.year}_${concert.year_index}'),
       ),
       child: Padding(
         padding: const EdgeInsets.all(14),
@@ -203,13 +200,8 @@ Widget _buildWebConcertListTile(Concert concert, BuildContext context) {
     key: ValueKey('concert-list-${concert.year}-${concert.year_index}'),
     child: InkWell(
       borderRadius: BorderRadius.circular(18),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => SonglistPage(
-            concert: concert,
-            concert_type: 'Concert',
-          ),
-        ),
+      onTap: () => context.push(
+        WebPaths.concert('${concert.year}_${concert.year_index}'),
       ),
       child: Padding(
         padding: const EdgeInsets.all(12),

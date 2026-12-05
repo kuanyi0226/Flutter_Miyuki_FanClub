@@ -181,6 +181,26 @@
       }, { capture: true, passive: false });
     })();
   </script>
+  <script>
+    // 新開深層連結時只加一次站內返回位置。重整、前進與返回保留原紀錄。
+    (() => {
+      const home = new URL(document.baseURI);
+      const destination = window.location.href;
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (history.state !== null ||
+          (navigation && navigation.type !== 'navigate') ||
+          home.origin !== location.origin ||
+          location.pathname === home.pathname ||
+          !location.pathname.startsWith(home.pathname)) return;
+
+      try {
+        history.replaceState(null, '', home);
+        history.pushState(null, '', destination);
+      } catch (_) {
+        if (location.href !== destination) location.replace(destination);
+      }
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

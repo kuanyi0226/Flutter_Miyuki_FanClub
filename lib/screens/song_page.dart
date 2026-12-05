@@ -2,11 +2,14 @@ import 'package:animated_background/animated_background.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:project5_miyuki/services/firebase/analytics_service.dart';
 import 'package:project5_miyuki/widgets/RatingCard.dart';
 import '../class/MiyukiUser.dart';
 import '../materials/InitData.dart';
+import '../navigation/web_paths.dart';
+import '../navigation/web_session.dart';
 import '../screens/yakai/yakai_songlist_page.dart';
 import '../services/firebase/report_service.dart';
 import 'package:provider/provider.dart';
@@ -100,6 +103,10 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
   int _curr_index = 1;
 
   void _onTap(int index) {
+    if (kIsWeb && index == 0) {
+      context.go(WebPaths.home);
+      return;
+    }
     setState(() {
       _curr_index = index;
     });
@@ -348,6 +355,22 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
     print('Current Concert:' + newConcert.name);
     print('Current song index:' + newSongIndex.toString());
 
+    if (!mounted) return;
+    final page = SongPage(
+      concert: newConcert,
+      song_index: newSongIndex,
+      song: song,
+    );
+    if (kIsWeb &&
+        ModalRoute.of(context)?.settings.name == WebPaths.songPattern) {
+      final session = context.read<WebSession>();
+      context.pushReplacement(
+        WebPaths.song(song!.name, concertId: concertYear, track: newSongIndex),
+        extra: (session.generation, page),
+      );
+      return;
+    }
+
     //switch video
     Navigator.pop(context);
     //push without animation
@@ -355,8 +378,7 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
         context,
         PageRouteBuilder(
             transitionDuration: const Duration(seconds: 0),
-            pageBuilder: (_, __, ___) => SongPage(
-                concert: newConcert, song_index: newSongIndex, song: song)));
+            pageBuilder: (_, __, ___) => page));
   }
 
   @override
@@ -445,6 +467,12 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                                                         yakai_year:
                                                             concertYear)));
                                       } else {
+                                        if (kIsWeb) {
+                                          context.push(
+                                            WebPaths.concert(concertYear),
+                                          );
+                                          return;
+                                        }
                                         //Concert
                                         //Read the concert tapped
                                         Concert tap_concert =

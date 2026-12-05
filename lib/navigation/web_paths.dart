@@ -1,0 +1,39 @@
+class WebPaths {
+  static const home = '/';
+  static const login = '/login';
+  static const concerts = '/concerts';
+  static const concertPattern = '/concerts/:concertId';
+  static const songPattern = '/songs/:songId';
+  static const chat = '/chat';
+  static const world = '/yuki-world';
+  static final concertIdPattern = RegExp(r'^\d{4}_\d+$');
+
+  static String concert(String concertId) =>
+      '$concerts/${Uri.encodeComponent(concertId)}';
+
+  static String song(String songId, {String? concertId, int? track}) => Uri(
+        pathSegments: ['', 'songs', songId],
+        queryParameters: concertId == null || track == null
+            ? null
+            : {'concert': concertId, 'track': track.toString()},
+      ).toString();
+
+  static String loginFor(Uri destination) => destination.path == home
+      ? login
+      : Uri(path: login, queryParameters: {
+          'next': destination.toString(),
+        }).toString();
+
+  static String afterLogin(Uri loginUri) {
+    final next = Uri.tryParse(loginUri.queryParameters['next'] ?? '');
+    if (next == null ||
+        next.hasScheme ||
+        next.hasAuthority ||
+        !next.path.startsWith('/') ||
+        next.path.startsWith('//') ||
+        next.path == login) {
+      return home;
+    }
+    return next.toString();
+  }
+}
