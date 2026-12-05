@@ -1,0 +1,190 @@
+{
+  "id": "1993_0",
+  "title": "EAST ASIA",
+  "kana": "いーすとえいじあ",
+  "duration": "2時間00分",
+  "intro": "",
+  "production": "【企画制作】(財)ヤマハ音楽振興会 【後援】ポニーキャニオン",
+  "setlists": [
+    {
+      "default": true,
+      "items": [
+        "最悪",
+        {"mc": "こんばんは。中島です！"},
+        "此処じゃない何処かへ",
+        {"mc": ""},
+        "萩野原",
+        {"mc": ""},
+        "キツネ狩りの歌",
+        "LA-LA-LA",
+        {"mc": ""},
+        "ジェラシー_ジェラシー",
+        "慟哭",
+        {"mc": ""},
+        "妹じゃあるまいし",
+        "この世に二人だけ",
+        {"mc": ""},
+        {"song": "おまえの家", "note": "A.G.：中島みゆき／B.：富倉安生"},
+        {"mc": ""},
+        "僕たちの将来",
+        "親愛なる者へ",
+        {"song": "浅い眠り", "note": "New Version"},
+        "ローリング",
+        {"mc": ""},
+        "糸",
+        "EAST_ASIA",
+        {"section": "アンコール"},
+        {"mc": "メンバー紹介"},
+        {"song": "浅い眠り", "note": "Single version"}
+      ]
+    },
+    {
+      "items": [
+        "最悪",
+        {"mc": "こんばんは。中島です！"},
+        "此処じゃない何処かへ",
+        {"mc": ""},
+        "萩野原",
+        {"mc": ""},
+        "キツネ狩りの歌",
+        "LA-LA-LA",
+        {"mc": ""},
+        "ジェラシー_ジェラシー",
+        {"song": "花束を私のために", "note": "森山良子への提供曲"},
+        "慟哭",
+        {"mc": ""},
+        "妹じゃあるまいし",
+        "この世に二人だけ",
+        {"mc": ""},
+        {"song": "おまえの家", "note": "A.G.：中島みゆき／B.：富倉安生"},
+        {"mc": ""},
+        "僕たちの将来",
+        "親愛なる者へ",
+        {"song": "浅い眠り", "note": "New Version"},
+        "ローリング",
+        {"mc": ""},
+        "糸",
+        "EAST_ASIA",
+        {"section": "アンコール"},
+        {"mc": "メンバー紹介"},
+        {"song": "浅い眠り", "note": "Single version"}
+      ]
+    }
+  ],
+  "shows": [
+    {"date": "1993-02-21", "venue": "かつしかシンフォニーヒルズ", "area": "東京都葛飾区", "org": "(財)葛飾区文化振興財団", "open": "17:30", "start": "18:00", "fees": ["S ¥5,500"], "setlist": 2, "note": "初日"},
+    {"date": "1993-02-25", "venue": "浦和市文化センター", "area": "埼玉県浦和市", "org": "フリップサイド（宇都宮）", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-03-05", "venue": "大阪フェスティバルホール", "area": "大阪府大阪市", "org": "夢番地（大阪）", "start": "18:30", "fees": ["全 ¥5,500"], "setlist": 1},
+    {"date": "1993-03-06", "venue": "大阪フェスティバルホール", "area": "大阪府大阪市", "org": "毎日放送／夢番地（大阪）", "start": "18:30", "fees": ["全 ¥5,500"], "setlist": 1},
+    {"date": "1993-03-16", "venue": "愛媛県県民文化会館", "area": "愛媛県松山市", "org": "DUKE（松山）", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-03-17", "venue": "香川県県民ホール", "area": "香川県高松市", "org": "DUKE（高松）", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-03-25", "venue": "岡山市民会館", "area": "岡山県岡山市", "org": "山陽新聞社／夢番地（岡山）", "start": "18:30", "fees": ["全 ¥5,500"], "setlist": 1},
+    {"date": "1993-03-26", "venue": "広島厚生年金会館", "area": "広島県広島市", "org": "夢番地（広島）", "start": "18:30", "fees": ["全 ¥5,500"], "setlist": 1},
+    {"date": "1993-03-28", "venue": "大阪フェスティバルホール", "area": "大阪府大阪市", "org": "夢番地（大阪）", "start": "18:30", "fees": ["全 ¥5,500"], "setlist": 1},
+    {"date": "1993-03-29", "venue": "大阪フェスティバルホール", "area": "大阪府大阪市", "org": "夢番地（大阪）", "start": "18:30", "fees": ["全 ¥5,500"], "setlist": 1},
+    {"date": "1993-04-03", "venue": "北海道厚生年金会館", "area": "北海道札幌市", "org": "WESS", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-04-04", "venue": "北海道厚生年金会館", "area": "北海道札幌市", "org": "WESS", "start": "18:00", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-04-06", "venue": "釧路市民文化会館", "area": "北海道釧路市", "org": "WESS", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-04-08", "venue": "秋田県民会館", "area": "秋田県秋田市", "org": "ノースロードミュージック（秋田）", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-04-09", "venue": "青森市文化会館", "area": "青森県青森市", "org": "ノースロードミュージック（秋田）", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-04-14", "venue": "名古屋国際会議場センチュリーホール", "area": "愛知県名古屋市", "org": "サンデーフォークプロモーション（名古屋）", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-04-15", "venue": "名古屋国際会議場センチュリーホール", "area": "愛知県名古屋市", "org": "サンデーフォークプロモーション（名古屋）", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-04-19", "venue": "東京厚生年金会館", "area": "東京都新宿区", "org": "フリップサイド（東京）", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-04-20", "venue": "東京厚生年金会館", "area": "東京都新宿区", "org": "フリップサイド／ニッポン放送", "open": "18:00", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-04-21", "venue": "東京厚生年金会館", "area": "東京都新宿区", "org": "フリップサイド／ニッポン放送", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-04-23", "venue": "静岡市民文化会館", "area": "静岡県静岡市", "org": "サンデーフォークプロモーション（静岡）", "open": "18:00", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-04-26", "venue": "新潟県民会館", "area": "新潟県新潟市", "org": "FOB企画（新潟）", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-04-27", "venue": "金沢市観光会館", "area": "石川県金沢市", "org": "FOB企画（金沢）", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-04-30", "venue": "宮城県民会館", "area": "宮城県仙台市", "org": "ノースロードミュージック（仙台）", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-05-01", "venue": "宇都宮市文化会館", "area": "栃木県宇都宮市", "org": "フリップサイド（宇都宮）", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-05-06", "venue": "東京Bay ＮＫホール", "area": "千葉県浦安市", "org": "フリップサイド／ニッポン放送", "open": "18:00", "start": "19:00", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-05-07", "venue": "東京Bay ＮＫホール", "area": "千葉県浦安市", "org": "フリップサイド／ニッポン放送", "open": "18:00", "start": "19:00", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-05-10", "venue": "福岡サンパレス", "area": "福岡県福岡市", "org": "BEA", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-05-11", "venue": "福岡サンパレス", "area": "福岡県福岡市", "org": "BEA", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-05-13", "venue": "熊本市民会館", "area": "熊本県熊本市", "org": "BEA", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-05-14", "venue": "鹿児島市民文化ホール第一", "area": "鹿児島県鹿児島市", "org": "BEA", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1},
+    {"date": "1993-05-17", "venue": "那覇市民会館", "area": "沖縄県那覇市", "org": "BEA", "start": "18:30", "fees": ["S ¥5,500"], "setlist": 1, "note": "千秋楽"}
+  ],
+  "credits": [
+    {
+      "group": "CAST",
+      "rows": [
+        ["Vocal", "中島みゆき"],
+        ["Drums", "島村英二"],
+        ["Bass", "富倉安生"],
+        ["E. Guitar", "鈴木茂"],
+        ["A. Guitar", "伊丹哲也"],
+        ["Keyboards", "エルトン永田"],
+        ["Keyboards", "小林信吾"],
+        ["Saxophone", "古村敏比古"],
+        ["Percussion", "斉藤ノブ"],
+        ["Chorus", "杉本和世"],
+        ["Chorus", "坪倉唯子"]
+      ]
+    },
+    {
+      "group": "STAGE STAFF",
+      "rows": [
+        ["Musical Produce", "瀬尾一三"],
+        ["Stage Produce", "竹中良一"],
+        ["Art Direction", "堀尾幸男"],
+        ["Lighting Design", "小川幾雄"],
+        ["Stage Direction", "新川雄二, 宇田衛, 細田幸弘"],
+        ["Sound Operation", "森田佳夫, 向中野隆敏, .松浦裕行, 南谷憲司"],
+        ["Stage Produce Assist", "津嶋尚子"],
+        ["MusicaI Produce Assist", "伊藤穀"],
+        ["Lighting Oparation", "武藤研二, 林克江, 熊崎こずえ"],
+        ["Starlite", "高橋将明, MIKE ANDREWS"],
+        ["Equipment", "酒井直博, 山崎幸一郎, 金田修政, 春山昌基"],
+        ["Stage Set", "伊藤明義, 新井由香子, 田畑作衛, 神津藤男, 山上洋平"],
+        ["Transportation", "吉田正彦, 古明地弘一, 鈴木健康"],
+        ["Special Effect", "小峰邦男"],
+        ["Costume", "山瀬和美, 青柳美智子"],
+        ["Construct", "木村孝司, 宮田文雄"],
+        ["GeneraI Management", "烏野隆弘"],
+        ["Artist Managoment", "鈴木康司"],
+        ["Artist Management Assist", "西田真紀"],
+        ["Musician's Management", "藤原夕"],
+        ["Artist Promotion", "菅義夫"],
+        ["DIsc Promotion", "青木祥子"],
+        ["PONY CANYON A & R", "鈴木巧一"],
+        ["Secretary", "林篤子"],
+        ["YAMAHA Artist Hearth", "太田辰美, 衣里厚彦"],
+        ["Produced by", "中島みゆき"]
+      ]
+    }
+  ],
+  "goods": [
+    {
+      "name": "'93パンフレット／EAST ASIA",
+      "price": "￥2,500",
+      "image": "goods01.jpg"
+    },
+    {
+      "name": "'93ポスター／みゆき",
+      "price": "￥1,000",
+      "image": "goods02.jpg"
+    },
+    {
+      "name": "'93テレホンカード／EAST ASIA",
+      "price": "￥1,100",
+      "image": "goods03.jpg"
+    },
+    {
+      "name": "'93スカーフ（シルク100%）",
+      "price": "￥5,500",
+      "image": "goods04.jpg"
+    },
+    {
+      "name": "'93ペンケース",
+      "price": "￥3,000",
+      "image": "goods05.jpg"
+    },
+    {
+      "name": "'93ジクソーパズル／みゆき",
+      "price": "￥1,500",
+      "image": "goods06.jpg"
+    }
+  ],
+  "source": "https://web.archive.org/web/20160417085625/http://miyuki-lab.jp/live/music/c1993/01.shtml"
+}

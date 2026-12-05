@@ -2,11 +2,11 @@ import 'package:project5_miyuki/widgets/ClubCachedImage.dart';
 import 'package:project5_miyuki/widgets/web_page_shell.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:project5_miyuki/materials/InitData.dart';
 import 'package:project5_miyuki/materials/colors.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 import '../../class/Concert.dart';
+import '../../class/ConcertInfo.dart';
 import 'songlist_page.dart';
 import '../../services/string_service.dart';
 
@@ -24,7 +24,8 @@ class _ConcertPageState extends State<ConcertPage>
   @override
   void initState() {
     super.initState();
-    if (InitData.concertList.isEmpty) {
+    // 本機預覽模式每次進頁面都重讀，新增的 JSON 立即出現
+    if (InitData.concertList.isEmpty || ConcertInfo.isPreview) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         InitData.concertList = await readConcerts();
         StringService.warmWebFonts(InitData.concertList.map((c) => c.name));
@@ -255,19 +256,10 @@ Widget _buildWebConcertListTile(Concert concert, BuildContext context) {
   );
 }
 
+/// 演唱會列表：assets/concerts/ 裡有幾個 JSON 就列幾場
 Future<List<Concert>> readConcerts() async {
-  List<Concert> concerts = [];
-  try {
-    QuerySnapshot querySnapshot =
-        await FirebaseFirestore.instance.collection('concerts').get();
-    concerts = querySnapshot.docs.map((doc) {
-      return Concert.fromJson(doc.data() as Map<String, dynamic>);
-    }).toList();
-  } catch (e) {
-    print('Error fetching concerts: $e');
-  }
-
-  return concerts;
+  final infos = await ConcertInfo.loadAll();
+  return infos.map((info) => info.toConcert()).toList();
 }
 
 //ListTile Widget

@@ -759,6 +759,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Spend 1 and send'**
   String get yuki_spend_send;
+
+  /// No description provided for @concert_tab_songs.
+  ///
+  /// In en, this message translates to:
+  /// **'Songs'**
+  String get concert_tab_songs;
+
+  /// No description provided for @concert_tab_schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get concert_tab_schedule;
+
+  /// No description provided for @concert_tab_info.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get concert_tab_info;
+
+  /// No description provided for @concert_overview.
+  ///
+  /// In en, this message translates to:
+  /// **'All Songs'**
+  String get concert_overview;
+
+  /// No description provided for @concert_shows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 show} other{{count} shows}}'**
+  String concert_shows(int count);
+
+  /// No description provided for @concert_duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Running time'**
+  String get concert_duration;
+
+  /// No description provided for @concert_date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get concert_date;
+
+  /// No description provided for @concert_venue.
+  ///
+  /// In en, this message translates to:
+  /// **'Venue'**
+  String get concert_venue;
+
+  /// No description provided for @concert_city.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get concert_city;
+
+  /// No description provided for @concert_setlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Setlist'**
+  String get concert_setlist;
+
+  /// No description provided for @concert_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get concert_note;
+
+  /// No description provided for @concert_doors.
+  ///
+  /// In en, this message translates to:
+  /// **'Doors / Start'**
+  String get concert_doors;
+
+  /// No description provided for @concert_promoter.
+  ///
+  /// In en, this message translates to:
+  /// **'Promoter'**
+  String get concert_promoter;
+
+  /// No description provided for @concert_tickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets'**
+  String get concert_tickets;
+
+  /// No description provided for @concert_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get concert_address;
+
+  /// No description provided for @concert_summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get concert_summary;
+
+  /// No description provided for @concert_period.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get concert_period;
+
+  /// No description provided for @concert_show_count.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows'**
+  String get concert_show_count;
+
+  /// No description provided for @concert_production.
+  ///
+  /// In en, this message translates to:
+  /// **'Production'**
+  String get concert_production;
+
+  /// No description provided for @concert_goods.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchandise'**
+  String get concert_goods;
+
+  /// No description provided for @concert_musicians.
+  ///
+  /// In en, this message translates to:
+  /// **'Musicians'**
+  String get concert_musicians;
+
+  /// No description provided for @concert_cast.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast'**
+  String get concert_cast;
+
+  /// No description provided for @concert_staff.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage Staff'**
+  String get concert_staff;
+
+  /// No description provided for @concert_people.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person} other{{count} people}}'**
+  String concert_people(int count);
+
+  /// No description provided for @concert_only.
+  ///
+  /// In en, this message translates to:
+  /// **'{when} only'**
+  String concert_only(String when);
+
+  /// No description provided for @concert_except.
+  ///
+  /// In en, this message translates to:
+  /// **'except {when}'**
+  String concert_except(String when);
+
+  /// No description provided for @concert_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Concert information not found'**
+  String get concert_not_found;
+
+  /// No description provided for @concert_song_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Song not found'**
+  String get concert_song_not_found;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,167 @@
+{
+  "id": "1980_0",
+  "title": "1980年・春のツアー",
+  "kana": "1980ねんはるのつあー",
+  "duration": "",
+  "intro": "",
+  "production": "【後援】関西ポニー／キャニオンレコード 【企画制作】(財)ヤマハ音楽振興会",
+  "setlists": [
+    {
+      "items": []
+    }
+  ],
+  "shows": [
+    {
+      "date": "1980-05-15",
+      "venue": "北上市民会館",
+      "area": "岩手県北上市",
+      "org": "ミュージックギルド",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-05-16",
+      "venue": "石巻市民会館",
+      "area": "宮城県石巻市",
+      "org": "ミュージックギルド",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-05-18",
+      "venue": "会津市民会館",
+      "area": "福島県会津若松市",
+      "org": "ミュージックギルド",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-05-21",
+      "venue": "鳥取市民会館",
+      "area": "鳥取県鳥取市",
+      "org": "夢番地",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-05-22",
+      "venue": "津山文化センター",
+      "area": "岡山県津山市",
+      "org": "夢番地",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-05-24",
+      "venue": "島根県民会館",
+      "area": "島根県松江市",
+      "org": "夢番地",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-05-28",
+      "venue": "清水市民会館",
+      "area": "静岡県清水市",
+      "org": "メロディーハウス",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-05-30",
+      "venue": "土浦市民会館",
+      "area": "茨城県土浦市",
+      "org": "メロディーハウス",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-05-31",
+      "venue": "銚子市青少年文化会館",
+      "area": "千葉県銚子市",
+      "org": "メロディーハウス",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-06-18",
+      "venue": "都城市民会館",
+      "area": "宮崎県都城市",
+      "org": "BEA",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-06-20",
+      "venue": "佐世保市民会館",
+      "area": "長崎県佐世保市",
+      "org": "BEA",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-06-22",
+      "venue": "別府国際観光会館",
+      "area": "大分県別府市",
+      "org": "BEA",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-06-28",
+      "venue": "丸亀市民会館",
+      "area": "香川県丸亀市",
+      "org": "瀬戸内海放送／夢番地",
+      "setlist": null,
+      "note": "公演中止",
+      "start": "18:30",
+      "fees": [
+        "前 ￥2,400",
+        "当 ￥2,600"
+      ]
+    },
+    {
+      "date": "1980-06-29",
+      "venue": "新居浜市民文化センター",
+      "area": "愛媛県新居浜市",
+      "org": "夢番地",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-07-17",
+      "venue": "苫小牧市民会館",
+      "area": "北海道苫小牧市",
+      "org": "ウィークエンド",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-07-18",
+      "venue": "室蘭文化センター",
+      "area": "北海道室蘭市",
+      "org": "ウィークエンド",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-07-24",
+      "venue": "上越社会文化会館",
+      "area": "新潟県上越市",
+      "org": "FOB企画",
+      "setlist": null,
+      "note": "公演中止"
+    },
+    {
+      "date": "1980-07-25",
+      "venue": "高岡市民会館",
+      "area": "富山県高岡市",
+      "org": "FOB企画",
+      "setlist": null,
+      "note": "公演中止"
+    }
+  ],
+  "credits": [],
+  "goods": [],
+  "source": "https://web.archive.org/web/20160204200431/http://miyuki-lab.jp/live/music/c1980a/01.shtml"
+}

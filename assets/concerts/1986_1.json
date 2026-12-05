@@ -1,0 +1,308 @@
+{
+  "id": "1986_1",
+  "title": "歌暦 Page 86 恋唄",
+  "kana": "うたごよみぺーじはちじゅうろくこいうた",
+  "duration": "2時間00分",
+  "intro": "",
+  "production": "【後援】キャニオン・レコード 【企画制作】(財)ヤマハ音楽振興会 【プロデュース】あいらんど 【協力】フリップサイド／WESS／ミュージック・ギルド／FOB企画／夢番地／サンデーフォーク／デューク／BEA",
+  "setlists": [
+    {
+      "default": true,
+      "items": [
+        {
+          "song": "片想",
+          "note": "'86"
+        },
+        "狼になりたい",
+        "悪女",
+        "勝手にしやがれ",
+        "髪を洗う女",
+        "HALF",
+        "鳥になって",
+        "孤独の肖像",
+        "クリスマスソングを唄うように",
+        "まつりばやし",
+        "不良",
+        "あほう鳥",
+        "最悪",
+        "F.O.",
+        "テキーラを飲みほして",
+        "この世に二人だけ",
+        "縁",
+        {
+          "section": "アンコール"
+        },
+        "見返り美人",
+        "やまねこ",
+        "波の上"
+      ]
+    },
+    {
+      "items": [
+        {
+          "song": "片想",
+          "note": "'86"
+        },
+        "狼になりたい",
+        "悪女",
+        "勝手にしやがれ",
+        "髪を洗う女",
+        "HALF",
+        "鳥になって",
+        {
+          "song": "これが僕らの道なのか",
+          "note": "作詞作曲：西岡たかし"
+        },
+        "孤独の肖像",
+        "クリスマスソングを唄うように",
+        "まつりばやし",
+        "不良",
+        "あほう鳥",
+        "最悪",
+        "F.O.",
+        "テキーラを飲みほして",
+        "この世に二人だけ",
+        "縁",
+        {
+          "section": "アンコール"
+        },
+        "見返り美人",
+        "やまねこ",
+        "波の上"
+      ]
+    },
+    {
+      "items": [
+        {"mc": ""},
+        {
+          "song": "片想",
+          "note": "'86"
+        },
+        "狼になりたい",
+        "悪女",
+        "勝手にしやがれ",
+        "髪を洗う女",
+        "HALF",
+        {"mc": ""},
+        "鳥になって",
+        {"mc": ""},
+        {
+          "song": "少年たちのように",
+          "note": "MCで歌う(歌詞二行だけ)"
+        },
+        {
+          "song": "F.O.",
+          "note": "MCで歌う(一番だけ)"
+        },
+        "孤独の肖像",
+        {"mc": ""},
+        {
+          "song": "四つのお願い",
+          "note": "MCで歌う(唄：ちあきなおみ)"
+        },
+        "クリスマスソングを唄うように",
+        {"mc": ""},
+        "まつりばやし",
+        "不良",
+        {"mc": ""},
+        "あほう鳥",
+        "最悪",
+        "F.O.",
+        "テキーラを飲みほして",
+        {"mc": ""},
+        "この世に二人だけ",
+        "縁",
+        {
+          "section": "アンコール"
+        },
+        {"mc": "メンバー紹介"},
+        "見返り美人",
+        "やまねこ",
+        "波の上"
+      ]
+    }
+  ],
+  "shows": [
+    {
+      "date": "1986-12-18",
+      "venue": "両国国技館",
+      "area": "東京都墨田区",
+      "org": "ニッポン放送",
+      "open": "17:30",
+      "start": "18:30",
+      "fees": [
+        "S ￥4,500",
+        "A ￥4,000"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1986-12-19",
+      "venue": "両国国技館",
+      "area": "東京都墨田区",
+      "org": "ニッポン放送",
+      "open": "17:30",
+      "start": "18:30",
+      "fees": [
+        "S ￥4,500",
+        "A ￥4,000"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1986-12-20",
+      "venue": "両国国技館",
+      "area": "東京都墨田区",
+      "org": "ニッポン放送",
+      "open": "17:30",
+      "start": "18:30",
+      "fees": [
+        "S ￥4,500",
+        "A ￥4,000"
+      ],
+      "setlist": 2
+    },
+    {
+      "date": "1986-12-21",
+      "venue": "両国国技館",
+      "area": "東京都墨田区",
+      "org": "ニッポン放送",
+      "open": "17:30",
+      "start": "18:30",
+      "fees": [
+        "S ￥4,500",
+        "A ￥4,000"
+      ],
+      "setlist": 3
+    }
+  ],
+  "credits": [
+    {
+      "group": "MUSICIANS",
+      "rows": [
+        [
+          "ARRANGEMENT, GUITAR",
+          "椎名和夫"
+        ],
+        [
+          "DRUMS",
+          "島村英二"
+        ],
+        [
+          "BASS",
+          "伊藤広規"
+        ],
+        [
+          "KEYBOARDS",
+          "エルトン永田"
+        ],
+        [
+          "KEYBOARDS",
+          "重実徹"
+        ],
+        [
+          "GUITAR",
+          "斉藤英夫"
+        ],
+        [
+          "PERCUSSION",
+          "斉藤ノブ"
+        ],
+        [
+          "SAXOPHONE",
+          "斉藤清"
+        ],
+        [
+          "CHORUS",
+          "杉本和世"
+        ],
+        [
+          "CHORUS",
+          "デビー"
+        ],
+        [
+          "CHORUS",
+          "ジャッキー"
+        ]
+      ]
+    },
+    {
+      "group": "STAGE STAFF",
+      "rows": [
+        [
+          "Direction",
+          "野村泰夫"
+        ],
+        [
+          "Music Direction & Arrangement",
+          "椎名和夫"
+        ],
+        [
+          "Art Direction",
+          "鎌田佳直"
+        ],
+        [
+          "Lighting Design",
+          "小川幾雄"
+        ],
+        [
+          "P.A. Plan",
+          "SHIGERU KENKEN SUGIYAMA"
+        ],
+        [
+          "Equipment",
+          "HIROKI KANAYAMA"
+        ],
+        [
+          "Costume Design",
+          "浅野洋子, 山瀬和美"
+        ],
+        [
+          "Stage Direction",
+          "岡野克巳"
+        ],
+        [
+          "Stage Coordination",
+          "飯田晶子"
+        ],
+        [
+          "Stage Produce",
+          "竹中良一"
+        ],
+        [
+          "General Management",
+          "烏野 \"WOODY\" 隆弘"
+        ],
+        [
+          "Artist Management",
+          "白土瑞穂"
+        ],
+        [
+          "Musician's Co-ordination",
+          "鈴木康司, TSUGUMI MATSUMURA"
+        ],
+        [
+          "Promotion",
+          "菅義夫, SHINOBU KINOSHITA, SEIKI ISHIKAWA"
+        ],
+        [
+          "Special Thanks",
+          "NIPPON BROADCASTING SYSTEM INC, FLIP SIDE, WESS, MUSIC GUILD, FOB KIKAKU, YUME BANCHI, SUNDAY FOLK PROMOTION, DUKE, BEA"
+        ],
+        [
+          "Produced by",
+          "ISLAND/YAMAHA MUSIC FOUNDATlON"
+        ]
+      ]
+    }
+  ],
+  "goods": [
+    {
+      "name": "「歌暦 Page 86」テレホンカード",
+      "spec": "（50度数）",
+      "price": "￥1,000",
+      "image": "goods01.jpg"
+    }
+  ],
+  "source": "https://web.archive.org/web/20160110220756/http://miyuki-lab.jp/live/music/c1986b/01.shtml"
+}

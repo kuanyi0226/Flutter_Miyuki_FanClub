@@ -1,0 +1,137 @@
+{
+  "id": "1984_0",
+  "title": "明日を撃て！",
+  "kana": "あすをうて",
+  "duration": "2時間00分",
+  "intro": "",
+  "production": "【後援】(株)キャニオンレコード 【企画制作】(財)ヤマハ音楽振興会",
+  "setlists": [
+    {
+      "label": "ツアー前半",
+      "default": true,
+      "items": [
+        "僕は青い鳥",
+        {"mc": ""},
+        "悪女",
+        "泣きたい夜に",
+        {"mc": ""},
+        "友情",
+        "悲しみに",
+        {"mc": ""},
+        "海と宝石",
+        "煙草",
+        "海よ",
+        "朝焼け",
+        "あの娘",
+        "タクシー_ドライバー",
+        "捨てるほどの愛でいいから",
+        "おもいで河",
+        {"mc": ""},
+        "ひとり",
+        "カム・フラージュ",
+        "ばいばいどくおぶざべい",
+        {"mc": "メンバー紹介"},
+        "傾斜",
+        {"mc": ""},
+        {"song": "夜曲", "note": "アンコールなし"}
+      ]
+    },
+    {
+      "label": "ツアー後半",
+      "items": [
+        "僕は青い鳥",
+        "悪女",
+        "泣きたい夜に",
+        "友情",
+        "悲しみに",
+        "海と宝石",
+        "煙草",
+        "海よ",
+        "朝焼け",
+        "あの娘",
+        "タクシー_ドライバー",
+        "おもいで河",
+        "ひとり",
+        "カム・フラージュ",
+        "まつりばやし",
+        "ばいばいどくおぶざべい",
+        "傾斜",
+        {"song": "夜曲", "note": "アンコールなし"}
+      ]
+    }
+  ],
+  "shows": [
+    {"date": "1984-03-09", "venue": "宮崎市民会館", "area": "宮崎県宮崎市", "org": "BEA", "setlist": null, "note": "初日"},
+    {"date": "1984-03-11", "venue": "佐賀県唐津市文化会館", "area": "佐賀県唐津市", "org": "BEA", "setlist": null},
+    {"date": "1984-03-13", "venue": "岐阜県大垣市民会館", "area": "岐阜県大垣市", "org": "サンデーフォーク", "setlist": null},
+    {"date": "1984-03-14", "venue": "和歌山県民文化会館", "area": "和歌山県和歌山市", "org": "夢番地", "setlist": null},
+    {"date": "1984-03-16", "venue": "山口県徳山市文化会館", "area": "山口県徳山市", "org": "夢番地", "setlist": null},
+    {"date": "1984-03-20", "venue": "北海道北見市民会館", "area": "北海道北見市", "org": "WESS", "setlist": null},
+    {"date": "1984-03-22", "venue": "苫小牧市民会館", "area": "北海道苫小牧市", "org": "WESS", "setlist": null},
+    {"date": "1984-03-27", "venue": "新居浜市民文化センター", "area": "愛媛県新居浜市", "org": "デューク", "setlist": null},
+    {"date": "1984-03-28", "venue": "香川県丸亀市民会館", "area": "香川県丸亀市", "org": "西日本放送／デューク", "open": "18:00", "start": "18:30", "fees": ["全 ¥3,000"], "setlist": null},
+    {"date": "1984-03-30", "venue": "高知県民文化センター", "area": "高知県高知市", "org": "デューク", "setlist": null},
+    {"date": "1984-03-31", "venue": "徳島市立文化センター", "area": "徳島県徳島市", "org": "デューク", "setlist": null},
+    {"date": "1984-04-03", "venue": "岩手県民会館", "area": "岩手県盛岡市", "org": "ミュージックギルド", "setlist": null},
+    {"date": "1984-04-04", "venue": "山形県民会館", "area": "山形県山形市", "org": "ミュージックギルド", "setlist": 1},
+    {"date": "1984-04-06", "venue": "八戸市公会堂", "area": "青森県八戸市", "org": "ミュージックギルド", "setlist": null},
+    {"date": "1984-04-07", "venue": "青森市文化会館", "area": "青森県青森市", "org": "ミュージックギルド", "setlist": null},
+    {"date": "1984-04-09", "venue": "神奈川県民ホール", "area": "神奈川県横浜市", "org": "フリップサイド", "setlist": null},
+    {"date": "1984-04-12", "venue": "鹿児島市民文化ホール", "area": "鹿児島県鹿児島市", "org": "BEA", "setlist": null},
+    {"date": "1984-04-13", "venue": "熊本市民会館", "area": "熊本県熊本市", "org": "BEA", "setlist": null},
+    {"date": "1984-04-15", "venue": "福岡サンパレス", "area": "福岡県福岡市", "org": "BEA", "setlist": null},
+    {"date": "1984-04-18", "venue": "鳥取市民会館", "area": "鳥取県鳥取市", "org": "夢番地", "setlist": null},
+    {"date": "1984-04-19", "venue": "島根県民会館", "area": "島根県松江市", "org": "夢番地", "setlist": null},
+    {"date": "1984-04-21", "venue": "広島郵便貯金ホール", "area": "広島県広島市", "org": "夢番地", "setlist": null},
+    {"date": "1984-04-24", "venue": "秋田県民会館", "area": "秋田県秋田市", "org": "ミュージックギルド", "setlist": null},
+    {"date": "1984-04-26", "venue": "旭川市民文化会館", "area": "北海道旭川市", "org": "WESS", "setlist": null},
+    {"date": "1984-04-27", "venue": "北海道厚生年金会館", "area": "北海道札幌市", "org": "WESS", "setlist": null},
+    {"date": "1984-05-05", "venue": "名古屋市民会館", "area": "愛知県名古屋市", "org": "サンデーフォーク", "setlist": null},
+    {"date": "1984-05-06", "venue": "京都会館第一ホール", "area": "京都府京都市", "org": "夢番地", "setlist": null},
+    {"date": "1984-05-08", "venue": "茨城県民文化センター", "area": "茨城県水戸市", "org": "フリップサイド", "setlist": null},
+    {"date": "1984-05-09", "venue": "八王子市民会館", "area": "東京都八王子市", "org": "フリップサイド", "fees": ["S ¥3,000", "A ¥2,700"], "setlist": 2},
+    {"date": "1984-05-11", "venue": "愛知県岡崎市民会館", "area": "愛知県岡崎市", "org": "サンデーフォーク", "setlist": null},
+    {"date": "1984-05-12", "venue": "伊勢市観光文化会館", "area": "三重県伊勢市", "org": "サンデーフォーク", "setlist": null},
+    {"date": "1984-05-15", "venue": "長野県松本社会文化会館", "area": "長野県松本市", "org": "FOB企画", "setlist": null},
+    {"date": "1984-05-16", "venue": "長野県民文化会館", "area": "長野県長野市", "org": "FOB企画", "setlist": null},
+    {"date": "1984-05-18", "venue": "富山市公会堂", "area": "富山県富山市", "org": "FOB企画", "setlist": null},
+    {"date": "1984-05-19", "venue": "金沢市観光会館", "area": "石川県金沢市", "org": "FOB企画", "setlist": null},
+    {"date": "1984-05-22", "venue": "福島県文化センター大ホール", "area": "福島県福島市", "org": "ミュージックギルド", "setlist": null},
+    {"date": "1984-05-23", "venue": "仙台市民会館大ホール", "area": "宮城県仙台市", "org": "ミュージックギルド", "setlist": null},
+    {"date": "1984-05-25", "venue": "東京厚生年金会館大ホール", "area": "東京都新宿区", "org": "フリップサイド", "fees": ["S ¥3,000", "A ¥2,700"], "setlist": null},
+    {"date": "1984-05-27", "venue": "山梨県民文化ホール", "area": "山梨県甲府市", "org": "フリップサイド", "setlist": null},
+    {"date": "1984-05-30", "venue": "神戸文化ホール", "area": "兵庫県神戸市", "org": "夢番地", "setlist": null},
+    {"date": "1984-05-31", "venue": "大阪フェスティバルホール", "area": "大阪府大阪市", "org": "夢番地", "setlist": null},
+    {"date": "1984-06-04", "venue": "那覇市民会館", "area": "沖縄県那覇市", "org": "BEA", "setlist": null},
+    {"date": "1984-06-05", "venue": "沖縄市民会館", "area": "沖縄県沖縄市", "org": "BEA", "setlist": null, "note": "千秋楽"}
+  ],
+  "credits": [
+    {
+      "group": "MUSICIANS",
+      "rows": [
+        ["Drums", "渡嘉敷祐一"],
+        ["Bass", "岡澤章"],
+        ["E. Guitar", "作山功二"],
+        ["Harmonica", "松田幸一"],
+        ["A. Guitar, F. Mandolin", "吉川忠英"],
+        ["keyboards", "倉田信雄"],
+        ["Chorus", "杉本和世"],
+        ["Chorus", "勅使川原由美"],
+        ["Chorus", "鈴木智佳"]
+      ]
+    }
+  ],
+  "goods": [
+    {
+      "name": "1984ツアーパンフレット",
+      "price": "￥1,000",
+      "image": "goods01.jpg"
+    },
+    {
+      "name": "ポスター'84",
+      "price": "￥500",
+      "image": "goods02.jpg"
+    }
+  ],
+  "source": "https://web.archive.org/web/20160110172500/http://miyuki-lab.jp/live/music/c1984a/01.shtml"
+}

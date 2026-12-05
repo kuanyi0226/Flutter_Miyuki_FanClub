@@ -1,162 +1,127 @@
-import 'package:project5_miyuki/widgets/ClubCachedImage.dart';
-import 'package:project5_miyuki/widgets/web_page_shell.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import '../../services/string_service.dart';
-import '../../class/Song.dart';
+import 'package:project5_miyuki/l10n/app_localizations.dart';
+import 'package:project5_miyuki/widgets/web_page_shell.dart';
 
 import '../../class/Concert.dart';
-import '../../materials/colors.dart';
-
-import '../song_page.dart';
+import '../../class/ConcertInfo.dart';
 import '../../class/MyDecoder.dart';
+import '../../class/Song.dart';
+import '../../services/string_service.dart';
+import '../song_page.dart';
+import 'concert_info_view.dart';
 
+/// 單一演唱會資訊頁，資料來自 assets/concerts/{year}_{year_index}.json
 class SonglistPage extends StatefulWidget {
-  Concert? concert;
-  String? concert_type;
-  SonglistPage({this.concert, required this.concert_type});
+  final Concert? concert;
+  final String? concert_type;
+  const SonglistPage({super.key, this.concert, required this.concert_type});
 
   @override
-  State<SonglistPage> createState() =>
-      _PageState(concert: concert, concert_type: concert_type);
+  State<SonglistPage> createState() => _PageState();
 }
 
 class _PageState extends State<SonglistPage> {
-  Concert? concert;
-  String? concert_type;
-  _PageState({this.concert, required this.concert_type});
+  Concert get concert => widget.concert!;
+  String get _id => '${concert.year}_${concert.year_index}';
 
-  @override
-  void initState() {
-    super.initState();
-  }
+  late final Future<ConcertInfo?> _info = ConcertInfo.load(_id).then((info) {
+    // 網頁版中日文字型是遇到新字才下載，先排版一次避免切分頁時缺字
+    if (info != null) StringService.warmWebFonts(info.texts);
+    return info;
+  });
+
+  String get _posterUrl =>
+      'https://raw.githubusercontent.com//kuanyi0226/Yuki_DataBase/main/Image/${widget.concert_type}/$_id/poster.png';
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
-          title: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-            Text("コンサート Concert"),
-          ]),
-        ),
-        body: WebPageShell(
-          maxWidth: 1100,
-          child: Column(
-            children: [
-            Container(
-              height: kIsWeb ? 160 : 125,
-              //Top display Card
-              child: Card(
-                color: kIsWeb ? null : theme_dark_grey,
-                elevation: kIsWeb ? 0 : 15.0,
-                shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(10.0))),
-                child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        //Image
-                        Container(
-                          width: kIsWeb ? 126 : 85,
-                          height: kIsWeb ? 126 : 85,
-                          child: ClubCachedImage(
-                            url:
-                                'https://raw.githubusercontent.com//kuanyi0226/Yuki_DataBase/main/Image/${concert_type}/${concert!.year}_${concert!.year_index}/poster.png',
-                            // errorBuilder: (context, exception, stacktrace) {
-                            //   return Text(stacktrace.toString());
-                            // },
-                            fit: BoxFit.contain,
-                          ),
-                        ),
-                        //Text(Introductions)
-                        Expanded(
-                          child: Padding(
-                          padding: const EdgeInsets.only(
-                              left: 10, top: 5, bottom: 5),
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                                "${concert!.year}年\n${concert!.name}",
-                                style: kIsWeb
-                                    ? Theme.of(context).textTheme.titleLarge
-                                    : TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                        )),
-                      ],
-                    )),
+        appBar: AppBar(title: const Text('コンサート Concert')),
+        body: FutureBuilder<ConcertInfo?>(
+          future: _info,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState != ConnectionState.done) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            final info = snapshot.data;
+            // 沒有這場的 JSON（例如歌曲頁連到已移除的演唱會）
+            if (info == null) {
+              return Center(
+                  child: Text(AppLocalizations.of(context)!.concert_not_found));
+            }
+            return WebPageShell(
+              maxWidth: 1000,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: ConcertInfoView(
+                info: info,
+                posterUrl: _posterUrl,
+                onSongTap: _openSong,
               ),
-            ),
-            //Songs Lists
-            Expanded(
-              child: ListView.builder(
-                  itemCount: concert!.songs!.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    String songName = MyDecoder.songNameToPure(
-                        concert!.songs!.elementAt(index));
-                    //ListTile
-                    return (songName.trim().startsWith('[text]'))
-                        ? Padding(
-                            padding: const EdgeInsets.only(
-                                left: 16.0, top: 5, bottom: 5),
-                            child: Text(
-                              songName.trim().substring(6),
-                              style: TextStyle(color: theme_purple),
-                            ),
-                          )
-                        : Padding(
-                            padding: EdgeInsets.symmetric(
-                              vertical: kIsWeb ? 4 : 0,
-                            ),
-                            child: ListTile(
-                            tileColor: kIsWeb
-                                ? Theme.of(context).colorScheme.surface
-                                : null,
-                            //leading: const Icon(Icons.music_note),
-                            title: Text(
-                                (concert!.songs![index].contains('[song]'))
-                                    ? StringService.dashToSpace(
-                                        concert!.songs![index].substring(
-                                            0,
-                                            concert!.songs![index]
-                                                .indexOf('[song]')))
-                                    : StringService.dashToSpace(
-                                        concert!.songs![index])),
-                            visualDensity: VisualDensity(vertical: -2),
-                            onTap: () async {
-                              Song curr_song = await Song.readSong(
-                                  songName); //search the song
-                              print('$index ${songName}');
-                              Navigator.of(context).push(MaterialPageRoute(
-                                  builder: (context) => SongPage(
-                                        concert: concert,
-                                        song_index: index + 1,
-                                        song: Song(
-                                          name: songName,
-                                          author: (curr_song.author != '')
-                                              ? curr_song.author
-                                              : '中島みゆき',
-                                          composer: (curr_song.composer != '')
-                                              ? curr_song.composer
-                                              : '中島みゆき',
-                                          live: curr_song.live,
-                                          lyrics_jp: curr_song.lyrics_jp,
-                                          lyrics_cn: curr_song.lyrics_cn,
-                                          lyrics_en: curr_song.lyrics_en,
-                                          comment: curr_song.comment,
-                                          review_cn: curr_song.review_cn,
-                                          review_en: curr_song.review_en,
-                                          ratings: curr_song.ratings,
-                                        ),
-                                      )));
-                            },
-                          ));
-                  }),
-            ),
-            ],
-          ),
+            );
+          },
         ),
       );
+
+  Future<void> _openSong(SetlistSong item) async {
+    final song = await Song.readSong(item.song);
+    if (!mounted) return;
+    // 非專場演出時其他歌手的歌不在 songs，提示後停在原頁
+    if (song.name == 'error') {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(
+            content:
+                Text(AppLocalizations.of(context)!.concert_song_not_found)));
+      return;
+    }
+    final videoConcert = await _videoConcert();
+    if (!mounted) return;
+    Navigator.of(context).push(MaterialPageRoute(
+        builder: (context) => SongPage(
+              concert: videoConcert,
+              song_index: _videoIndex(videoConcert, item),
+              song: Song(
+                name: item.song,
+                author: (song.author != '') ? song.author : '中島みゆき',
+                composer: (song.composer != '') ? song.composer : '中島みゆき',
+                live: song.live,
+                lyrics_jp: song.lyrics_jp,
+                lyrics_cn: song.lyrics_cn,
+                lyrics_en: song.lyrics_en,
+                comment: song.comment,
+                review_cn: song.review_cn,
+                review_en: song.review_en,
+                ratings: song.ratings,
+              ),
+            )));
+  }
+
+  /// 歌曲頁的影片仍用舊 songs 陣列的位置命名（{位置}_0.mp4），
+  /// 沒帶 songs 時讀一次 Firestore concerts/{id} 取得。
+  Concert? _videoConcertCache;
+  Future<Concert> _videoConcert() async {
+    if (concert.songs != null) return concert;
+    if (_videoConcertCache == null) {
+      final read = await Concert.readConcert(_id);
+      _videoConcertCache = read.name == 'error' ? concert : read;
+    }
+    return _videoConcertCache!;
+  }
+
+  /// 舊 songs 陣列中第 occurrence 次出現這首歌的位置（1 起算），找不到時取第一次
+  int _videoIndex(Concert videoConcert, SetlistSong item) {
+    final songs = videoConcert.songs ?? const [];
+    var seen = 0, first = 0;
+    for (var i = 0; i < songs.length; i++) {
+      final String name;
+      try {
+        name = MyDecoder.songNameToPure(songs[i]);
+      } catch (_) {
+        continue; // 舊資料格式不符的列直接略過
+      }
+      if (name != item.song) continue;
+      if (first == 0) first = i + 1;
+      if (++seen == item.occurrence) return i + 1;
+    }
+    return first;
+  }
 }

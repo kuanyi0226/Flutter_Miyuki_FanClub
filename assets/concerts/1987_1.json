@@ -1,0 +1,361 @@
+{
+  "id": "1987_1",
+  "title": "Tour Special「SUPPIN VOL.1」",
+  "kana": "つあーすぺしゃるすっぴんぼりゅーむわん",
+  "duration": "2時間20分",
+  "intro": "",
+  "production": "【主催】ニッポン放送 【企画制作】(財)ヤマハ音楽振興会 【プロデュース】あいらんど 【協力】フリップサイド",
+  "setlists": [
+    {
+      "default": true,
+      "items": [
+        "噂",
+        "それ以上言わないで",
+        {
+          "mc": ""
+        },
+        "この世に二人だけ",
+        "シニカル・ムーン",
+        "不良",
+        {
+          "mc": ""
+        },
+        "時刻表",
+        {
+          "mc": ""
+        },
+        "シーサイド・コーポラス",
+        {
+          "mc": ""
+        },
+        "かもめはかもめ",
+        {
+          "mc": ""
+        },
+        "エレーン",
+        "あたいの夏休み",
+        "F.O.",
+        "HALF",
+        {
+          "mc": ""
+        },
+        "あほう鳥",
+        "熱病",
+        "最悪",
+        "毒をんな",
+        {
+          "section": "アンコール (1)"
+        },
+        "御機嫌如何",
+        {
+          "mc": "メンバー紹介"
+        },
+        "見返り美人",
+        "やまねこ",
+        {
+          "section": "アンコール (2)"
+        },
+        "シュガー"
+      ]
+    },
+    {
+      "items": [
+        "噂",
+        "それ以上言わないで",
+        {
+          "mc": ""
+        },
+        "この世に二人だけ",
+        "シニカル・ムーン",
+        "不良",
+        {
+          "mc": ""
+        },
+        "時刻表",
+        {
+          "mc": ""
+        },
+        "シーサイド・コーポラス",
+        {
+          "mc": ""
+        },
+        "かもめはかもめ",
+        {
+          "mc": ""
+        },
+        "エレーン",
+        "あたいの夏休み",
+        "F.O.",
+        "HALF",
+        {
+          "mc": ""
+        },
+        "あほう鳥",
+        "熱病",
+        "最悪",
+        "毒をんな",
+        {
+          "section": "アンコール (1)"
+        },
+        "御機嫌如何",
+        {
+          "mc": "メンバー紹介"
+        },
+        "見返り美人",
+        "やまねこ",
+        {
+          "section": "アンコール (2)"
+        },
+        "シュガー",
+        {
+          "section": "アンコール (3)"
+        },
+        "白鳥の歌が聴こえる"
+      ]
+    }
+  ],
+  "shows": [
+    {
+      "date": "1987-10-21",
+      "venue": "両国国技館",
+      "area": "東京都墨田区",
+      "org": "ニッポン放送",
+      "open": "17:30",
+      "start": "18:30",
+      "fees": [
+        "S ￥4,500",
+        "ス ￥4,000"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-10-22",
+      "venue": "両国国技館",
+      "area": "東京都墨田区",
+      "org": "ニッポン放送",
+      "open": "17:30",
+      "start": "18:30",
+      "fees": [
+        "S ￥4,500",
+        "ス ￥4,000"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-10-23",
+      "venue": "両国国技館",
+      "area": "東京都墨田区",
+      "org": "ニッポン放送",
+      "open": "17:30",
+      "start": "18:30",
+      "fees": [
+        "S ￥4,500",
+        "ス ￥4,000"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-10-24",
+      "venue": "両国国技館",
+      "area": "東京都墨田区",
+      "org": "ニッポン放送",
+      "open": "17:30",
+      "start": "18:30",
+      "fees": [
+        "S ￥4,500",
+        "ス ￥4,000"
+      ],
+      "setlist": 2
+    }
+  ],
+  "credits": [
+    {
+      "group": "The Band",
+      "rows": [
+        [
+          "Percussion",
+          "斉藤ノブ"
+        ],
+        [
+          "Drums",
+          "島村英ニ"
+        ],
+        [
+          "Bass",
+          "伊藤広規"
+        ],
+        [
+          "Guitar/Chorus",
+          "斉藤英夫"
+        ],
+        [
+          "Keyboards",
+          "ELTON永田"
+        ],
+        [
+          "Keyboards",
+          "重実徹"
+        ],
+        [
+          "Saxophone",
+          "斉藤晴"
+        ],
+        [
+          "Chorus",
+          "杉本和世"
+        ],
+        [
+          "Chorus",
+          "森真帆"
+        ],
+        [
+          "Chorus",
+          "坪倉唯子"
+        ],
+        [
+          "Vocal",
+          "中島みゆき"
+        ]
+      ]
+    },
+    {
+      "group": "STAGE STAFF",
+      "rows": [
+        [
+          "General Management",
+          "烏野隆弘"
+        ],
+        [
+          "Artist Management",
+          "鈴木康司, 伊藤美智子"
+        ],
+        [
+          "Musician's Management",
+          "白土瑞穂"
+        ],
+        [
+          "Promotion",
+          "菅義夫"
+        ],
+        [
+          "Office Desk",
+          "林篤子"
+        ],
+        [
+          "Traffic Co-ordination",
+          "知念幸子"
+        ],
+        [
+          "Direction",
+          "野村泰夫(HiSCHOOL)"
+        ],
+        [
+          "Music Direction & Arrangement",
+          "椎名和夫(DoDo+Smile)"
+        ],
+        [
+          "Stage Produce",
+          "竹中良一(YAMAHA)"
+        ],
+        [
+          "Assist Stage produce",
+          "岡田信一(YAMAHA)"
+        ],
+        [
+          "Co･Direction",
+          "飯田晶子(ROUGE COMPANY)"
+        ],
+        [
+          "Art Direction",
+          "鎌田佳直(Wonder Club)"
+        ],
+        [
+          "P. A. Co-ordination",
+          "橋本良一(HIBINO Electro Sound Inc.)"
+        ],
+        [
+          "Lighting Desjgner",
+          "小川幾雄(JAC)"
+        ],
+        [
+          "Stage set",
+          "山田昌克(Kanai scene shop), 栗原修(Kanai scene shop)"
+        ],
+        [
+          "Costume Design",
+          "浅野洋子(F. Inc.), 山瀬和美"
+        ],
+        [
+          "Stage Direction",
+          "岡野克巳, 末永博嗣(Create OSAKA), 野村正幸"
+        ],
+        [
+          "Lighting Operation",
+          "加藤久博(JAC), 大塚学(JAC), Nell Beaton (TASCO Inc.), 向野賢二(Stage Factory)"
+        ],
+        [
+          "P. A. Operation",
+          "松本靖則, 古田英孝(HIBINO Electro Sound Inc.), 片山博敏"
+        ],
+        [
+          "Equipment",
+          "藤内雅浩, 千葉育夫(SUN Musical Service), 仁井貴幸(SUN Musical Service), 倉島紀"
+        ],
+        [
+          "Transportation",
+          "伊藤健一 (SUN PLANT), 島田三男(MINEGISHI Unso)"
+        ],
+        [
+          "Special Effect",
+          "小峰郁夫(SANKYO CIoud), 泉山浩二(SANKYO CIoud)"
+        ],
+        [
+          "Special Thanks",
+          "TASCO Inc. (STAR LITES), Joe Browne, Terry Price, Nick Blyth, Paul Newman, Roger Hervey, Ray Fench"
+        ],
+        [
+          "Wess",
+          "小島紳次郎, 金子淳"
+        ],
+        [
+          "Music Guird",
+          "佐藤哲史, 藤田窓子"
+        ],
+        [
+          "F. O. B.",
+          "小杉勝郎, 青森均, 杉岡俊和, 中島敏行"
+        ],
+        [
+          "FLIP SIDE",
+          "高山昌芳, 山田英二"
+        ],
+        [
+          "SUNDAY FOLK",
+          "井上隆司, 桑原宏司, 村上俊彦"
+        ],
+        [
+          "YUMEBANCHl",
+          "善木準二, 花岡巧教, 大西保男, 小島敏春"
+        ],
+        [
+          "DUKE",
+          "宮垣睦男, 近添研志"
+        ],
+        [
+          "B.E.A.",
+          "北島匡, 田辺博"
+        ],
+        [
+          "Cocky Fan Club",
+          "太田辰美, 衣里厚彦, 粕谷京子, 三浦智子, 松本理恵"
+        ],
+        [
+          "Produced by",
+          "ISLAND/YAMAHA"
+        ]
+      ]
+    }
+  ],
+  "goods": [],
+  "source": "https://web.archive.org/web/20151113000416/http://miyuki-lab.jp/live/music/c1987b/01.shtml"
+}

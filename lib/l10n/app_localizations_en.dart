@@ -355,4 +355,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yuki_spend_send => 'Spend 1 and send';
+
+  @override
+  String get concert_tab_songs => 'Songs';
+
+  @override
+  String get concert_tab_schedule => 'Schedule';
+
+  @override
+  String get concert_tab_info => 'About';
+
+  @override
+  String get concert_overview => 'All Songs';
+
+  @override
+  String concert_shows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count shows',
+      one: '1 show',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get concert_duration => 'Running time';
+
+  @override
+  String get concert_date => 'Date';
+
+  @override
+  String get concert_venue => 'Venue';
+
+  @override
+  String get concert_city => 'City';
+
+  @override
+  String get concert_setlist => 'Setlist';
+
+  @override
+  String get concert_note => 'Notes';
+
+  @override
+  String get concert_doors => 'Doors / Start';
+
+  @override
+  String get concert_promoter => 'Promoter';
+
+  @override
+  String get concert_tickets => 'Tickets';
+
+  @override
+  String get concert_address => 'Address';
+
+  @override
+  String get concert_summary => 'Overview';
+
+  @override
+  String get concert_period => 'Dates';
+
+  @override
+  String get concert_show_count => 'Shows';
+
+  @override
+  String get concert_production => 'Production';
+
+  @override
+  String get concert_goods => 'Merchandise';
+
+  @override
+  String get concert_musicians => 'Musicians';
+
+  @override
+  String get concert_cast => 'Cast';
+
+  @override
+  String get concert_staff => 'Stage Staff';
+
+  @override
+  String concert_people(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String concert_only(String when) {
+    return '$when only';
+  }
+
+  @override
+  String concert_except(String when) {
+    return 'except $when';
+  }
+
+  @override
+  String get concert_not_found => 'Concert information not found';
+
+  @override
+  String get concert_song_not_found => 'Song not found';
 }

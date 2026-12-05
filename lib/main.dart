@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import './MyApp.dart';
@@ -20,6 +21,10 @@ Future<void> main() async {
     MobileAds.instance.initialize();
     await ClubCachedImage.initializeCache();
   }
+
+  // 啟動就建立 Analytics，沒點進歌曲頁的訪客才算得到。
+  // 不等待結果，被廣告阻擋器擋掉也不影響啟動。
+  FirebaseAnalytics.instance.logAppOpen().catchError((_) {});
 
   if (kIsWeb) _warmUpCjkFonts();
   runApp(const MyApp());

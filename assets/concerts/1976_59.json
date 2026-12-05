@@ -1,0 +1,39 @@
+{
+  "id": "1976_59",
+  "title": "ひとり遊び",
+  "kana": "",
+  "duration": "",
+  "intro": "",
+  "production": "",
+  "setlists": [
+    {
+      "items": [
+        "ホームにて",
+        "四つのお願い",
+        "アザミ嬢のララバイ",
+        "あぶな坂",
+        "朝焼け",
+        "店の名はライフ",
+        "時は流れて",
+        {
+          "section": "アンコール"
+        },
+        "あばよ",
+        "トラックに乗せて",
+        "傷ついた翼"
+      ]
+    }
+  ],
+  "shows": [
+    {
+      "date": "1976-12-27",
+      "venue": "銀座ガスホール",
+      "area": "",
+      "org": "",
+      "setlist": 1
+    }
+  ],
+  "credits": [],
+  "goods": [],
+  "source": "https://www.miyuki.jp/s/y10/group/list?cd=1970"
+}

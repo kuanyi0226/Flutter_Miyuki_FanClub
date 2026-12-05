@@ -1,0 +1,648 @@
+{
+  "id": "1987_0",
+  "title": "SUPPIN VOL.1",
+  "kana": "すっぴんぼりゅーむわん",
+  "duration": "2時間15分",
+  "intro": "",
+  "production": "【後援】キャニオンレコード 【企画制作】(財)ヤマハ音楽振興会 【プロデュース】あいらんど 【協賛】全日空",
+  "setlists": [
+    {
+      "default": true,
+      "items": [
+        "噂",
+        "それ以上言わないで",
+        {"mc": ""},
+        "この世に二人だけ",
+        "シニカル・ムーン",
+        "不良",
+        {"mc": ""},
+        "時刻表",
+        {"mc": ""},
+        "シーサイド・コーポラス",
+        {"mc": ""},
+        {
+          "song": "空港日誌",
+          "note": "一部の会場のみ"
+        },
+        {"mc": ""},
+        "かもめはかもめ",
+        {"mc": ""},
+        "エレーン",
+        "あたいの夏休み",
+        "F.O.",
+        "HALF",
+        {"mc": ""},
+        "あほう鳥",
+        {
+          "song": "熱病",
+          "note": "New Version"
+        },
+        "最悪",
+        {"mc": ""},
+        "毒をんな",
+        {
+          "section": "アンコール"
+        },
+        {"mc": "メンバー紹介"},
+        "見返り美人",
+        "やまねこ",
+        {"mc": "ありがとう またね！"},
+        "白鳥の歌が聴こえる"
+      ]
+    },
+    {
+      "items": [
+        "噂",
+        "それ以上言わないで",
+        {"mc": ""},
+        "この世に二人だけ",
+        "シニカル・ムーン",
+        "不良",
+        {"mc": ""},
+        "時刻表",
+        {"mc": ""},
+        "シーサイド・コーポラス",
+        {"mc": ""},
+        {
+          "song": "未完成",
+          "note": "歌詞二行だけ"
+        },
+        {"mc": ""},
+        "かもめはかもめ",
+        {"mc": ""},
+        "エレーン",
+        "あたいの夏休み",
+        "F.O.",
+        "HALF",
+        {"mc": ""},
+        "あほう鳥",
+        {
+          "song": "熱病",
+          "note": "New Version"
+        },
+        "最悪",
+        {"mc": ""},
+        "毒をんな",
+        {
+          "section": "アンコール"
+        },
+        {"mc": "メンバー紹介"},
+        "見返り美人",
+        "やまねこ",
+        {"mc": "ありがとう またね！"},
+        "白鳥の歌が聴こえる"
+      ]
+    }
+  ],
+  "shows": [
+    {
+      "date": "1987-07-11",
+      "venue": "熊本市民会館",
+      "area": "熊本県熊本市",
+      "org": "TKUテレビ熊本／BEA",
+      "start": "18:30",
+      "fees": [
+        "全 ￥3,500"
+      ],
+      "setlist": 1, "note": "初日"},
+    {
+      "date": "1987-07-13",
+      "venue": "鹿児島市民文化ホール",
+      "area": "鹿児島県鹿児島市",
+      "org": "BEA",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-07-14",
+      "venue": "宮崎市民会館",
+      "area": "宮崎県宮崎市",
+      "org": "BEA",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-07-18",
+      "venue": "郡山市民文化センター",
+      "area": "福島県郡山市",
+      "org": "FTV福島テレビ／ミュージックギルド",
+      "open": "18:00",
+      "start": "18:30",
+      "fees": [
+        "A ￥3,500"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-07-19",
+      "venue": "岩手県民会館",
+      "area": "岩手県盛岡市",
+      "org": "ミュージックギルド",
+      "fees": [],
+      "setlist": 2
+    },
+    {
+      "date": "1987-07-21",
+      "venue": "宮城県民会館",
+      "area": "宮城県仙台市",
+      "org": "ミュージックギルド",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-07-24",
+      "venue": "青森市文化会館",
+      "area": "青森県青森市",
+      "org": "ミュージックギルド",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-07-25",
+      "venue": "秋田県民会館",
+      "area": "秋田県秋田市",
+      "org": "ABS秋田放送／ミュージックギルド",
+      "open": "18:00",
+      "start": "18:30",
+      "fees": [
+        "A ￥3,500"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-07-28",
+      "venue": "千葉県文化会館",
+      "area": "千葉県千葉市",
+      "org": "フリップサイド",
+      "fees": [
+        "全 ￥3,500"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-07-29",
+      "venue": "宇都宮市文化会館",
+      "area": "栃木県宇都宮市",
+      "org": "フリップサイド",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-08-15",
+      "venue": "名古屋市民会館",
+      "area": "愛知県名古屋市",
+      "org": "サンデーフォーク",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-08-16",
+      "venue": "名古屋市民会館",
+      "area": "愛知県名古屋市",
+      "org": "サンデーフォーク",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-08-19",
+      "venue": "旭川市民文化会館",
+      "area": "北海道旭川市",
+      "org": "WESS",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-08-20",
+      "venue": "北海道厚生年金会館",
+      "area": "北海道札幌市",
+      "org": "WESS",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-08-22",
+      "venue": "函館市民会館",
+      "area": "北海道函館市",
+      "org": "WESS",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-08-26",
+      "venue": "神戸文化ホール",
+      "area": "兵庫県神戸市",
+      "org": "夢番地",
+      "start": "18:00",
+      "fees": [
+        "全 ￥3,500"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-08-27",
+      "venue": "京都会館第一ホール",
+      "area": "京都府京都市",
+      "org": "夢番地",
+      "start": "18:30",
+      "fees": [
+        "全 ￥3,500"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-09-02",
+      "venue": "神奈川県民ホール",
+      "area": "神奈川県横浜市",
+      "org": "フリップサイド",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-09-03",
+      "venue": "東京厚生年金会館",
+      "area": "東京都新宿区",
+      "org": "フリップサイド",
+      "fees": [
+        "全 ￥3,500"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-09-04",
+      "venue": "東京厚生年金会館",
+      "area": "東京都新宿区",
+      "org": "フリップサイド",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-09-09",
+      "venue": "新潟県民会館",
+      "area": "新潟県新潟市",
+      "org": "FOB企画",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-09-11",
+      "venue": "長野県民文化会館",
+      "area": "長野県長野市",
+      "org": "FOB企画",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-09-12",
+      "venue": "金沢市観光会館",
+      "area": "石川県金沢市",
+      "org": "FOB企画",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-09-14",
+      "venue": "倉敷市民会館",
+      "area": "岡山県倉敷市",
+      "org": "夢番地",
+      "start": "18:30",
+      "fees": [
+        "全 ￥3,500"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-09-16",
+      "venue": "徳島市文化センター",
+      "area": "徳島県徳島市",
+      "org": "デューク",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-09-18",
+      "venue": "高松市民会館",
+      "area": "香川県高松市",
+      "org": "西日本放送／デューク",
+      "open": "18:00",
+      "start": "18:30",
+      "fees": [
+        "全 ￥3,500"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-09-19",
+      "venue": "愛媛県民文化会館",
+      "area": "愛媛県松山市",
+      "org": "デューク",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-09-23",
+      "venue": "大阪フェスティバルホール",
+      "area": "大阪府大阪市",
+      "org": "夢番地",
+      "start": "18:30",
+      "fees": [
+        "S ￥3,500"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-09-24",
+      "venue": "大阪フェスティバルホール",
+      "area": "大阪府大阪市",
+      "org": "夢番地",
+      "start": "18:30",
+      "fees": [
+        "S ￥3,500"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-09-26",
+      "venue": "広島郵便貯金会館ホール",
+      "area": "広島県広島市",
+      "org": "夢番地",
+      "start": "18:30",
+      "fees": [
+        "S ￥3,500",
+        "立 ￥3,300"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-09-27",
+      "venue": "徳山市文化会館",
+      "area": "山口県徳山市",
+      "org": "夢番地",
+      "start": "18:00",
+      "fees": [
+        "S ￥3,500",
+        "立 ￥3,300"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-10-03",
+      "venue": "静岡市民文化会館",
+      "area": "静岡県静岡市",
+      "org": "サンデーフォーク",
+      "fees": [
+        "全 ￥3,500"
+      ],
+      "setlist": 1
+    },
+    {
+      "date": "1987-10-08",
+      "venue": "福岡サンパレス",
+      "area": "福岡県福岡市",
+      "org": "BEA",
+      "fees": [],
+      "setlist": 1
+    },
+    {
+      "date": "1987-10-09",
+      "venue": "福岡サンパレス",
+      "area": "福岡県福岡市",
+      "org": "BEA",
+      "fees": [
+        "全 ￥3,500"
+      ],
+      "setlist": 1, "note": "千秋楽"}
+  ],
+  "credits": [
+    {
+      "group": "The Band",
+      "rows": [
+        [
+          "Percussion",
+          "斉藤ノブ"
+        ],
+        [
+          "Drums",
+          "島村英ニ"
+        ],
+        [
+          "Bass",
+          "伊藤広規"
+        ],
+        [
+          "Guitar/Chorus",
+          "斉藤英夫"
+        ],
+        [
+          "Keyboards",
+          "ELTON永田"
+        ],
+        [
+          "Keyboards",
+          "重実徹"
+        ],
+        [
+          "Saxophone",
+          "斉藤晴"
+        ],
+        [
+          "Chorus",
+          "杉本和世"
+        ],
+        [
+          "Chorus",
+          "森真帆"
+        ],
+        [
+          "Chorus",
+          "坪倉唯子"
+        ],
+        [
+          "Vocal",
+          "中島みゆき"
+        ]
+      ]
+    },
+    {
+      "group": "STAGE STAFF",
+      "rows": [
+        [
+          "General Management",
+          "烏野隆弘"
+        ],
+        [
+          "Artist Management",
+          "鈴木康司, 伊藤美智子"
+        ],
+        [
+          "Musician's Management",
+          "白土瑞穂"
+        ],
+        [
+          "Promotion",
+          "菅義夫"
+        ],
+        [
+          "Office Desk",
+          "林篤子"
+        ],
+        [
+          "Traffic Co-ordination",
+          "知念幸子"
+        ],
+        [
+          "Direction",
+          "野村泰夫(HiSCHOOL)"
+        ],
+        [
+          "Music Direction & Arrangement",
+          "椎名和夫(DoDo+Smile)"
+        ],
+        [
+          "Stage Produce",
+          "竹中良一(YAMAHA)"
+        ],
+        [
+          "Assist Stage produce",
+          "岡田信一(YAMAHA)"
+        ],
+        [
+          "Co-Direction",
+          "飯田晶子(ROUGE COMPANY)"
+        ],
+        [
+          "Art Direction",
+          "鎌田佳直(Wonder Club)"
+        ],
+        [
+          "P. A. Co-ordination",
+          "橋本良一(HIBINO Electro Sound Inc.)"
+        ],
+        [
+          "Lighting Desjgner",
+          "小川幾雄(JAC)"
+        ],
+        [
+          "Stage set",
+          "山田昌克(Kanai scene shop), 栗原修(Kanai scene shop)"
+        ],
+        [
+          "Costume Design",
+          "浅野洋子(F. Inc.), 山瀬和美"
+        ],
+        [
+          "Stage Direction",
+          "岡野克巳, 末永博嗣(Create OSAKA), 野村正幸"
+        ],
+        [
+          "Lighting Operation",
+          "加藤久博(JAC), 大塚学(JAC), Nell Beaton (TASCO Inc.), 向野賢二(Stage Factory)"
+        ],
+        [
+          "P. A. Operation",
+          "松本靖則, 古田英孝(HIBINO Electro Sound Inc.), 片山博敏"
+        ],
+        [
+          "Equipment",
+          "藤内雅浩, 千葉育夫(SUN Musical Service), 仁井貴幸(SUN Musical Service), 倉島紀"
+        ],
+        [
+          "Transportation",
+          "伊藤健一 (SUN PLANT), 島田三男(MINEGISHI Unso)"
+        ],
+        [
+          "Special Effect",
+          "小峰郁夫(SANKYO CIoud), 泉山浩二(SANKYO CIoud)"
+        ],
+        [
+          "Special Thanks",
+          "TASCO Inc. (STAR LITES), Joe Browne, Terry Price, Nick Blyth, Paul Newman, Roger Hervey, Ray Fench"
+        ],
+        [
+          "Wess",
+          "小島紳次郎, 金子淳"
+        ],
+        [
+          "Music Guird",
+          "佐藤哲史, 藤田窓子"
+        ],
+        [
+          "F. O. B.",
+          "小杉勝郎, 青森均, 杉岡俊和, 中島敏行"
+        ],
+        [
+          "FLIP SIDE",
+          "高山昌芳, 山田英二"
+        ],
+        [
+          "SUNDAY FOLK",
+          "井上隆司, 桑原宏司, 村上俊彦"
+        ],
+        [
+          "YUMEBANCHl",
+          "善木準二, 花岡巧教, 大西保男, 小島敏春"
+        ],
+        [
+          "DUKE",
+          "宮垣睦男, 近添研志"
+        ],
+        [
+          "B.E.A.",
+          "北島匡, 田辺博"
+        ],
+        [
+          "Cocky Fan Club",
+          "太田辰美, 衣里厚彦, 粕谷京子, 三浦智子, 松本理恵"
+        ],
+        [
+          "Produced by",
+          "ISLAND/YAMAHA"
+        ]
+      ]
+    }
+  ],
+  "goods": [
+    {
+      "name": "「SUPPIN」ツアーパンフレット",
+      "spec": "",
+      "price": "￥1,500",
+      "image": "goods01.jpg"
+    },
+    {
+      "name": "「SUPPIN」ツアーＴシャツ",
+      "spec": "（フリーサイズ）",
+      "price": "￥2,000",
+      "image": "goods02.jpg"
+    },
+    {
+      "name": "miss M. 皮製カードケース",
+      "spec": "",
+      "price": "￥4,800",
+      "image": "goods03.jpg"
+    },
+    {
+      "name": "miss M. グリーティングカードＡ",
+      "spec": "",
+      "price": "￥300",
+      "image": "goods04.jpg"
+    },
+    {
+      "name": "miss M. グリーティングカードＢ",
+      "spec": "",
+      "price": "￥300",
+      "image": "goods05.jpg"
+    },
+    {
+      "name": "miss M. グリーティングカードＣ",
+      "spec": "",
+      "price": "￥300",
+      "image": "goods06.jpg"
+    },
+    {
+      "name": "miss M. レターセット",
+      "spec": "",
+      "price": "￥700",
+      "image": "goods07.jpg"
+    }
+  ],
+  "source": "https://web.archive.org/web/20160524195136/http://miyuki-lab.jp/live/music/c1987a/01.shtml"
+}

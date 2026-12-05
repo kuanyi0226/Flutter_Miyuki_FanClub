@@ -30,7 +30,7 @@
     "lyrics": "Lyrics",
     "comment": "Comment",
     "message_board_confirm": "Sure To Send Message\nto channel",
-    "money_not_enough" : "Your Yuki Coin is not enough",
+    "money_not_enough": "Your Yuki Coin is not enough",
     "no_wifi": "No Wifi Connection",
     "send": "send",
     "cancel": "cancel",
@@ -112,5 +112,73 @@
     "yuki_spend_title": "Spend Yuki Coin",
     "yuki_spend_body": "You have used today's {free} free questions.\nThis question costs 1 Yuki Coin (balance: {coin}). You can ask {left} more today.\nSend it?",
     "yuki_spend_send": "Spend 1 and send",
-    "@yuki_spend_body": {"placeholders": {"free": {"type": "int"}, "coin": {"type": "int"}, "left": {"type": "int"}}}
+    "@yuki_spend_body": {
+        "placeholders": {
+            "free": {
+                "type": "int"
+            },
+            "coin": {
+                "type": "int"
+            },
+            "left": {
+                "type": "int"
+            }
+        }
+    },
+    "concert_tab_songs": "Songs",
+    "concert_tab_schedule": "Schedule",
+    "concert_tab_info": "About",
+    "concert_overview": "All Songs",
+    "concert_shows": "{count, plural, =1{1 show} other{{count} shows}}",
+    "@concert_shows": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "concert_duration": "Running time",
+    "concert_date": "Date",
+    "concert_venue": "Venue",
+    "concert_city": "City",
+    "concert_setlist": "Setlist",
+    "concert_note": "Notes",
+    "concert_doors": "Doors / Start",
+    "concert_promoter": "Promoter",
+    "concert_tickets": "Tickets",
+    "concert_address": "Address",
+    "concert_summary": "Overview",
+    "concert_period": "Dates",
+    "concert_show_count": "Shows",
+    "concert_production": "Production",
+    "concert_goods": "Merchandise",
+    "concert_musicians": "Musicians",
+    "concert_cast": "Cast",
+    "concert_staff": "Stage Staff",
+    "concert_people": "{count, plural, =1{1 person} other{{count} people}}",
+    "@concert_people": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "concert_only": "{when} only",
+    "@concert_only": {
+        "placeholders": {
+            "when": {
+                "type": "String"
+            }
+        }
+    },
+    "concert_except": "except {when}",
+    "@concert_except": {
+        "placeholders": {
+            "when": {
+                "type": "String"
+            }
+        }
+    },
+    "concert_not_found": "Concert information not found",
+    "concert_song_not_found": "Song not found"
 }

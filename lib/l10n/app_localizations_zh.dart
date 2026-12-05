@@ -340,4 +340,96 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get yuki_spend_send => '花費 1 枚並送出';
+
+  @override
+  String get concert_tab_songs => '曲目';
+
+  @override
+  String get concert_tab_schedule => '公演日程';
+
+  @override
+  String get concert_tab_info => '公演資訊';
+
+  @override
+  String get concert_overview => '總覽';
+
+  @override
+  String concert_shows(int count) {
+    return '$count 場';
+  }
+
+  @override
+  String get concert_duration => '演出時間';
+
+  @override
+  String get concert_date => '日期';
+
+  @override
+  String get concert_venue => '會場';
+
+  @override
+  String get concert_city => '地點';
+
+  @override
+  String get concert_setlist => 'Setlist';
+
+  @override
+  String get concert_note => '備註';
+
+  @override
+  String get concert_doors => '開場／開演';
+
+  @override
+  String get concert_promoter => '主辦';
+
+  @override
+  String get concert_tickets => '票價';
+
+  @override
+  String get concert_address => '地址';
+
+  @override
+  String get concert_summary => '概要';
+
+  @override
+  String get concert_period => '期間';
+
+  @override
+  String get concert_show_count => '公演數';
+
+  @override
+  String get concert_production => '製作';
+
+  @override
+  String get concert_goods => '周邊商品';
+
+  @override
+  String get concert_musicians => '樂手';
+
+  @override
+  String get concert_cast => '演出者';
+
+  @override
+  String get concert_staff => '舞台製作';
+
+  @override
+  String concert_people(int count) {
+    return '$count 位';
+  }
+
+  @override
+  String concert_only(String when) {
+    return '僅 $when';
+  }
+
+  @override
+  String concert_except(String when) {
+    return '$when 以外';
+  }
+
+  @override
+  String get concert_not_found => '找不到演唱會資訊';
+
+  @override
+  String get concert_song_not_found => '找不到歌曲';
 }
