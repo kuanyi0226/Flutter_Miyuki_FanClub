@@ -106,7 +106,9 @@ class ConcertInfo {
       final text = isPreview
           ? await _fetch('$id.json')
           : await rootBundle.loadString('$folder$id.json');
-      return ConcertInfo.fromJson(jsonDecode(text));
+      final json = jsonDecode(text) as Map<String, dynamic>;
+      // 網址與列表一律跟隨檔名，重新命名 JSON 後仍連到同一份資料。
+      return ConcertInfo.fromJson(json..['id'] = id);
     } catch (e) {
       debugPrint('ConcertInfo: $id $e');
       return null;

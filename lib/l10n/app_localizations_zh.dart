@@ -401,6 +401,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get concert_production => '製作';
 
   @override
+  String get concert_intro_expand => '展開全文';
+
+  @override
+  String get concert_intro_collapse => '收合介紹';
+
+  @override
   String get concert_goods => '周邊商品';
 
   @override

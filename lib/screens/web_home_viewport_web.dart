@@ -4,6 +4,18 @@ import 'dart:js_interop_unsafe';
 
 import 'package:flutter/foundation.dart';
 
+void setWebPublicConcert(String? path, String status) {
+  if (js.context.hasProperty('setYukiPublicConcert')) {
+    js.context.callMethod('setYukiPublicConcert', [path, status]);
+  }
+}
+
+// 沿用首次 HTTP 回應的頁名，Flutter 啟動時不覆蓋公開演唱會的標題。
+String webPageTitle(String fallback) {
+  final document = globalContext['document'] as JSObject?;
+  return (document?['title'] as JSString?)?.toDart ?? fallback;
+}
+
 void setWebHomeViewport(bool active) {
   if (js.context.hasProperty('setYukiHomeLayout')) {
     js.context.callMethod('setYukiHomeLayout', [active]);

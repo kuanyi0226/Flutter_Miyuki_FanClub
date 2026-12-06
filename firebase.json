@@ -3,26 +3,36 @@
         {
             "site":"miyuki-yukiclub",
             "public":"build/web",
+            "cleanUrls":true,
+            "trailingSlash":false,
             "headers":[
                 {"source":"/","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+                {"source":"/concerts{,/**}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+                {"source":"/@(sitemap.xml|robots.txt)","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+                {"source":"/@(login|songs|chat|yuki-world){,/**}","headers":[{"key":"X-Robots-Tag","value":"noindex"}]},
                 {"source":"**/*.html","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.js","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.json","headers":[{"key":"Cache-Control","value":"no-cache"}]}
             ],
             "ignore":["firebase.json","**/.*","**/node_modules/**"],
-            "rewrites":[{"source":"**","destination":"/index.html"}]
+            "rewrites":[{"source":"!/concerts{,/**}","destination":"/index.html"}]
         },  
         {
             "target":"app",
             "public":"build/web",
+            "cleanUrls":true,
+            "trailingSlash":false,
             "headers":[
                 {"source":"/","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+                {"source":"/concerts{,/**}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+                {"source":"/@(sitemap.xml|robots.txt)","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+                {"source":"/@(login|songs|chat|yuki-world){,/**}","headers":[{"key":"X-Robots-Tag","value":"noindex"}]},
                 {"source":"**/*.html","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.js","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.json","headers":[{"key":"Cache-Control","value":"no-cache"}]}
             ],
             "ignore":["firebase.json","**/.*","**/node_modules/**"],
-            "rewrites":[{"source":"**","destination":"/index.html"}]}],
+            "rewrites":[{"source":"!/concerts{,/**}","destination":"/index.html"}]}],
     "flutter":
     {
         "platforms":

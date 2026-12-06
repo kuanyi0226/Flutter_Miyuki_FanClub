@@ -422,6 +422,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get concert_production => 'Production';
 
   @override
+  String get concert_intro_expand => 'Read full introduction';
+
+  @override
+  String get concert_intro_collapse => 'Show less';
+
+  @override
   String get concert_goods => 'Merchandise';
 
   @override

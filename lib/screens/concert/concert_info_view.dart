@@ -14,11 +14,13 @@ class ConcertInfoView extends StatefulWidget {
     required this.info,
     required this.posterUrl,
     required this.onSongTap,
+    this.showImages = true,
   });
 
   final ConcertInfo info;
   final String posterUrl;
   final void Function(SetlistSong song) onSongTap;
+  final bool showImages;
 
   @override
   State<ConcertInfoView> createState() => _ConcertInfoViewState();
@@ -56,7 +58,12 @@ class _ConcertInfoViewState extends State<ConcertInfoView> {
         controller: _scroll,
         padding: EdgeInsets.fromLTRB(0, compact ? 4 : 8, 0, 48),
         children: [
-          _Header(info: info, posterUrl: widget.posterUrl, compact: compact),
+          _Header(
+            info: info,
+            posterUrl: widget.posterUrl,
+            compact: compact,
+            showImages: widget.showImages,
+          ),
           _PageTabs(
             current: _page,
             onChanged: (p) => setState(() => _page = p),
@@ -74,7 +81,11 @@ class _ConcertInfoViewState extends State<ConcertInfoView> {
                 compact: compact,
                 onSetlist: _openSetlist,
               ),
-            _Page.info => _InfoSection(info: info, compact: compact),
+            _Page.info => _InfoSection(
+                info: info,
+                compact: compact,
+                showImages: widget.showImages,
+              ),
           },
         ],
       );
@@ -216,11 +227,15 @@ class _KeyValues extends StatelessWidget {
 
 class _Header extends StatelessWidget {
   const _Header(
-      {required this.info, required this.posterUrl, required this.compact});
+      {required this.info,
+      required this.posterUrl,
+      required this.compact,
+      required this.showImages});
 
   final ConcertInfo info;
   final String posterUrl;
   final bool compact;
+  final bool showImages;
 
   static const _factStyle = TextStyle(color: _Palette.muted, fontSize: 13);
   static const _strong =
@@ -234,16 +249,18 @@ class _Header extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: compact ? 12 : 18),
       child: Row(
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: SizedBox(
-              width: poster,
-              height: poster,
-              child: ClubCachedImage(
-                  url: posterUrl, fit: BoxFit.cover, cacheWidth: 240),
+          if (showImages) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: SizedBox(
+                width: poster,
+                height: poster,
+                child: ClubCachedImage(
+                    url: posterUrl, fit: BoxFit.cover, cacheWidth: 240),
+              ),
             ),
-          ),
-          SizedBox(width: compact ? 14 : 20),
+            SizedBox(width: compact ? 14 : 20),
+          ],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -943,10 +960,15 @@ class _ShowRowState extends State<_ShowRow> {
 /* ───────────── 公演資訊 ───────────── */
 
 class _InfoSection extends StatelessWidget {
-  const _InfoSection({required this.info, required this.compact});
+  const _InfoSection({
+    required this.info,
+    required this.compact,
+    required this.showImages,
+  });
 
   final ConcertInfo info;
   final bool compact;
+  final bool showImages;
 
   /// 人數超過這個值就收合
   static const _collapseAfter = 14;
@@ -962,15 +984,6 @@ class _InfoSection extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (info.intro.isNotEmpty) ...[
-                Padding(
-                  padding: const EdgeInsets.all(18),
-                  child: Text(info.intro,
-                      style: const TextStyle(
-                          color: _Palette.muted, fontSize: 14, height: 1.8)),
-                ),
-                const Divider(height: 1, color: _Palette.line),
-              ],
               _KeyValues(compact: compact, rows: [
                 (l.concert_period, _Dates(context).period(info)),
                 (l.concert_show_count, l.concert_shows(info.shows.length)),
@@ -979,12 +992,18 @@ class _InfoSection extends StatelessWidget {
                 if (info.production.isNotEmpty)
                   (l.concert_production, info.production),
               ]),
+              if (info.intro.trim().isNotEmpty) ...[
+                const Divider(height: 1, color: _Palette.line),
+                _ConcertIntro(key: ValueKey(info.id), text: info.intro.trim()),
+              ],
             ],
           ),
         ),
         for (final group in info.credits) _credits(l, group),
         if (info.goods.isNotEmpty)
-          _Card(title: l.concert_goods, child: _GoodsGrid(info: info)),
+          _Card(
+              title: l.concert_goods,
+              child: _GoodsGrid(info: info, showImages: showImages)),
       ],
     );
   }
@@ -1021,10 +1040,67 @@ class _InfoSection extends StatelessWidget {
   }
 }
 
+class _ConcertIntro extends StatefulWidget {
+  const _ConcertIntro({super.key, required this.text});
+
+  final String text;
+
+  @override
+  State<_ConcertIntro> createState() => _ConcertIntroState();
+}
+
+class _ConcertIntroState extends State<_ConcertIntro> {
+  static const _previewLimit = 150;
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final characters = widget.text.characters;
+    final canExpand = characters.length > _previewLimit;
+    final isExpanded = canExpand && _expanded;
+    return Padding(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            canExpand && !isExpanded
+                ? '${characters.take(_previewLimit)}…'
+                : widget.text,
+            style: const TextStyle(
+              color: _Palette.muted,
+              fontSize: 14,
+              height: 1.8,
+            ),
+          ),
+          if (canExpand)
+            Semantics(
+              expanded: isExpanded,
+              child: TextButton.icon(
+                onPressed: () => setState(() => _expanded = !_expanded),
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  alignment: AlignmentDirectional.centerStart,
+                ),
+                iconAlignment: IconAlignment.end,
+                icon: Icon(isExpanded ? Icons.expand_less : Icons.expand_more),
+                label: Text(isExpanded
+                    ? l.concert_intro_collapse
+                    : l.concert_intro_expand),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 class _GoodsGrid extends StatelessWidget {
-  const _GoodsGrid({required this.info});
+  const _GoodsGrid({required this.info, required this.showImages});
 
   final ConcertInfo info;
+  final bool showImages;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
@@ -1042,22 +1118,24 @@ class _GoodsGrid extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  AspectRatio(
-                    aspectRatio: 1,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: ColoredBox(
-                        color: _Palette.hover,
-                        child: g.image.isEmpty
-                            ? null
-                            : ClubCachedImage(
-                                url: info.goodsImageUrl(g),
-                                fit: BoxFit.cover,
-                                cacheWidth: 400),
+                  if (showImages) ...[
+                    AspectRatio(
+                      aspectRatio: 1,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: ColoredBox(
+                          color: _Palette.hover,
+                          child: g.image.isEmpty
+                              ? null
+                              : ClubCachedImage(
+                                  url: info.goodsImageUrl(g),
+                                  fit: BoxFit.cover,
+                                  cacheWidth: 400),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 10),
+                    const SizedBox(height: 10),
+                  ],
                   Text(g.name,
                       style: const TextStyle(
                           fontSize: 14, fontWeight: FontWeight.w600)),

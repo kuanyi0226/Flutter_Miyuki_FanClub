@@ -1,5 +1,9 @@
 import 'package:flutter/foundation.dart';
 
+void setWebPublicConcert(String? path, String status) {}
+
+String webPageTitle(String fallback) => fallback;
+
 void setWebHomeViewport(bool active) {}
 
 /// 安裝 PWA（只有網頁版有作用，見 web/index.html 的 yukiInstall）。

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
@@ -14,17 +15,20 @@ import '../../navigation/web_paths.dart';
 import '../../navigation/web_session.dart';
 import '../song_page.dart';
 import 'concert_info_view.dart';
+import 'concert_guest_login.dart';
 
 /// 單一演唱會資訊頁，資料來自 assets/concerts/{year}_{year_index}.json
 class SonglistPage extends StatefulWidget {
   final Concert? concert;
   final String? concert_type;
   final String? concertId;
+  final bool guestMode;
   const SonglistPage({
     super.key,
     this.concert,
     this.concertId,
     required this.concert_type,
+    this.guestMode = false,
   });
 
   @override
@@ -32,6 +36,20 @@ class SonglistPage extends StatefulWidget {
 }
 
 class _PageState extends State<SonglistPage> {
+  SemanticsHandle? _webSemantics;
+
+  @override
+  void initState() {
+    super.initState();
+    if (kIsWeb) _webSemantics = SemanticsBinding.instance.ensureSemantics();
+  }
+
+  @override
+  void dispose() {
+    _webSemantics?.dispose();
+    super.dispose();
+  }
+
   String get _id =>
       widget.concertId ??
       '${widget.concert!.year}_${widget.concert!.year_index}';
@@ -47,7 +65,10 @@ class _PageState extends State<SonglistPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('コンサート Concert')),
+        appBar: AppBar(
+          title: const Text('コンサート Concert'),
+          actions: [if (widget.guestMode) const ConcertGuestLogin()],
+        ),
         body: FutureBuilder<ConcertInfo?>(
           future: _info,
           builder: (context, snapshot) {
@@ -66,6 +87,7 @@ class _PageState extends State<SonglistPage> {
               child: ConcertInfoView(
                 info: info,
                 posterUrl: _posterUrl,
+                showImages: !widget.guestMode,
                 onSongTap: _openSong,
               ),
             );
@@ -74,6 +96,11 @@ class _PageState extends State<SonglistPage> {
       );
 
   Future<void> _openSong(SetlistSong item) async {
+    if (kIsWeb && widget.guestMode) {
+      // 訪客先交給既有路由登入防護，不在登入前查歌曲或影片資料。
+      context.go(WebPaths.loginFor(Uri.parse(WebPaths.song(item.song))));
+      return;
+    }
     final song = await Song.readSong(item.song);
     if (!mounted) return;
     // 非專場演出時其他歌手的歌不在 songs，提示後停在原頁

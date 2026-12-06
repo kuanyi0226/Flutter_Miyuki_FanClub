@@ -27,11 +27,11 @@ jobs:
         run: flutter gen-l10n
 
       - name: Build web release
-        run: flutter build web --release
+        run: python3 tool/build_web.py
 
-      - name: Verify bounded image decoding and cache reuse
+      - name: Verify web routing and image caching
         run: |
-          flutter test test/bounded_network_image_test.dart
+          flutter test test/bounded_network_image_test.dart test/web_router_test.dart
           flutter test --platform chrome test/bounded_network_image_test.dart
 
       - name: Deploy live Firebase Hosting sites

@@ -4,7 +4,9 @@
   <base href="$FLUTTER_BASE_HREF">
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <!-- APP_DESCRIPTION_START -->
   <meta name="description" content="中島みゆき 非公式のファンクラブ">
+  <!-- APP_DESCRIPTION_END -->
   <meta name="google-signin-client_id" content="825033090624-0rhauj5r8lmplnctto5egqeeu4v7820s.apps.googleusercontent.com">
   <meta name="google-site-verification" content="18ZT-V3OnLMKzDthlUpxw4yrRQ623n8jzgfPrTI0PSA" />
 
@@ -12,11 +14,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Yuki Club">
+  <!-- APP_LINKS_START -->
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 
-  <title>雪クラブ Yuki Club</title>
   <link rel="manifest" href="manifest.json">
+  <!-- APP_LINKS_END -->
+  <!-- APP_TITLE_START --><title>雪クラブ Yuki Club</title><!-- APP_TITLE_END -->
+  <!-- PUBLIC_CONCERT_HEAD -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 
   <script>
@@ -114,6 +119,7 @@
   </style>
 </head>
 <body>
+  <!-- PUBLIC_CONCERT_BODY -->
   <div id="flutter-app"></div>
   <div id="home-snow" aria-hidden="true" hidden></div>
   <script src="home-snow.js?v=20261202"></script>
@@ -189,6 +195,8 @@
       const navigation = performance.getEntriesByType('navigation')[0];
       if (history.state !== null ||
           (navigation && navigation.type !== 'navigate') ||
+          (document.documentElement.hasAttribute('data-public-concert') &&
+            document.referrer && new URL(document.referrer).origin === location.origin) ||
           home.origin !== location.origin ||
           location.pathname === home.pathname ||
           !location.pathname.startsWith(home.pathname)) return;
@@ -200,6 +208,18 @@
         if (location.href !== destination) location.replace(destination);
       }
     })();
+  </script>
+  <script>
+    window.setYukiPublicConcert = (path, status) => {
+      const links = document.getElementById('member-app-links');
+      if (!links) return;
+      const activeLinks = document.head.querySelectorAll('[data-member-app-link]');
+      if (status === 'ready' && activeLinks.length === 0) {
+        document.head.append(links.content.cloneNode(true));
+      } else if (status !== 'ready') {
+        activeLinks.forEach(link => link.remove());
+      }
+    };
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>

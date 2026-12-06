@@ -96,6 +96,64 @@ void main() {
     expect(router.routerDelegate.currentConfiguration.uri.path, WebPaths.login);
   });
 
+  testWidgets('公開演唱會沿用登入回跳，歌曲路由仍受保護', (tester) async {
+    final session = _TestSession()..setStatus(WebSessionStatus.signedOut);
+    final publicPaths = <String?>[];
+    final router = createWebRouter(
+      session,
+      publicConcertsEnabled: true,
+      onWebSession: (path, status) {
+        publicPaths.add(path);
+      },
+    );
+    addTearDown(session.dispose);
+    addTearDown(router.dispose);
+    await tester.pumpWidget(MaterialApp.router(
+      routerConfig: webRouterConfig(router),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+    ));
+
+    final list = WebPaths.concerts;
+    // Use an unbundled concert ID to test routing without member image I/O.
+    final detail = WebPaths.concert('9998_42');
+    for (final target in [list, detail]) {
+      router.go(target);
+      // 此測試只驗證路由與 AppBar；未注入讀檔結果，因此不能等待 spinner 停止。
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(router.routerDelegate.currentConfiguration.uri.path, target);
+      expect(publicPaths.last, target);
+      expect(find.byType(target == list ? ConcertPage : SonglistPage),
+          findsOneWidget);
+      expect(find.byKey(const ValueKey('concert-guest-login')).hitTestable(),
+          findsOneWidget);
+    }
+
+    await tester
+        .tap(find.byKey(const ValueKey('concert-guest-login')).hitTestable());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 450));
+    expect(find.byType(LoginOrRegisterPage), findsOneWidget);
+    session.setStatus(WebSessionStatus.ready);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 450));
+    expect(router.routerDelegate.currentConfiguration.uri.path, detail);
+    expect(find.byType(SonglistPage), findsOneWidget);
+
+    session.setStatus(WebSessionStatus.signedOut);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+    final song = WebPaths.song('100人目の恋人 #?');
+    router.go(song);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 450));
+    final login = router.routerDelegate.currentConfiguration.uri;
+    expect(login.path, WebPaths.login);
+    expect(login.queryParameters['next'], song);
+    expect(find.byType(LoginOrRegisterPage), findsOneWidget);
+  });
+
   testWidgets('演唱會網址能還原瀏覽紀錄並保留站內返回', (tester) async {
     final session = _TestSession()..setStatus(WebSessionStatus.ready);
     final router = createWebRouter(session);

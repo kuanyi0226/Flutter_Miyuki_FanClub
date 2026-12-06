@@ -874,6 +874,18 @@ abstract class AppLocalizations {
   /// **'Production'**
   String get concert_production;
 
+  /// No description provided for @concert_intro_expand.
+  ///
+  /// In en, this message translates to:
+  /// **'Read full introduction'**
+  String get concert_intro_expand;
+
+  /// No description provided for @concert_intro_collapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get concert_intro_collapse;
+
   /// No description provided for @concert_goods.
   ///
   /// In en, this message translates to:

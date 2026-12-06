@@ -151,6 +151,8 @@
     "concert_period": "Dates",
     "concert_show_count": "Shows",
     "concert_production": "Production",
+    "concert_intro_expand": "Read full introduction",
+    "concert_intro_collapse": "Show less",
     "concert_goods": "Merchandise",
     "concert_musicians": "Musicians",
     "concert_cast": "Cast",

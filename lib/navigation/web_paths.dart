@@ -8,6 +8,11 @@ class WebPaths {
   static const world = '/yuki-world';
   static final concertIdPattern = RegExp(r'^\d{4}_\d+$');
 
+  static bool isConcert(String path) =>
+      path == concerts ||
+      (path.startsWith('$concerts/') &&
+          concertIdPattern.hasMatch(path.substring(concerts.length + 1)));
+
   static String concert(String concertId) =>
       '$concerts/${Uri.encodeComponent(concertId)}';
 

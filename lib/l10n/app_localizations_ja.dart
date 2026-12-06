@@ -402,6 +402,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get concert_production => '制作';
 
   @override
+  String get concert_intro_expand => '紹介文をすべて読む';
+
+  @override
+  String get concert_intro_collapse => '折りたたむ';
+
+  @override
   String get concert_goods => 'グッズ';
 
   @override

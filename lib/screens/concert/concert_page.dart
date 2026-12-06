@@ -2,6 +2,7 @@ import 'package:project5_miyuki/widgets/ClubCachedImage.dart';
 import 'package:project5_miyuki/widgets/web_page_shell.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:go_router/go_router.dart';
 import 'package:project5_miyuki/materials/InitData.dart';
 import 'package:project5_miyuki/materials/colors.dart';
@@ -9,10 +10,15 @@ import 'package:project5_miyuki/l10n/app_localizations.dart';
 import '../../class/Concert.dart';
 import '../../class/ConcertInfo.dart';
 import 'songlist_page.dart';
+import 'concert_guest_login.dart';
 import '../../navigation/web_paths.dart';
 import '../../services/string_service.dart';
 
 class ConcertPage extends StatefulWidget {
+  const ConcertPage({super.key, this.guestMode = false});
+
+  final bool guestMode;
+
   @override
   State<ConcertPage> createState() => _ConcertPageState();
 }
@@ -22,10 +28,12 @@ class _ConcertPageState extends State<ConcertPage>
   late final TabController _tabController;
   final ScrollController _scrollController = ScrollController();
   int _currentTab = 0;
+  SemanticsHandle? _webSemantics;
 
   @override
   void initState() {
     super.initState();
+    if (kIsWeb) _webSemantics = SemanticsBinding.instance.ensureSemantics();
     // 本機預覽模式每次進頁面都重讀，新增的 JSON 立即出現
     if (InitData.concertList.isEmpty || ConcertInfo.isPreview) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -39,6 +47,7 @@ class _ConcertPageState extends State<ConcertPage>
 
   @override
   void dispose() {
+    _webSemantics?.dispose();
     _tabController.dispose();
     _scrollController.dispose();
     super.dispose();
@@ -61,6 +70,7 @@ class _ConcertPageState extends State<ConcertPage>
         title: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
           Text('コンサート Concert'),
         ]),
+        actions: [if (widget.guestMode) const ConcertGuestLogin()],
         bottom: TabBar(
           onTap: _selectDecade,
           controller: _tabController,
@@ -106,6 +116,7 @@ class _ConcertPageState extends State<ConcertPage>
                                 _buildWebConcertListTile(
                               concerts[index],
                               context,
+                              widget.guestMode,
                             ),
                           );
                         }
@@ -123,11 +134,11 @@ class _ConcertPageState extends State<ConcertPage>
                             crossAxisCount: columns,
                             crossAxisSpacing: 16,
                             mainAxisSpacing: 16,
-                            childAspectRatio: 1.18,
+                            childAspectRatio: widget.guestMode ? 2.65 : 1.18,
                           ),
                           itemCount: concerts.length,
-                          itemBuilder: (context, index) =>
-                              _buildWebConcertCard(concerts[index], context),
+                          itemBuilder: (context, index) => _buildWebConcertCard(
+                              concerts[index], context, widget.guestMode),
                         );
                       },
                     )
@@ -145,7 +156,8 @@ class _ConcertPageState extends State<ConcertPage>
   }
 }
 
-Widget _buildWebConcertCard(Concert concert, BuildContext context) {
+Widget _buildWebConcertCard(
+    Concert concert, BuildContext context, bool guestMode) {
   final imageUrl =
       'https://raw.githubusercontent.com//kuanyi0226/Yuki_DataBase/main/Image/Concert/${concert.year}_${concert.year_index}/poster.png';
   return Card(
@@ -160,21 +172,23 @@ Widget _buildWebConcertCard(Concert concert, BuildContext context) {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: ClubCachedImage(
-                    key: ValueKey(imageUrl),
-                    url: imageUrl,
-                    fit: BoxFit.contain,
-                    cacheWidth: 560,
+            if (!guestMode) ...[
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: ClubCachedImage(
+                      key: ValueKey(imageUrl),
+                      url: imageUrl,
+                      fit: BoxFit.contain,
+                      cacheWidth: 560,
+                    ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 12),
+              const SizedBox(height: 12),
+            ],
             Text(
               concert.name,
               maxLines: 2,
@@ -193,7 +207,8 @@ Widget _buildWebConcertCard(Concert concert, BuildContext context) {
   );
 }
 
-Widget _buildWebConcertListTile(Concert concert, BuildContext context) {
+Widget _buildWebConcertListTile(
+    Concert concert, BuildContext context, bool guestMode) {
   final imageUrl =
       'https://raw.githubusercontent.com//kuanyi0226/Yuki_DataBase/main/Image/Concert/${concert.year}_${concert.year_index}/poster.png';
   return Card(
@@ -207,20 +222,22 @@ Widget _buildWebConcertListTile(Concert concert, BuildContext context) {
         padding: const EdgeInsets.all(12),
         child: Row(
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: SizedBox(
-                width: 82,
-                height: 82,
-                child: ClubCachedImage(
-                  key: ValueKey(imageUrl),
-                  url: imageUrl,
-                  fit: BoxFit.contain,
-                  cacheWidth: 180,
+            if (!guestMode) ...[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: SizedBox(
+                  width: 82,
+                  height: 82,
+                  child: ClubCachedImage(
+                    key: ValueKey(imageUrl),
+                    url: imageUrl,
+                    fit: BoxFit.contain,
+                    cacheWidth: 180,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 14),
+              const SizedBox(width: 14),
+            ],
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,

@@ -20,6 +20,8 @@ import 'web_session.dart';
 GoRouter createWebRouter(
   WebSession session, {
   WidgetBuilder homeBuilder = _buildHome,
+  bool publicConcertsEnabled = false,
+  void Function(String? path, String status)? onWebSession,
 }) {
   // 這些 push 的目標都有可直接開啟的網址，保留原本的站內返回堆疊。
   GoRouter.optionURLReflectsImperativeAPIs = true;
@@ -27,7 +29,11 @@ GoRouter createWebRouter(
     refreshListenable: session,
     redirect: (context, state) {
       final isLogin = state.uri.path == WebPaths.login;
-      if (session.status == WebSessionStatus.signedOut && !isLogin) {
+      final isPublicConcert =
+          publicConcertsEnabled && WebPaths.isConcert(state.uri.path);
+      if (session.status == WebSessionStatus.signedOut &&
+          !isLogin &&
+          !isPublicConcert) {
         return WebPaths.loginFor(state.uri);
       }
       if (session.status == WebSessionStatus.ready && isLogin) {
@@ -43,6 +49,14 @@ GoRouter createWebRouter(
           listenable: session,
           child: child,
           builder: (context, protectedNavigator) {
+            final path = state.uri.path;
+            final concertPath = WebPaths.isConcert(path) ? path : null;
+            onWebSession?.call(concertPath, session.status.name);
+            if (publicConcertsEnabled &&
+                concertPath != null &&
+                session.status == WebSessionStatus.signedOut) {
+              return protectedNavigator!;
+            }
             switch (session.status) {
               case WebSessionStatus.signedOut:
                 return const LoginOrRegisterPage();
@@ -79,7 +93,12 @@ GoRouter createWebRouter(
             routes: [
               GoRoute(
                 path: WebPaths.concerts,
-                builder: (context, state) => ConcertPage(),
+                builder: (context, state) => ListenableBuilder(
+                  listenable: session,
+                  builder: (context, _) => ConcertPage(
+                    guestMode: session.status == WebSessionStatus.signedOut,
+                  ),
+                ),
               ),
               GoRoute(
                 path: WebPaths.concertPattern,
@@ -94,10 +113,14 @@ GoRouter createWebRouter(
                       ),
                     );
                   }
-                  return SonglistPage(
-                    key: ValueKey(concertId),
-                    concertId: concertId,
-                    concert_type: 'Concert',
+                  return ListenableBuilder(
+                    listenable: session,
+                    builder: (context, _) => SonglistPage(
+                      key: ValueKey(concertId),
+                      concertId: concertId,
+                      concert_type: 'Concert',
+                      guestMode: session.status == WebSessionStatus.signedOut,
+                    ),
                   );
                 },
               ),

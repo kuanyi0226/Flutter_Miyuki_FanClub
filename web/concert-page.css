@@ -1,0 +1,59 @@
+html, body {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
+
+body { position: static; }
+
+#flutter-app {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#public-concert {
+  box-sizing: border-box;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 5vw, 2rem) 3rem;
+  color: #f1eaf6;
+  font: 1rem / 1.65 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#public-concert [hidden] { display: none; }
+#public-concert a { color: #e9cbf6; text-underline-offset: .2em; }
+#public-concert h1 { line-height: 1.3; }
+#public-concert section { margin-top: 2rem; }
+#public-concert small { color: #cfc4d6; }
+
+.concert-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .5rem 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #413847;
+}
+
+#public-concert-login {
+  display: grid;
+  padding-inline: .6rem;
+  height: 44px;
+  place-items: center;
+  border-radius: .5rem;
+}
+
+#public-concert-login:hover,
+#public-concert-login:focus-visible { background: #362b3d; }
+.concert-intro { white-space: pre-line; }
+.concert-list li { margin: .4rem 0; }
+.concert-part { font-weight: bold; margin-top: .5rem; }
+.concert-table { overflow-x: auto; }
+.concert-table table { width: 100%; border-collapse: collapse; }
+.concert-table th,
+.concert-table td { padding: .45rem .6rem; border-bottom: 1px solid #413847; text-align: start; }
+.concert-table th { min-width: 3rem; }
+.concert-table time { white-space: nowrap; }

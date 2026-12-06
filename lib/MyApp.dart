@@ -33,7 +33,11 @@ class _MyAppState extends State<MyApp> {
     if (kIsWeb) {
       listenWebKeyboardInset();
       _webSession = WebSession();
-      _webRouter = createWebRouter(_webSession);
+      _webRouter = createWebRouter(
+        _webSession,
+        publicConcertsEnabled: const bool.fromEnvironment('PUBLIC_CONCERTS'),
+        onWebSession: setWebPublicConcert,
+      );
       _webRouterConfig = webRouterConfig(_webRouter);
     }
   }
@@ -84,7 +88,7 @@ class _MyAppState extends State<MyApp> {
       child: MaterialApp.router(
         routerConfig: _webRouterConfig,
         debugShowCheckedModeBanner: false,
-        title: '雪クラブ Yuki Club',
+        title: webPageTitle('雪クラブ Yuki Club'),
         theme: theme,
         darkTheme: theme,
         themeMode: ThemeMode.dark,

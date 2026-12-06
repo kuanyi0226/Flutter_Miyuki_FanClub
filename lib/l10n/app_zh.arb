@@ -128,6 +128,8 @@
     "concert_period": "期間",
     "concert_show_count": "公演數",
     "concert_production": "製作",
+    "concert_intro_expand": "展開全文",
+    "concert_intro_collapse": "收合介紹",
     "concert_goods": "周邊商品",
     "concert_musicians": "樂手",
     "concert_cast": "演出者",
