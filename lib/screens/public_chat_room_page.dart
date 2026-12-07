@@ -74,6 +74,8 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
   void initState() {
     super.initState();
     _loadStream();
+    // 監聽整個輸入值（含組字狀態）：組字確定時文字不變、onChanged 不會觸發。
+    _text_controller1.addListener(_onComposerChanged);
   }
 
   @override
@@ -96,17 +98,21 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
     });
   }
 
-  void _onComposerChanged(String text) {
+  void _onComposerChanged() {
+    final text = _text_controller1.text;
+    // 輸入法還在組字（例如日文鍵盤的「@」）時不跳選項：此時改寫文字會讓輸入法與輸入框不同步而打不出字。
     final show = _canAskYuki &&
         !_askMode &&
-        RegExp(r'(?:^|\s)@(?:y(?:u(?:k(?:i)?)?)?)?$', caseSensitive: false)
+        !_text_controller1.value.composing.isValid &&
+        RegExp(r'(?:^|\s)[@＠](?:[yｙ](?:[uｕ](?:[kｋ](?:[iｉ])?)?)?)?$', caseSensitive: false)
             .hasMatch(text);
     if (show != _showYukiOption) setState(() => _showYukiOption = show);
   }
 
   void _selectYuki() {
+    if (_text_controller1.value.composing.isValid) return;
     final draft = _text_controller1.text
-        .replaceFirst(RegExp(r'@[a-z]*$', caseSensitive: false), '')
+        .replaceFirst(RegExp(r'[@＠][a-zａ-ｚ]*$', caseSensitive: false), '')
         .trimRight();
     _text_controller1.value = TextEditingValue(
       text: draft,
@@ -643,8 +649,6 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
                                 ],
                                 controller: _text_controller1,
                                 focusNode: _composerFocus,
-                                onChanged:
-                                    _canAskYuki ? _onComposerChanged : null,
                                 onTap: _keepComposerVisible,
                                 style: TextStyle(
                                   color: kIsWeb ? Colors.white : theme_dark,
