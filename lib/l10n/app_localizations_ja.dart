@@ -439,4 +439,99 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get concert_song_not_found => '曲が見つかりません';
+
+  @override
+  String get releases => 'リリース';
+
+  @override
+  String get release_empty => '収録が確認できた作品はありません';
+
+  @override
+  String get release_load_error => '読み込めませんでした。再試行';
+
+  @override
+  String get release_not_found => '作品が見つかりません';
+
+  @override
+  String get release_tracklist => '収録曲';
+
+  @override
+  String get release_partial_tracklist => '確認済みの収録曲のみ掲載';
+
+  @override
+  String get release_no_credits => 'このバージョンの制作情報はありません';
+
+  @override
+  String get release_credit_artist_label => '歌唱';
+
+  @override
+  String get release_credit_lyricist_label => '作詞';
+
+  @override
+  String get release_credit_composer_label => '作曲';
+
+  @override
+  String get release_credit_arranger_label => '編曲';
+
+  @override
+  String release_credit_artist(Object value) {
+    return '歌唱　$value';
+  }
+
+  @override
+  String release_credit_lyricist(Object value) {
+    return '作詞　$value';
+  }
+
+  @override
+  String release_credit_composer(Object value) {
+    return '作曲　$value';
+  }
+
+  @override
+  String release_credit_arranger(Object value) {
+    return '編曲　$value';
+  }
+
+  @override
+  String get release_single => 'シングル';
+
+  @override
+  String get release_album => 'アルバム';
+
+  @override
+  String get release_compilation => 'ベスト・コンピレーション';
+
+  @override
+  String get release_live => 'ライブアルバム';
+
+  @override
+  String get release_video => '映像作品';
+
+  @override
+  String get release_box => 'ボックスセット';
+
+  @override
+  String get release_digital => '配信';
+
+  @override
+  String get release_other => 'その他';
+
+  @override
+  String get release_unknown_date => '発売日未確認';
+
+  @override
+  String get release_song_open_error => '曲のページを開けませんでした';
+
+  @override
+  String get release_soundtrack => 'サウンドトラック';
+
+  @override
+  String get release_cassette => 'カセット';
+
+  @override
+  String get release_expand_track => '曲の詳細を表示';
+
+  @override
+  String get release_collapse_track => '曲の詳細を閉じる';
 }

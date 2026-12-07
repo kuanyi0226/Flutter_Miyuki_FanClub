@@ -465,4 +465,99 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get concert_song_not_found => 'Song not found';
+
+  @override
+  String get releases => 'Releases';
+
+  @override
+  String get release_empty => 'No confirmed releases';
+
+  @override
+  String get release_load_error => 'Could not load. Retry';
+
+  @override
+  String get release_not_found => 'Release not found';
+
+  @override
+  String get release_tracklist => 'Tracklist';
+
+  @override
+  String get release_partial_tracklist => 'Only confirmed tracks are listed';
+
+  @override
+  String get release_no_credits => 'Credits unavailable for this version';
+
+  @override
+  String get release_credit_artist_label => 'Vocals:';
+
+  @override
+  String get release_credit_lyricist_label => 'Lyrics:';
+
+  @override
+  String get release_credit_composer_label => 'Music:';
+
+  @override
+  String get release_credit_arranger_label => 'Arrangement:';
+
+  @override
+  String release_credit_artist(Object value) {
+    return 'Vocals: $value';
+  }
+
+  @override
+  String release_credit_lyricist(Object value) {
+    return 'Lyrics: $value';
+  }
+
+  @override
+  String release_credit_composer(Object value) {
+    return 'Music: $value';
+  }
+
+  @override
+  String release_credit_arranger(Object value) {
+    return 'Arrangement: $value';
+  }
+
+  @override
+  String get release_single => 'Single';
+
+  @override
+  String get release_album => 'Album';
+
+  @override
+  String get release_compilation => 'Compilation';
+
+  @override
+  String get release_live => 'Live album';
+
+  @override
+  String get release_video => 'Video';
+
+  @override
+  String get release_box => 'Box set';
+
+  @override
+  String get release_digital => 'Digital release';
+
+  @override
+  String get release_other => 'Other';
+
+  @override
+  String get release_unknown_date => 'Date unavailable';
+
+  @override
+  String get release_song_open_error => 'Could not open the song';
+
+  @override
+  String get release_soundtrack => 'Soundtrack';
+
+  @override
+  String get release_cassette => 'Cassette';
+
+  @override
+  String get release_expand_track => 'Expand track details';
+
+  @override
+  String get release_collapse_track => 'Collapse track details';
 }

@@ -939,6 +939,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Song not found'**
   String get concert_song_not_found;
+
+  /// No description provided for @releases.
+  ///
+  /// In en, this message translates to:
+  /// **'Releases'**
+  String get releases;
+
+  /// No description provided for @release_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No confirmed releases'**
+  String get release_empty;
+
+  /// No description provided for @release_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load. Retry'**
+  String get release_load_error;
+
+  /// No description provided for @release_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Release not found'**
+  String get release_not_found;
+
+  /// No description provided for @release_tracklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracklist'**
+  String get release_tracklist;
+
+  /// No description provided for @release_partial_tracklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Only confirmed tracks are listed'**
+  String get release_partial_tracklist;
+
+  /// No description provided for @release_no_credits.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits unavailable for this version'**
+  String get release_no_credits;
+
+  /// No description provided for @release_credit_artist_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocals:'**
+  String get release_credit_artist_label;
+
+  /// No description provided for @release_credit_lyricist_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrics:'**
+  String get release_credit_lyricist_label;
+
+  /// No description provided for @release_credit_composer_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Music:'**
+  String get release_credit_composer_label;
+
+  /// No description provided for @release_credit_arranger_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrangement:'**
+  String get release_credit_arranger_label;
+
+  /// No description provided for @release_credit_artist.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocals: {value}'**
+  String release_credit_artist(Object value);
+
+  /// No description provided for @release_credit_lyricist.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrics: {value}'**
+  String release_credit_lyricist(Object value);
+
+  /// No description provided for @release_credit_composer.
+  ///
+  /// In en, this message translates to:
+  /// **'Music: {value}'**
+  String release_credit_composer(Object value);
+
+  /// No description provided for @release_credit_arranger.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrangement: {value}'**
+  String release_credit_arranger(Object value);
+
+  /// No description provided for @release_single.
+  ///
+  /// In en, this message translates to:
+  /// **'Single'**
+  String get release_single;
+
+  /// No description provided for @release_album.
+  ///
+  /// In en, this message translates to:
+  /// **'Album'**
+  String get release_album;
+
+  /// No description provided for @release_compilation.
+  ///
+  /// In en, this message translates to:
+  /// **'Compilation'**
+  String get release_compilation;
+
+  /// No description provided for @release_live.
+  ///
+  /// In en, this message translates to:
+  /// **'Live album'**
+  String get release_live;
+
+  /// No description provided for @release_video.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get release_video;
+
+  /// No description provided for @release_box.
+  ///
+  /// In en, this message translates to:
+  /// **'Box set'**
+  String get release_box;
+
+  /// No description provided for @release_digital.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital release'**
+  String get release_digital;
+
+  /// No description provided for @release_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get release_other;
+
+  /// No description provided for @release_unknown_date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date unavailable'**
+  String get release_unknown_date;
+
+  /// No description provided for @release_song_open_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the song'**
+  String get release_song_open_error;
+
+  /// No description provided for @release_soundtrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Soundtrack'**
+  String get release_soundtrack;
+
+  /// No description provided for @release_cassette.
+  ///
+  /// In en, this message translates to:
+  /// **'Cassette'**
+  String get release_cassette;
+
+  /// No description provided for @release_expand_track.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand track details'**
+  String get release_expand_track;
+
+  /// No description provided for @release_collapse_track.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse track details'**
+  String get release_collapse_track;
 }
 
 class _AppLocalizationsDelegate

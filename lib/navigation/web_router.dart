@@ -12,6 +12,7 @@ import '../screens/auth_system/login_or_register_page.dart';
 import '../screens/concert/concert_page.dart';
 import '../screens/concert/songlist_page.dart';
 import '../screens/public_chat_room_page.dart';
+import '../screens/release_page.dart';
 import '../screens/song_page.dart';
 import '../screens/web_home_layout.dart';
 import 'web_paths.dart';
@@ -122,6 +123,14 @@ GoRouter createWebRouter(
                       guestMode: session.status == WebSessionStatus.signedOut,
                     ),
                   );
+                },
+              ),
+              GoRoute(
+                path: WebPaths.releasePattern,
+                builder: (context, state) {
+                  final releaseId = state.pathParameters['releaseId']!;
+                  return ReleasePage(
+                      key: ValueKey(releaseId), releaseId: releaseId);
                 },
               ),
               GoRoute(

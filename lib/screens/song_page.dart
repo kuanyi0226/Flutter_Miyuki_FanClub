@@ -18,6 +18,7 @@ import 'package:project5_miyuki/l10n/app_localizations.dart';
 import '../class/Concert.dart';
 import '../services/custom_search_delegate.dart';
 import 'concert/songlist_page.dart';
+import 'release_page.dart';
 import '../class/Song.dart';
 import '../widgets/NetworkVideoPlayer.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
@@ -63,7 +64,7 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     //setAnalytics();
-    lyricsList = song!.lyrics_jp!.split('%');
+    lyricsList = (song!.lyrics_jp ?? '').split('%');
     if (lyricsList.elementAt(0) == '') {
       lyricsTexts.add(Text(
         '歌詞無し No Lyrics',
@@ -100,7 +101,11 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
   }
 
   //bottom navigation
-  int _curr_index = 1;
+  static const _livesTab = 1;
+  static const _releasesTab = 2;
+  static const _lyricsTab = 3;
+  static const _commentsTab = 4;
+  int _curr_index = _livesTab;
 
   void _onTap(int index) {
     if (kIsWeb && index == 0) {
@@ -413,16 +418,16 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
           children: [
             //Background（網頁版不跑每幀重繪的泡泡動畫，避免手機卡頓與耗記憶體）
             if (!kIsWeb)
-            AnimatedBackground(
-              behaviour: BubblesBehaviour(
-                options: BubbleOptions(
-                  bubbleCount: 10,
-                  maxTargetRadius: 100,
+              AnimatedBackground(
+                behaviour: BubblesBehaviour(
+                  options: BubbleOptions(
+                    bubbleCount: 10,
+                    maxTargetRadius: 100,
+                  ),
                 ),
+                vsync: this,
+                child: Container(),
               ),
-              vsync: this,
-              child: Container(),
-            ),
             Column(children: [
               (InitData.miyukiUser.vip == false)
                   ? Container(height: 4) //No vip
@@ -442,9 +447,9 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                           ),
                         ),
               SizedBox(height: 5),
-              (_curr_index == 1) //bottom bar
+              (_curr_index == _livesTab) //bottom bar
                   ? //Live List
-                  (song!.live != null && song!.live![0] != '')
+                  (song!.live?.isNotEmpty == true && song!.live!.first != '')
                       ? Expanded(
                           child: ListView.builder(
                               itemCount: song!.live!.length,
@@ -547,7 +552,7 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                           '公演無し No Live',
                           style: TextStyle(fontSize: 18),
                         )
-                  : (_curr_index == 2)
+                  : (_curr_index == _lyricsTab)
                       ? //Lyrics
                       Expanded(
                           child: SingleChildScrollView(
@@ -559,49 +564,52 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                             ),
                           ),
                         )
-                      : // Comment
-                      Expanded(
-                          child: CustomScrollView(
-                            slivers: <Widget>[
-                              SliverToBoxAdapter(
-                                child: RatingCard(song: song!),
-                              ),
-                              (song!.comment!.elementAt(0) != '')
-                                  ? SliverList(
-                                      delegate: SliverChildBuilderDelegate(
-                                        childCount: song!.comment!.length,
-                                        ((context, index) {
-                                          //0:uid,1:userName,2:sent time,3:comment
-                                          String rawComment =
-                                              song!.comment!.elementAt(index);
-                                          List<String> commentSplit =
-                                              rawComment.split('%%');
-                                          bool isMine =
-                                              (InitData.miyukiUser.uid ==
-                                                  commentSplit[0]);
-                                          return CommentTile(
-                                            commentRaw: rawComment,
-                                            isMyComment: isMine,
-                                            onDelete: () async =>
-                                                _deleteComment(rawComment),
-                                            onReport: () async =>
-                                                _reportComment(rawComment),
-                                          );
-                                        }),
-                                      ),
-                                    )
-                                  : SliverToBoxAdapter(
-                                      child: Center(
-                                        child: Text(
-                                          'コメント無し No Comment',
-                                          style: TextStyle(fontSize: 18),
+                      : (_curr_index == _releasesTab)
+                          ? Expanded(child: SongReleaseList(songId: song!.name))
+                          : // Comment
+                          Expanded(
+                              child: CustomScrollView(
+                                slivers: <Widget>[
+                                  SliverToBoxAdapter(
+                                    child: RatingCard(song: song!),
+                                  ),
+                                  (song!.comment!.elementAt(0) != '')
+                                      ? SliverList(
+                                          delegate: SliverChildBuilderDelegate(
+                                            childCount: song!.comment!.length,
+                                            ((context, index) {
+                                              //0:uid,1:userName,2:sent time,3:comment
+                                              String rawComment = song!.comment!
+                                                  .elementAt(index);
+                                              List<String> commentSplit =
+                                                  rawComment.split('%%');
+                                              bool isMine =
+                                                  (InitData.miyukiUser.uid ==
+                                                      commentSplit[0]);
+                                              return CommentTile(
+                                                commentRaw: rawComment,
+                                                isMyComment: isMine,
+                                                onDelete: () async =>
+                                                    _deleteComment(rawComment),
+                                                onReport: () async =>
+                                                    _reportComment(rawComment),
+                                              );
+                                            }),
+                                          ),
+                                        )
+                                      : SliverToBoxAdapter(
+                                          child: Center(
+                                            child: Text(
+                                              'コメント無し No Comment',
+                                              style: TextStyle(fontSize: 18),
+                                            ),
+                                          ),
                                         ),
-                                      ),
-                                    ),
-                              SliverToBoxAdapter(child: SizedBox(height: 30)),
-                            ],
-                          ),
-                        ),
+                                  SliverToBoxAdapter(
+                                      child: SizedBox(height: 30)),
+                                ],
+                              ),
+                            ),
             ]),
           ],
         ),
@@ -609,7 +617,7 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
 
       //Add Comment Button
       floatingActionButton: Visibility(
-        visible: _curr_index == 3,
+        visible: _curr_index == _commentsTab,
         child: FloatingActionButton.small(
           backgroundColor: theme_purple,
           onPressed: _createComment,
@@ -628,6 +636,9 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
           BottomNavigationBarItem(
               icon: Icon(Icons.calendar_month),
               label: AppLocalizations.of(context)!.lives),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.album_outlined),
+              label: AppLocalizations.of(context)!.releases),
           BottomNavigationBarItem(
               icon: Icon(Icons.lyrics),
               label: AppLocalizations.of(context)!.lyrics),

@@ -83,7 +83,7 @@ class _MyAppState extends State<MyApp> {
 
   Widget _buildWebApp() {
     final theme = buildYukiDarkTheme();
-    return Provider<WebSession>.value(
+    return ChangeNotifierProvider<WebSession>.value(
       value: _webSession,
       child: MaterialApp.router(
         routerConfig: _webRouterConfig,

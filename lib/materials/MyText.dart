@@ -1,8 +1,9 @@
-const CURR_VERSION = 'V1.7.0';
+const CURR_VERSION = 'V1.8.0';
 const APPNAME_EN = 'YUKI CLUB';
 const APPNAME_JP = '雪クラブ';
 
 const UPDATE_CONTENT = [
+  '--V1.8.0-- 2026/12/07\nnew: Release catalog on song pages with official and archived discography data, cover art, release details, track versions and credits;\nfix: track details expand from the row while song links open only from the title; Web startup Provider error',
   '--V1.7.0-- 2026/12/05\nnew: Redesigned concert pages (Songs / Schedule / About): all-songs overview merged from every setlist with notes on songs played only at some shows, schedule with venue, time and ticket details, musicians and merchandise; zh/ja/en. Yuki Bot answers from the new concert data and can search across all concerts. Download App guide (iOS), Yuki chat multi-language; fix: Yuki chat message order, searching status and keyboard behavior',
   '--V1.6.1-- 2026/12/04\nnew: Yuki World one-hand joystick & larger view in portrait, new lighting for 2006 stage (warm lights, twinkling stars, train lights); fix: other players flickering when turning, spotlight flicker, garbled CJK text, lower memory usage in Yuki World',
   '--V1.6.0-- 2026/12/04\nnew: New Yuki World(2024年歌会 VOL.1 夜会組曲), New Costume(歌会 VOL.1 colorful dress); fix: keyboard control in Yuki World',

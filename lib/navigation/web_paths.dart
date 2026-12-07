@@ -3,6 +3,7 @@ class WebPaths {
   static const login = '/login';
   static const concerts = '/concerts';
   static const concertPattern = '/concerts/:concertId';
+  static const releasePattern = '/releases/:releaseId';
   static const songPattern = '/songs/:songId';
   static const chat = '/chat';
   static const world = '/yuki-world';
@@ -15,6 +16,9 @@ class WebPaths {
 
   static String concert(String concertId) =>
       '$concerts/${Uri.encodeComponent(concertId)}';
+
+  static String release(String releaseId) =>
+      '/releases/${Uri.encodeComponent(releaseId)}';
 
   static String song(String songId, {String? concertId, int? track}) => Uri(
         pathSegments: ['', 'songs', songId],

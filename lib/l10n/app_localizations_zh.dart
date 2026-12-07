@@ -438,4 +438,99 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get concert_song_not_found => '找不到歌曲';
+
+  @override
+  String get releases => '發行';
+
+  @override
+  String get release_empty => '目前沒有已確認的收錄資料';
+
+  @override
+  String get release_load_error => '載入失敗，重試';
+
+  @override
+  String get release_not_found => '找不到發行物';
+
+  @override
+  String get release_tracklist => '收錄曲目';
+
+  @override
+  String get release_partial_tracklist => '目前僅列出已確認的收錄曲目';
+
+  @override
+  String get release_no_credits => '目前沒有此版本的製作資料';
+
+  @override
+  String get release_credit_artist_label => '演唱';
+
+  @override
+  String get release_credit_lyricist_label => '作詞';
+
+  @override
+  String get release_credit_composer_label => '作曲';
+
+  @override
+  String get release_credit_arranger_label => '編曲';
+
+  @override
+  String release_credit_artist(Object value) {
+    return '演唱　$value';
+  }
+
+  @override
+  String release_credit_lyricist(Object value) {
+    return '作詞　$value';
+  }
+
+  @override
+  String release_credit_composer(Object value) {
+    return '作曲　$value';
+  }
+
+  @override
+  String release_credit_arranger(Object value) {
+    return '編曲　$value';
+  }
+
+  @override
+  String get release_single => '單曲';
+
+  @override
+  String get release_album => '專輯';
+
+  @override
+  String get release_compilation => '精選／合輯';
+
+  @override
+  String get release_live => '現場專輯';
+
+  @override
+  String get release_video => '影像作品';
+
+  @override
+  String get release_box => '套裝';
+
+  @override
+  String get release_digital => '數位發行';
+
+  @override
+  String get release_other => '其他發行';
+
+  @override
+  String get release_unknown_date => '發行日未確認';
+
+  @override
+  String get release_song_open_error => '找不到可開啟的歌曲頁面';
+
+  @override
+  String get release_soundtrack => '原聲帶';
+
+  @override
+  String get release_cassette => '卡帶';
+
+  @override
+  String get release_expand_track => '展開曲目資訊';
+
+  @override
+  String get release_collapse_track => '收合曲目資訊';
 }

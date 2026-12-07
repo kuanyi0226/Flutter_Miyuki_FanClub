@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:project5_miyuki/class/ReleaseCatalog.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 import 'package:project5_miyuki/navigation/web_paths.dart';
 import 'package:project5_miyuki/navigation/web_router.dart';
@@ -50,6 +51,7 @@ void main() {
       WebPaths.concerts,
       WebPaths.concert('2007_0'),
       WebPaths.song('100人目の恋人'),
+      WebPaths.release('miyuki-yccw-00004'),
       WebPaths.chat,
       WebPaths.world,
     ]) {
@@ -261,5 +263,81 @@ void main() {
       destination,
     );
     expect(tester.takeException(), isNull);
+  });
+
+  group('發行頁', () {
+    test('同一發行物內有多個錄音版本時，歌曲索引只列一次', () async {
+      final catalog = await ReleaseCatalog.load();
+      final release = catalog.byId('miyuki-yccw-30088')!;
+      expect(
+          release.tracks.where((track) => track.songId == '心音'), hasLength(2));
+      expect(release.tracks.last.note, 'TV-MIX');
+      expect(catalog.forSong('心音').where((item) => item.id == release.id),
+          hasLength(1));
+    });
+
+    test('本人錄音與提供曲的同一首歌共用歌曲索引', () async {
+      final catalog = await ReleaseCatalog.load();
+      expect(
+        catalog.forSong('かもめはかもめ').map((release) => release.artist),
+        containsAll(['中島みゆき', '研ナオコ']),
+      );
+    });
+
+    testWidgets('小螢幕可展開曲目的版本與製作資料', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 568);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+
+      final session = _TestSession()..setStatus(WebSessionStatus.ready);
+      final router = createWebRouter(
+        session,
+        homeBuilder: (_) => const Scaffold(body: Text('測試首頁')),
+      );
+      addTearDown(session.dispose);
+      addTearDown(router.dispose);
+      await tester.runAsync(ReleaseCatalog.load);
+      router.go(WebPaths.release('miyuki-yccw-00004'));
+      await tester.pumpWidget(MaterialApp.router(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: webRouterConfig(router),
+      ));
+      await tester.pumpAndSettle();
+
+      expect(find.text('私の声が聞こえますか'), findsOneWidget);
+      expect(find.text('作詞'), findsNothing);
+      final firstTrack = find.widgetWithText(ExpansionTile, 'あぶな坂');
+      final arrow = find.descendant(
+        of: firstTrack,
+        matching: find.byIcon(Icons.expand_more),
+      );
+      final title = tester.getRect(find.text('あぶな坂'));
+      final whitespace = Offset(
+        (title.right + tester.getTopLeft(arrow).dx) / 2,
+        title.center.dy,
+      );
+
+      await tester.tapAt(whitespace);
+      await tester.pumpAndSettle();
+      expect(find.text('作詞'), findsOneWidget);
+      expect(find.text('中島みゆき'), findsWidgets);
+      expect(find.text('編曲'), findsOneWidget);
+      expect(find.text('西崎進'), findsOneWidget);
+
+      await tester.tap(arrow);
+      await tester.pumpAndSettle();
+      expect(find.text('作詞'), findsNothing);
+      await tester.tap(arrow);
+      await tester.pumpAndSettle();
+      expect(find.text('作詞'), findsOneWidget);
+      expect(find.text('中島みゆき'), findsWidgets);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text('測試首頁'), findsOneWidget);
+    });
   });
 }
