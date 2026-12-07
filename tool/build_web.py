@@ -20,8 +20,7 @@ EXISTING_PREFIX = re.compile(
     r"^(?:中島\s*(?:みゆき|美雪)\s*)?(?:コンサート|concert|演唱[會会])"
     r"\s*[:：・｜|—–-]?\s*", re.IGNORECASE
 )
-# Yuki AI 停用中（網頁不顯示 @Yuki）；恢復時改回 "https://yuki-ask.near-taiwan.workers.dev/ask"
-ASK_URL = ""
+ASK_URL = "https://yuki-ask.near-taiwan.workers.dev/ask"
 
 
 def concert_title(name):
