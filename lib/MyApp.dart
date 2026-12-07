@@ -35,7 +35,7 @@ class _MyAppState extends State<MyApp> {
       _webSession = WebSession();
       _webRouter = createWebRouter(
         _webSession,
-        publicConcertsEnabled: const bool.fromEnvironment('PUBLIC_CONCERTS'),
+        publicConcertsEnabled: const bool.fromEnvironment('PUBLIC_CONCERTS', defaultValue: true),
         onWebSession: setWebPublicConcert,
       );
       _webRouterConfig = webRouterConfig(_webRouter);
