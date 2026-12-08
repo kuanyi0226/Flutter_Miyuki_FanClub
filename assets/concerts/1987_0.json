@@ -92,6 +92,35 @@
         {"mc": "ありがとう またね！"},
         "白鳥の歌が聴こえる"
       ]
+    },
+    {
+      "items": [
+        "噂",
+        "それ以上言わないで",
+        "この世に二人だけ",
+        "シニカル・ムーン",
+        "不良",
+        "時刻表",
+        "シーサイド・コーポラス",
+        "かもめはかもめ",
+        "エレーン",
+        "あたいの夏休み",
+        "F.O.",
+        "HALF",
+        "あほう鳥",
+        {
+          "song": "熱病",
+          "note": "New Version"
+        },
+        "最悪",
+        "毒をんな",
+        {
+          "section": "アンコール"
+        },
+        "見返り美人",
+        "やまねこ",
+        "白鳥の歌が聴こえる"
+      ]
     }
   ],
   "shows": [
@@ -104,14 +133,14 @@
       "fees": [
         "全 ￥3,500"
       ],
-      "setlist": 1, "note": "初日"},
+      "setlist": null, "note": "初日"},
     {
       "date": "1987-07-13",
       "venue": "鹿児島市民文化ホール",
       "area": "鹿児島県鹿児島市",
       "org": "BEA",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-07-14",
@@ -119,7 +148,7 @@
       "area": "宮崎県宮崎市",
       "org": "BEA",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-07-18",
@@ -131,14 +160,18 @@
       "fees": [
         "A ￥3,500"
       ],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-07-19",
       "venue": "岩手県民会館",
       "area": "岩手県盛岡市",
-      "org": "ミュージックギルド",
-      "fees": [],
+      "org": "IBC岩手放送／ミュージックギルド",
+      "open": "18:00",
+      "start": "18:30",
+      "fees": [
+        "A ￥3,500"
+      ],
       "setlist": 2
     },
     {
@@ -147,15 +180,19 @@
       "area": "宮城県仙台市",
       "org": "ミュージックギルド",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-07-24",
       "venue": "青森市文化会館",
       "area": "青森県青森市",
-      "org": "ミュージックギルド",
-      "fees": [],
-      "setlist": 1
+      "org": "RAB青森放送／RAB開発",
+      "open": "18:00",
+      "start": "18:30",
+      "fees": [
+        "A ￥3,500"
+      ],
+      "setlist": null
     },
     {
       "date": "1987-07-25",
@@ -167,7 +204,7 @@
       "fees": [
         "A ￥3,500"
       ],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-07-28",
@@ -177,7 +214,7 @@
       "fees": [
         "全 ￥3,500"
       ],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-07-29",
@@ -185,7 +222,7 @@
       "area": "栃木県宇都宮市",
       "org": "フリップサイド",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-08-15",
@@ -193,7 +230,7 @@
       "area": "愛知県名古屋市",
       "org": "サンデーフォーク",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-08-16",
@@ -201,7 +238,7 @@
       "area": "愛知県名古屋市",
       "org": "サンデーフォーク",
       "fees": [],
-      "setlist": 1
+      "setlist": 3
     },
     {
       "date": "1987-08-19",
@@ -209,7 +246,7 @@
       "area": "北海道旭川市",
       "org": "WESS",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-08-20",
@@ -217,7 +254,7 @@
       "area": "北海道札幌市",
       "org": "WESS",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-08-22",
@@ -225,7 +262,7 @@
       "area": "北海道函館市",
       "org": "WESS",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-08-26",
@@ -236,7 +273,7 @@
       "fees": [
         "全 ￥3,500"
       ],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-08-27",
@@ -255,7 +292,7 @@
       "area": "神奈川県横浜市",
       "org": "フリップサイド",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-09-03",
@@ -265,7 +302,7 @@
       "fees": [
         "全 ￥3,500"
       ],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-09-04",
@@ -273,7 +310,7 @@
       "area": "東京都新宿区",
       "org": "フリップサイド",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-09-09",
@@ -281,7 +318,7 @@
       "area": "新潟県新潟市",
       "org": "FOB企画",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-09-11",
@@ -289,7 +326,7 @@
       "area": "長野県長野市",
       "org": "FOB企画",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-09-12",
@@ -297,7 +334,7 @@
       "area": "石川県金沢市",
       "org": "FOB企画",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-09-14",
@@ -308,7 +345,7 @@
       "fees": [
         "全 ￥3,500"
       ],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-09-16",
@@ -316,7 +353,7 @@
       "area": "徳島県徳島市",
       "org": "デューク",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-09-18",
@@ -328,7 +365,7 @@
       "fees": [
         "全 ￥3,500"
       ],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-09-19",
@@ -336,7 +373,7 @@
       "area": "愛媛県松山市",
       "org": "デューク",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-09-23",
@@ -347,7 +384,7 @@
       "fees": [
         "S ￥3,500"
       ],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-09-24",
@@ -358,7 +395,7 @@
       "fees": [
         "S ￥3,500"
       ],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-09-26",
@@ -370,7 +407,7 @@
         "S ￥3,500",
         "立 ￥3,300"
       ],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-09-27",
@@ -382,7 +419,7 @@
         "S ￥3,500",
         "立 ￥3,300"
       ],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-10-03",
@@ -392,7 +429,7 @@
       "fees": [
         "全 ￥3,500"
       ],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-10-08",
@@ -400,7 +437,7 @@
       "area": "福岡県福岡市",
       "org": "BEA",
       "fees": [],
-      "setlist": 1
+      "setlist": null
     },
     {
       "date": "1987-10-09",
@@ -410,7 +447,7 @@
       "fees": [
         "全 ￥3,500"
       ],
-      "setlist": 1, "note": "千秋楽"}
+      "setlist": null, "note": "千秋楽"}
   ],
   "credits": [
     {
