@@ -195,10 +195,27 @@ def generate_pages():
     print(f"已產生演唱會列表與 {len(concerts)} 個公開詳情頁", flush=True)
 
 
+def generate_concert_index():
+    entries = []
+    for asset in sorted(CONCERTS.glob("*.json")):
+        if not re.fullmatch(r"[0-9]{4}_[0-9]+", asset.stem):
+            raise ValueError(f"演唱會檔名須符合 YYYY_index.json：{asset.name}")
+        concert = json.loads(asset.read_text(encoding="utf-8"))
+        title = concert.get("title")
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError(f"演唱會缺少 title：{asset.name}")
+        entries.append({"id": asset.stem, "title": title})
+    (ROOT / "assets/concert_index.json").write_text(
+        json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-pub", action="store_true", help="使用已安裝的 Flutter 依賴")
     args = parser.parse_args()
+    generate_concert_index()
     command = [
         "flutter", "build", "web", "--release",
         "--dart-define=PUBLIC_CONCERTS=true",

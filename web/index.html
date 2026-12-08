@@ -155,27 +155,37 @@
         style.setProperty('--app-height', `${fullHeight}px`);
         style.setProperty('--app-top', `${top}px`);
       };
-      // iOS 鍵盤開關時，resize 事件常在動畫結束前就送出（數值還是舊的），
-      // 關掉再打開時甚至可能不送；所以每次有變化都逐格對齊 1 秒，輸入框有焦點時則持續對齊。
+      // iOS 鍵盤動畫期間，resize 事件可能提早送出；事件後短暫逐格追蹤。
+      // 輸入中仍定期檢查未送出事件的鍵盤變化，但不佔用每一影格。
       let until = 0;
       const follow = () => {
         syncAppHeight();
-        if (performance.now() < until || editing()) requestAnimationFrame(follow);
+        if (performance.now() < until) requestAnimationFrame(follow);
+        else if (editing()) setTimeout(follow, 100);
         else running = false;
       };
       let running = false;
-      const track = () => {
+      const schedule = () => {
+        if (!running) { running = true; requestAnimationFrame(follow); }
+      };
+      const trackKeyboard = () => {
         until = performance.now() + 1000;
-        if (!running) { running = true; follow(); }
+        schedule();
+      };
+      const viewportChanged = () => {
+        if (editing()) trackKeyboard();
+        else schedule();
       };
       syncAppHeight();
-      window.addEventListener('resize', track);
-      window.addEventListener('scroll', track);
-      window.visualViewport?.addEventListener('resize', track);
-      window.visualViewport?.addEventListener('scroll', track);
-      document.addEventListener('focusin', track);
-      document.addEventListener('focusout', track);
-      document.addEventListener('touchend', track, { passive: true });
+      window.addEventListener('resize', viewportChanged);
+      window.addEventListener('scroll', viewportChanged, { passive: true });
+      window.visualViewport?.addEventListener('resize', viewportChanged);
+      window.visualViewport?.addEventListener('scroll', viewportChanged, { passive: true });
+      const inputFocusChanged = (event) => {
+        if (/^(INPUT|TEXTAREA)$/.test(event.target?.tagName)) trackKeyboard();
+      };
+      document.addEventListener('focusin', inputFocusChanged);
+      document.addEventListener('focusout', inputFocusChanged);
       // 鍵盤開著時點到輸入框以外（例如「問問Yuki」）：手機瀏覽器會把焦點移到可聚焦的 Flutter 根元素，
       // 鍵盤因此收起。攔下這個預設行為；需要收鍵盤時由 Flutter 自己處理。
       document.addEventListener('touchend', (event) => {

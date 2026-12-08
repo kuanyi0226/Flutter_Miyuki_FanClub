@@ -33,14 +33,14 @@ class InitDataService {
     User user, {
     required bool Function() isCurrentSession,
   }) async {
-    final member = await _loadMiyukiUser(
-      user,
-      isCurrentSession: isCurrentSession,
-    );
-    if (!isCurrentSession()) return;
-    final songs = await RemoteConfigService().fetchAllSongs();
+    final results = await Future.wait<Object>([
+      _loadMiyukiUser(user, isCurrentSession: isCurrentSession),
+      RemoteConfigService().fetchAllSongs(),
+    ]);
     if (!isCurrentSession()) return;
 
+    final member = results[0] as MiyukiUser;
+    final songs = results[1] as List<String>;
     _applyMiyukiUser(member);
     InitData.allSongs = songs;
   }

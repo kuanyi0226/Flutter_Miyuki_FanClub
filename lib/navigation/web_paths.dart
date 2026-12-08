@@ -20,11 +20,18 @@ class WebPaths {
   static String release(String releaseId) =>
       '/releases/${Uri.encodeComponent(releaseId)}';
 
-  static String song(String songId, {String? concertId, int? track}) => Uri(
+  static String song(String songId,
+          {String? concertId, int? track, int? occurrence}) =>
+      Uri(
         pathSegments: ['', 'songs', songId],
-        queryParameters: concertId == null || track == null
-            ? null
-            : {'concert': concertId, 'track': track.toString()},
+        queryParameters:
+            concertId == null || (track == null && occurrence == null)
+                ? null
+                : {
+                    'concert': concertId,
+                    if (track != null) 'track': track.toString(),
+                    if (occurrence != null) 'occurrence': occurrence.toString()
+                  },
       ).toString();
 
   static String loginFor(Uri destination) => destination.path == home

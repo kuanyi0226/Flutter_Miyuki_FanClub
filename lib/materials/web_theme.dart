@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 
 const yukiWebBackground = Color(0xff10121a);
 const yukiWebSurface = Color(0xff1a1d28);
@@ -202,6 +203,15 @@ ThemeData buildYukiDarkTheme() {
       color: yukiWebAccent,
     ),
   );
+}
+
+DeviceGestureSettings mobileWebGestureSettings(DeviceGestureSettings settings, TargetPlatform platform) {
+  const mobileSlop = 9.0;
+  if ((platform == TargetPlatform.iOS || platform == TargetPlatform.android) &&
+      (settings.touchSlop ?? kTouchSlop) > mobileSlop) {
+    return const DeviceGestureSettings(touchSlop: mobileSlop);
+  }
+  return settings;
 }
 
 class YukiScrollBehavior extends MaterialScrollBehavior {

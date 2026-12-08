@@ -1,6 +1,26 @@
 import 'package:project5_miyuki/class/Garment.dart';
 
+import 'Concert.dart';
+
 class MyDecoder {
+  /// 同一場重複演唱時，取指定次數的影片曲序，找不到該次則沿用第一次。
+  static int videoIndex(Concert concert, String songId, int occurrence) {
+    final songs = concert.songs ?? const [];
+    var seen = 0, first = 0;
+    for (var i = 0; i < songs.length; i++) {
+      final String name;
+      try {
+        name = MyDecoder.songNameToPure(songs[i]);
+      } catch (_) {
+        continue; // 舊資料格式不符的列直接略過
+      }
+      if (name != songId) continue;
+      if (first == 0) first = i + 1;
+      if (++seen == occurrence) return i + 1;
+    }
+    return first;
+  }
+
   // Year_Index to Concert Year
   static String yearToConcertYear(String year_index) {
     if (year_index.startsWith('y')) {

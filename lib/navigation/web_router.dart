@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../class/Concert.dart';
-import '../class/MyDecoder.dart';
+import '../screens/web_song_entry.dart';
 import '../class/Song.dart';
 import '../l10n/app_localizations.dart';
 import '../materials/MyText.dart';
@@ -13,7 +13,6 @@ import '../screens/concert/concert_page.dart';
 import '../screens/concert/songlist_page.dart';
 import '../screens/public_chat_room_page.dart';
 import '../screens/release_page.dart';
-import '../screens/song_page.dart';
 import '../screens/web_home_layout.dart';
 import 'web_paths.dart';
 import 'web_session.dart';
@@ -138,14 +137,21 @@ GoRouter createWebRouter(
                 builder: (context, state) {
                   final songId = state.pathParameters['songId']!;
                   final selection = state.extra;
-                  if (selection is (int, SongPage) &&
-                      selection.$1 == session.generation) {
-                    return selection.$2;
-                  }
-                  return _SongRoute(
+                  return WebSongEntry(
                     key: ValueKey(state.uri),
                     songId: songId,
+                    song: selection is (int, Song) &&
+                            selection.$1 == session.generation
+                        ? selection.$2
+                        : null,
+                    loadConcert:
+                        selection is (int, Future<Concert> Function()) &&
+                                selection.$1 == session.generation
+                            ? selection.$2
+                            : null,
                     concertId: state.uri.queryParameters['concert'],
+                    occurrence: int.tryParse(
+                        state.uri.queryParameters['occurrence'] ?? ''),
                     track:
                         int.tryParse(state.uri.queryParameters['track'] ?? ''),
                   );
@@ -225,78 +231,5 @@ class _WebHomeRouteState extends State<_WebHomeRoute> {
     // 直開分頁只建立返回位置，等真正開啟首頁才開始首頁的資料訂閱。
     _hasOpened |= ModalRoute.isCurrentOf(context) == true;
     return _hasOpened ? widget.builder(context) : const SizedBox.shrink();
-  }
-}
-
-class _SongRoute extends StatefulWidget {
-  const _SongRoute({
-    super.key,
-    required this.songId,
-    this.concertId,
-    this.track,
-  });
-
-  final String songId;
-  final String? concertId;
-  final int? track;
-
-  @override
-  State<_SongRoute> createState() => _SongRouteState();
-}
-
-class _SongRouteState extends State<_SongRoute> {
-  late Future<SongPage?> _page = _loadPage();
-
-  Future<SongPage?> _loadPage() async {
-    final song = await Song.readSong(widget.songId);
-    if (song.name == 'error') return null;
-    final concertId = widget.concertId;
-    final track = widget.track;
-    if (concertId == null ||
-        !WebPaths.concertIdPattern.hasMatch(concertId) ||
-        track == null ||
-        track < 1) {
-      return SongPage(song: song);
-    }
-
-    final concert = await Concert.readConcert(concertId);
-    final songs = concert.songs;
-    if (songs == null || track > songs.length) return SongPage(song: song);
-    final entry = songs[track - 1];
-    if (entry is! String || MyDecoder.songNameToPure(entry) != widget.songId) {
-      return SongPage(song: song);
-    }
-    return SongPage(song: song, concert: concert, song_index: track);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return FutureBuilder<SongPage?>(
-      future: _page,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
-        final page = snapshot.data;
-        if (page != null) return page;
-        return Scaffold(
-          appBar: AppBar(),
-          body: Center(
-            child: snapshot.hasError
-                ? IconButton(
-                    tooltip: MaterialLocalizations.of(context)
-                        .refreshIndicatorSemanticLabel,
-                    icon: const Icon(Icons.refresh),
-                    onPressed: () {
-                      setState(() => _page = _loadPage());
-                    },
-                  )
-                : Text(AppLocalizations.of(context)!.concert_song_not_found),
-          ),
-        );
-      },
-    );
   }
 }

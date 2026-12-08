@@ -100,6 +100,7 @@ class _MyAppState extends State<MyApp> {
             final media = MediaQuery.of(context);
             return MediaQuery(
               data: media.copyWith(
+                gestureSettings: mobileWebGestureSettings(media.gestureSettings, defaultTargetPlatform),
                 viewInsets: media.viewInsets.copyWith(bottom: inset),
               ),
               child: child!,

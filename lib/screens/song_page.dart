@@ -19,6 +19,7 @@ import '../class/Concert.dart';
 import '../services/custom_search_delegate.dart';
 import 'concert/songlist_page.dart';
 import 'release_page.dart';
+import 'web_song_entry.dart';
 import '../class/Song.dart';
 import '../widgets/NetworkVideoPlayer.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
@@ -32,7 +33,10 @@ class SongPage extends StatefulWidget {
   Concert? concert;
   int? song_index;
 
+  final Future<(Concert, int)?> Function()? loadVideo;
+
   SongPage({
+    this.loadVideo,
     this.song,
     this.concert,
     this.song_index,
@@ -323,6 +327,17 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
 
   //switch the video
   Future _switchVideo(String concertYear) async {
+    if (kIsWeb) {
+      final current = song!;
+      if (ModalRoute.of(context)?.settings is Page) {
+        context.pushReplacement(WebPaths.song(current.name, concertId: concertYear, occurrence: 1),
+            extra: (context.read<WebSession>().generation, current));
+      } else {
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) =>
+            WebSongEntry(songId: current.name, song: current, concertId: concertYear, occurrence: 1)));
+      }
+      return;
+    }
     int newSongIndex = 0;
     Concert? newConcert;
     //get new concert and new song index
@@ -368,16 +383,6 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
       song_index: newSongIndex,
       song: song,
     );
-    if (kIsWeb &&
-        ModalRoute.of(context)?.settings.name == WebPaths.songPattern) {
-      final session = context.read<WebSession>();
-      context.pushReplacement(
-        WebPaths.song(song!.name, concertId: concertYear, track: newSongIndex),
-        extra: (session.generation, page),
-      );
-      return;
-    }
-
     //switch video
     Navigator.pop(context);
     //push without animation
@@ -431,7 +436,9 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
             Column(children: [
               (InitData.miyukiUser.vip == false)
                   ? Container(height: 4) //No vip
-                  : (concert == null) //No video
+                  : widget.loadVideo != null
+                      ? SizedBox(height: 245, child: _WebConcertVideo(load: widget.loadVideo!))
+                      : (concert == null) //No video
                       ? Container(
                           height: 245,
                           child: Center(
@@ -788,4 +795,37 @@ class _CommentTileState extends State<CommentTile> {
       ],
     );
   }
+}
+
+
+class _WebConcertVideo extends StatefulWidget {
+  const _WebConcertVideo({required this.load});
+  final Future<(Concert, int)?> Function() load;
+
+  @override
+  State<_WebConcertVideo> createState() => _WebConcertVideoState();
+}
+
+class _WebConcertVideoState extends State<_WebConcertVideo> {
+  late Future<(Concert, int)?> _video = widget.load();
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<(Concert, int)?>(
+    future: _video,
+    builder: (context, snapshot) {
+      if (snapshot.connectionState != ConnectionState.done) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      if (snapshot.hasError) {
+        return Center(child: IconButton(
+          tooltip: MaterialLocalizations.of(context).refreshIndicatorSemanticLabel,
+          icon: const Icon(Icons.refresh),
+          onPressed: () => setState(() => _video = widget.load()),
+        ));
+      }
+      final video = snapshot.data;
+      return video == null ? const Center(child: Icon(Icons.videocam_off_outlined))
+          : NetworkVideoPlayer(concert: video.$1, index: video.$2);
+    },
+  );
 }

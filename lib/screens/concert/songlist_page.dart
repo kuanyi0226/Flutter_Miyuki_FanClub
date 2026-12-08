@@ -101,6 +101,17 @@ class _PageState extends State<SonglistPage> {
       context.go(WebPaths.loginFor(Uri.parse(WebPaths.song(item.song))));
       return;
     }
+    if (kIsWeb) {
+      if (_openingSong) return;
+      _openingSong = true;
+      try {
+        await context.push(WebPaths.song(item.song, concertId: _id, occurrence: item.occurrence),
+            extra: (context.read<WebSession>().generation, _videoConcert));
+      } finally {
+        _openingSong = false;
+      }
+      return;
+    }
     final song = await Song.readSong(item.song);
     if (!mounted) return;
     // 非專場演出時其他歌手的歌不在 songs，提示後停在原頁
@@ -114,7 +125,7 @@ class _PageState extends State<SonglistPage> {
     }
     final videoConcert = await _videoConcert();
     if (!mounted) return;
-    final track = _videoIndex(videoConcert, item);
+    final track = MyDecoder.videoIndex(videoConcert, item.song, item.occurrence);
     final page = SongPage(
       concert: videoConcert,
       song_index: track,
@@ -132,45 +143,27 @@ class _PageState extends State<SonglistPage> {
         ratings: song.ratings,
       ),
     );
-    if (kIsWeb) {
-      final session = context.read<WebSession>();
-      context.push(
-        WebPaths.song(item.song, concertId: _id, track: track),
-        extra: (session.generation, page),
-      );
-      return;
-    }
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
   }
 
   /// 歌曲頁的影片仍用舊 songs 陣列的位置命名（{位置}_0.mp4），
   /// 沒帶 songs 時讀一次 Firestore concerts/{id} 取得。
-  Concert? _videoConcertCache;
-  Future<Concert> _videoConcert() async {
-    final concert = widget.concert ?? (await _info)!.toConcert();
-    if (concert.songs != null) return concert;
-    if (_videoConcertCache == null) {
-      final read = await Concert.readConcert(_id);
-      _videoConcertCache = read.name == 'error' ? concert : read;
-    }
-    return _videoConcertCache!;
-  }
+  bool _openingSong = false;
+  Future<Concert>? _videoConcertCache;
 
-  /// 舊 songs 陣列中第 occurrence 次出現這首歌的位置（1 起算），找不到時取第一次
-  int _videoIndex(Concert videoConcert, SetlistSong item) {
-    final songs = videoConcert.songs ?? const [];
-    var seen = 0, first = 0;
-    for (var i = 0; i < songs.length; i++) {
-      final String name;
-      try {
-        name = MyDecoder.songNameToPure(songs[i]);
-      } catch (_) {
-        continue; // 舊資料格式不符的列直接略過
-      }
-      if (name != item.song) continue;
-      if (first == 0) first = i + 1;
-      if (++seen == item.occurrence) return i + 1;
+  Future<Concert> _videoConcert() =>
+      _videoConcertCache ??= _readVideoConcert();
+
+  Future<Concert> _readVideoConcert() async {
+    try {
+      final id = _id;
+      final concert = widget.concert ?? (await _info)!.toConcert();
+      if (concert.songs != null) return concert;
+      final read = await Concert.readConcert(id);
+      return read.name == 'error' ? concert : read;
+    } catch (_) {
+      _videoConcertCache = null;
+      rethrow;
     }
-    return first;
   }
 }

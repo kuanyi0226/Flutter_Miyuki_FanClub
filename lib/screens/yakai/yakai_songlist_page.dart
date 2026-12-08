@@ -8,6 +8,7 @@ import '../../class/MyDecoder.dart';
 import '../../class/Song.dart';
 import '../../materials/colors.dart';
 import '../../screens/song_page.dart';
+import '../web_song_entry.dart';
 
 class YakaiSonglistPage extends StatefulWidget {
   String yakai_year;
@@ -19,6 +20,7 @@ class YakaiSonglistPage extends StatefulWidget {
 
 class _YakaiSonglistPageState extends State<YakaiSonglistPage> {
   String yakai_year;
+  bool _openingSong = false;
   String yakaiName = '';
   List<String> songlist = [];
   _YakaiSonglistPageState({required this.yakai_year});
@@ -129,6 +131,19 @@ class _YakaiSonglistPageState extends State<YakaiSonglistPage> {
                             onTap: () async {
                               String songName = MyDecoder.songNameToPure(
                                   songlist.elementAt(index));
+                              if (kIsWeb) {
+                                if (_openingSong) return;
+                                _openingSong = true;
+                                try {
+                                  await Navigator.of(context).push(MaterialPageRoute(
+                                    builder: (_) => WebSongEntry(songId: songName,
+                                        concertId: yakai_year, track: index + 1),
+                                  ));
+                                } finally {
+                                  _openingSong = false;
+                                }
+                                return;
+                              }
                               Song curr_song = await Song.readSong(
                                   songName); //search the song
                               print('$index ${songName}');

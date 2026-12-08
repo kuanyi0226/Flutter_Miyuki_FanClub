@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:project5_miyuki/widgets/ClubCachedImage.dart';
 import 'package:project5_miyuki/widgets/web_page_shell.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:go_router/go_router.dart';
 import 'package:project5_miyuki/materials/InitData.dart';
 import 'package:project5_miyuki/materials/colors.dart';
@@ -267,6 +270,18 @@ Widget _buildWebConcertListTile(
 
 /// 演唱會列表：assets/concerts/ 裡有幾個 JSON 就列幾場
 Future<List<Concert>> readConcerts() async {
+  if (kIsWeb && kReleaseMode) {
+    final entries = jsonDecode(
+      await rootBundle.loadString('assets/concert_index.json'),
+    ) as List<dynamic>;
+    return entries.map((entry) {
+      final data = entry as Map<String, dynamic>;
+      final id = data['id'] as String;
+      final parts = id.split('_');
+      return Concert(
+          name: data['title'] as String, year: parts[0], year_index: parts[1]);
+    }).toList(growable: false);
+  }
   final infos = await ConcertInfo.loadAll();
   return infos.map((info) => info.toConcert()).toList();
 }
