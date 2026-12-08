@@ -982,6 +982,24 @@ abstract class AppLocalizations {
   /// **'Credits unavailable for this version'**
   String get release_no_credits;
 
+  /// No description provided for @release_credit_short_lyricist.
+  ///
+  /// In en, this message translates to:
+  /// **'LYR'**
+  String get release_credit_short_lyricist;
+
+  /// No description provided for @release_credit_short_composer.
+  ///
+  /// In en, this message translates to:
+  /// **'MUS'**
+  String get release_credit_short_composer;
+
+  /// No description provided for @release_credit_short_arranger.
+  ///
+  /// In en, this message translates to:
+  /// **'ARR'**
+  String get release_credit_short_arranger;
+
   /// No description provided for @release_credit_artist_label.
   ///
   /// In en, this message translates to:

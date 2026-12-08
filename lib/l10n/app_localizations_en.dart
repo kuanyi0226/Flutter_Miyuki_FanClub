@@ -488,6 +488,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get release_no_credits => 'Credits unavailable for this version';
 
   @override
+  String get release_credit_short_lyricist => 'LYR';
+
+  @override
+  String get release_credit_short_composer => 'MUS';
+
+  @override
+  String get release_credit_short_arranger => 'ARR';
+
+  @override
   String get release_credit_artist_label => 'Vocals:';
 
   @override

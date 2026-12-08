@@ -462,6 +462,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get release_no_credits => 'このバージョンの制作情報はありません';
 
   @override
+  String get release_credit_short_lyricist => '詞';
+
+  @override
+  String get release_credit_short_composer => '曲';
+
+  @override
+  String get release_credit_short_arranger => '編';
+
+  @override
   String get release_credit_artist_label => '歌唱';
 
   @override

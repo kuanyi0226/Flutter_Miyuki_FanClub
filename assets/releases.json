@@ -58,7 +58,7 @@
       "coverSource": "https://www.miyuki.jp/images/34/498/f1570e30f2a9c5e1c4706a5e7ac7c.jpg",
       "sources": ["https://www.miyuki.jp/s/y10/discography/10422", "https://miyukimeguri.jp/works/work-ichiju", "https://www.yamahamusic.co.jp/s/ymc/discography/1210", "https://nakajimamiyuki.lnk.to/ichiju"],
       "tracks": [
-        {"position": "1", "title": "「一樹」（ヨミ：いちじゅ）", "songId": "一樹", "lyricist": "中島みゆき", "composer": "中島みゆき"}
+        {"position": "1", "title": "「一樹」（ヨミ：いちじゅ）", "songId": "一樹", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
       ]
     },
     {
@@ -106,25 +106,25 @@
       "coverSource": "https://www.miyuki.jp/images/34/31a/fc2c1d914fa40d7aab327045ee043.jpg",
       "sources": ["https://www.miyuki.jp/s/y10/discography/10419"],
       "tracks": [
-        {"position": "1-01", "title": "はじめまして", "songId": "はじめまして"},
-        {"position": "1-02", "title": "歌うことが許されなければ", "songId": "歌うことが許されなければ"},
-        {"position": "1-03", "title": "俱（とも）に", "songId": "俱に"},
-        {"position": "1-04", "title": "病院童（びょういんわらし）", "songId": "病院童"},
-        {"position": "1-05", "title": "銀の龍の背に乗って", "songId": "銀の龍の背に乗って"},
-        {"position": "1-06", "title": "店の名はライフ", "songId": "店の名はライフ"},
-        {"position": "1-07", "title": "LADY JANE", "songId": "LADY_JANE"},
-        {"position": "1-08", "title": "愛だけを残せ", "songId": "愛だけを残せ"},
-        {"position": "1-09", "title": "ミラージュ・ホテル", "songId": "ミラージュ・ホテル"},
-        {"position": "1-10", "title": "百九番目（ひゃくきゅうばんめ）の除夜（じょや）の鐘（かね）", "songId": "百九番目の除夜の鐘"},
-        {"position": "1-11", "title": "紅い河", "songId": "紅い河"},
-        {"position": "1-12", "title": "命のリレー", "songId": "命のリレー"},
-        {"position": "1-13", "title": "リトル・トーキョー", "songId": "リトル・トーキョー"},
-        {"position": "1-14", "title": "慕情", "songId": "慕情"},
-        {"position": "1-15", "title": "体温", "songId": "体温"},
-        {"position": "1-16", "title": "ひまわり\"SUNWARD\"", "songId": "ひまわり“SUNWARD”"},
-        {"position": "1-17", "title": "心音（しんおん）", "songId": "心音"},
-        {"position": "1-18", "title": "野ウサギのように", "songId": "野ウサギのように"},
-        {"position": "1-19", "title": "地上の星", "songId": "地上の星"}
+        {"position": "1-01", "title": "はじめまして", "songId": "はじめまして", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-02", "title": "歌うことが許されなければ", "songId": "歌うことが許されなければ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-03", "title": "俱（とも）に", "songId": "俱に", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-04", "title": "病院童（びょういんわらし）", "songId": "病院童", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-05", "title": "銀の龍の背に乗って", "songId": "銀の龍の背に乗って", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-06", "title": "店の名はライフ", "songId": "店の名はライフ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-07", "title": "LADY JANE", "songId": "LADY_JANE", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-08", "title": "愛だけを残せ", "songId": "愛だけを残せ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-09", "title": "ミラージュ・ホテル", "songId": "ミラージュ・ホテル", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-10", "title": "百九番目（ひゃくきゅうばんめ）の除夜（じょや）の鐘（かね）", "songId": "百九番目の除夜の鐘", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-11", "title": "紅い河", "songId": "紅い河", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-12", "title": "命のリレー", "songId": "命のリレー", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-13", "title": "リトル・トーキョー", "songId": "リトル・トーキョー", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-14", "title": "慕情", "songId": "慕情", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-15", "title": "体温", "songId": "体温", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-16", "title": "ひまわり\"SUNWARD\"", "songId": "ひまわり“SUNWARD”", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-17", "title": "心音（しんおん）", "songId": "心音", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-18", "title": "野ウサギのように", "songId": "野ウサギのように", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "1-19", "title": "地上の星", "songId": "地上の星", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
       ]
     },
     {

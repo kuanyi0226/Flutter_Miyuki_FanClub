@@ -28,6 +28,7 @@ class SongReleaseList extends StatelessWidget {
           itemCount: releases.length,
           itemBuilder: (context, index) {
             final release = releases[index];
+            final credits = _releaseSongCredits(strings, release, songId);
             return Card(
               child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(
@@ -36,7 +37,27 @@ class SongReleaseList extends StatelessWidget {
                 ),
                 leading: _ReleaseCover(cover: release.cover, size: 48),
                 title: Text(release.title),
-                subtitle: Text(_releaseMetadata(strings, release).join(' · ')),
+                isThreeLine: credits.isNotEmpty,
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SizedBox(
+                      width: double.infinity,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          _releaseMetadata(strings, release).join(' · '),
+                          maxLines: 1,
+                          softWrap: false,
+                        ),
+                      ),
+                    ),
+                    if (credits.isNotEmpty)
+                      _ReleaseSongCreditsLine(credits: credits),
+                  ],
+                ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () {
                   if (kIsWeb) {
@@ -52,6 +73,104 @@ class SongReleaseList extends StatelessWidget {
           },
         );
       },
+    );
+  }
+}
+
+List<({String label, String value})> _releaseSongCredits(
+  AppLocalizations strings,
+  MusicRelease release,
+  String songId,
+) {
+  final tracks =
+      release.tracks.where((track) => track.songIds.contains(songId));
+  final lyricists = <String>{};
+  final composers = <String>{};
+  final arrangers = <String>{};
+  for (final track in tracks) {
+    if (track.lyricist?.trim().isNotEmpty ?? false) {
+      lyricists.add(track.lyricist!.trim());
+    }
+    if (track.composer?.trim().isNotEmpty ?? false) {
+      composers.add(track.composer!.trim());
+    }
+    if (track.arranger?.trim().isNotEmpty ?? false) {
+      arrangers.add(track.arranger!.trim());
+    }
+  }
+
+  return [
+    if (lyricists.isNotEmpty)
+      (
+        label: strings.release_credit_short_lyricist,
+        value: lyricists.join(' / ')
+      ),
+    if (composers.isNotEmpty)
+      (
+        label: strings.release_credit_short_composer,
+        value: composers.join(' / ')
+      ),
+    if (arrangers.isNotEmpty)
+      (
+        label: strings.release_credit_short_arranger,
+        value: arrangers.join(' / ')
+      ),
+  ];
+}
+
+class _ReleaseSongCreditsLine extends StatelessWidget {
+  const _ReleaseSongCreditsLine({required this.credits});
+
+  final List<({String label, String value})> credits;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = Theme.of(context).colorScheme.primary;
+    return Tooltip(
+      message: credits
+          .map((credit) => '${credit.label} ${credit.value}')
+          .join(' · '),
+      child: SizedBox(
+        width: double.infinity,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var index = 0; index < credits.length; index++)
+                Padding(
+                  padding: EdgeInsetsDirectional.only(
+                    end: index == credits.length - 1 ? 0 : 12,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 5, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: accent.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Text(
+                          credits[index].label,
+                          style: TextStyle(
+                            color: accent,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      Text(credits[index].value, maxLines: 1, softWrap: false),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

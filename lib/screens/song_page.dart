@@ -113,7 +113,9 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
 
   void _onTap(int index) {
     if (kIsWeb && index == 0) {
-      context.go(WebPaths.home);
+      final router = GoRouter.of(context);
+      Navigator.of(context).popUntil((route) => route.isFirst);
+      router.go(WebPaths.home);
       return;
     }
     setState(() {

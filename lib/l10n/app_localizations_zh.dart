@@ -461,6 +461,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get release_no_credits => '目前沒有此版本的製作資料';
 
   @override
+  String get release_credit_short_lyricist => '詞';
+
+  @override
+  String get release_credit_short_composer => '曲';
+
+  @override
+  String get release_credit_short_arranger => '編';
+
+  @override
   String get release_credit_artist_label => '演唱';
 
   @override
