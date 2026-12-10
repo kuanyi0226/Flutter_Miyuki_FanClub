@@ -9,8 +9,15 @@ const yukiWebBorder = Color(0xff343949);
 const yukiWebAccent = Color(0xffe4b7df);
 const yukiWebMuted = Color(0xffaeb4c5);
 
-class _NoWebPageTransitionsBuilder extends PageTransitionsBuilder {
-  const _NoWebPageTransitionsBuilder();
+// 換頁只做短暫淡入淡出：比預設的縮放／滑動輕，開新頁不會瞬間切換，返回也不會停頓一下才消失。
+class _WebFadePageTransitionsBuilder extends PageTransitionsBuilder {
+  const _WebFadePageTransitionsBuilder();
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 200);
+
+  @override
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 150);
 
   @override
   Widget buildTransitions<T>(
@@ -20,7 +27,7 @@ class _NoWebPageTransitionsBuilder extends PageTransitionsBuilder {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    return child;
+    return FadeTransition(opacity: animation, child: child);
   }
 }
 
@@ -54,12 +61,12 @@ ThemeData buildYukiDarkTheme() {
   return base.copyWith(
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {
-        TargetPlatform.android: _NoWebPageTransitionsBuilder(),
-        TargetPlatform.iOS: _NoWebPageTransitionsBuilder(),
-        TargetPlatform.macOS: _NoWebPageTransitionsBuilder(),
-        TargetPlatform.windows: _NoWebPageTransitionsBuilder(),
-        TargetPlatform.linux: _NoWebPageTransitionsBuilder(),
-        TargetPlatform.fuchsia: _NoWebPageTransitionsBuilder(),
+        TargetPlatform.android: _WebFadePageTransitionsBuilder(),
+        TargetPlatform.iOS: _WebFadePageTransitionsBuilder(),
+        TargetPlatform.macOS: _WebFadePageTransitionsBuilder(),
+        TargetPlatform.windows: _WebFadePageTransitionsBuilder(),
+        TargetPlatform.linux: _WebFadePageTransitionsBuilder(),
+        TargetPlatform.fuchsia: _WebFadePageTransitionsBuilder(),
       },
     ),
     textTheme: base.textTheme.copyWith(

@@ -29,34 +29,46 @@ class SongReleaseList extends StatelessWidget {
           itemBuilder: (context, index) {
             final release = releases[index];
             final credits = _releaseSongCredits(strings, release, songId);
+            // 卡片之間留一點距離；標題最多兩行、行距收緊，避免一筆佔太高
             return Card(
+              margin: const EdgeInsets.only(bottom: 6),
               child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 12,
-                  vertical: 8,
+                  vertical: 4,
                 ),
+                minVerticalPadding: 4,
+                minTileHeight: 0,
                 leading: _ReleaseCover(cover: release.cover, size: 48),
-                title: Text(release.title),
+                title: Text(
+                  release.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 15, height: 1.35),
+                ),
                 isThreeLine: credits.isNotEmpty,
-                subtitle: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SizedBox(
-                      width: double.infinity,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: AlignmentDirectional.centerStart,
-                        child: Text(
-                          _releaseMetadata(strings, release).join(' · '),
-                          maxLines: 1,
-                          softWrap: false,
+                subtitle: DefaultTextStyle.merge(
+                  style: const TextStyle(height: 1.3),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            _releaseMetadata(strings, release).join(' · '),
+                            maxLines: 1,
+                            softWrap: false,
+                          ),
                         ),
                       ),
-                    ),
-                    if (credits.isNotEmpty)
-                      _ReleaseSongCreditsLine(credits: credits),
-                  ],
+                      if (credits.isNotEmpty)
+                        _ReleaseSongCreditsLine(credits: credits),
+                    ],
+                  ),
                 ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () {

@@ -163,7 +163,8 @@ class _RatingCardState extends State<RatingCard> {
       child: Card(
         elevation: 5,
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
+          // 上下留白比左右少，卡片不要太高
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -175,7 +176,7 @@ class _RatingCardState extends State<RatingCard> {
                     _averageScore.toStringAsFixed(1),
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                   ),
-                  SizedBox(height: 8),
+                  SizedBox(height: 4),
                   // Rating Bar
                   Row(
                     children: [

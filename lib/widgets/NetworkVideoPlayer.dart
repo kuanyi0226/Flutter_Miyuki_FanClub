@@ -52,11 +52,10 @@ class _PageState extends State<NetworkVideoPlayer> {
     super.dispose();
   }
 
+  // 不包 Column：影片要照外框大小縮放（歌曲頁橫向時外框依影片欄寬度而定）
   @override
   Widget build(BuildContext context) => Container(
         alignment: Alignment.center,
-        child: Column(children: [
-          VideoPlayerWidget(controller: controller),
-        ]),
+        child: VideoPlayerWidget(controller: controller),
       );
 }

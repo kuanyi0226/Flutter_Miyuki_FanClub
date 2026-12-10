@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:animated_background/animated_background.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
@@ -67,6 +69,8 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
+    _tabController =
+        TabController(length: 3, vsync: this, initialIndex: _curr_index - 1);
     //setAnalytics();
     lyricsList = (song!.lyrics_jp ?? '').split('%');
     if (lyricsList.elementAt(0) == '') {
@@ -92,6 +96,13 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
     }
   }
 
+  @override
+  void dispose() {
+    _tabController.dispose();
+    _showCommentButton.dispose();
+    super.dispose();
+  }
+
   Future<void> setAnalytics() async {
     if (_analytics == null) print('Analytics is null: Song page');
     await AnalyticsService.turnOnAnalytics(_analytics);
@@ -110,6 +121,10 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
   static const _lyricsTab = 3;
   static const _commentsTab = 4;
   int _curr_index = _livesTab;
+  // 橫向上方工具列的分頁（現場、發行、歌詞，對應 _curr_index 1～3；橫向時留言固定在左欄）
+  late final TabController _tabController;
+  // 橫向左欄的新增留言按鈕是否顯示（見 _onCommentsScroll）
+  final _showCommentButton = ValueNotifier(false);
 
   void _onTap(int index) {
     if (kIsWeb && index == 0) {
@@ -121,6 +136,10 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
     setState(() {
       _curr_index = index;
     });
+    // 直向用底部按鈕切換時，橫向的分頁列也跟著同步（留言不在橫向分頁列，維持原分頁）
+    if (index > 0 && index < _commentsTab && _tabController.index != index - 1) {
+      _tabController.index = index - 1;
+    }
     //back to home
     if (_curr_index == 0) {
       Navigator.of(context).popUntil((route) => route.isFirst);
@@ -395,72 +414,247 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
             pageBuilder: (_, __, ___) => page));
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: SizedBox(
-          width: 230,
-          child: SelectableText(
-            StringService.dashToSpace(song!.name),
-            style: TextStyle(fontSize: 18),
-            minLines: 1,
-            maxLines: 3,
-          ),
+  // 影片加 GlobalKey：直向／橫向切換版面時沿用同一個播放器，不會重新載入
+  final GlobalKey _videoKey = GlobalKey();
+
+  Widget _buildVideo(double height) => SizedBox(
+        height: height,
+        child: KeyedSubtree(
+          key: _videoKey,
+          child: widget.loadVideo != null
+              ? _WebConcertVideo(load: widget.loadVideo!)
+              : (concert == null) //No video
+                  ? Center(child: CircularProgressIndicator())
+                  : NetworkVideoPlayer(
+                      //video
+                      concert: concert,
+                      index: song_index,
+                    ),
         ),
-        actions: [
-          IconButton(
-              onPressed: () {
-                showSearch(context: context, delegate: CustomSearchDelegate());
-              },
-              icon: const Icon(Icons.search))
-        ],
-      ),
-      body: WebPageShell(
-        maxWidth: 1200,
-        padding: kIsWeb
-            ? const EdgeInsets.symmetric(horizontal: 28, vertical: 18)
-            : null,
-        child: Stack(
-          children: [
-            //Background（網頁版不跑每幀重繪的泡泡動畫，避免手機卡頓與耗記憶體）
-            if (!kIsWeb)
-              AnimatedBackground(
-                behaviour: BubblesBehaviour(
-                  options: BubbleOptions(
-                    bubbleCount: 10,
-                    maxTargetRadius: 100,
+      );
+
+  // 橫向時影片頂端往下留的距離；右邊各分頁第一個元件也留一樣多，兩邊頂端切齊
+  // （評分卡外圍、每行歌詞上方本來就各留 8）
+  static const _contentTop = 8.0;
+  static const _barHeight = 48.0;
+
+  // 橫向：上方一條工具列；下方左欄是影片＋評分卡＋留言（一起捲動，沒有影片時只有留言），
+  // 右欄是現場／發行／歌詞分頁內容
+  Widget _landscapeLayout({
+    required bool hasVideo,
+    required Widget title,
+    required VoidCallback onSearch,
+    required List<(IconData, String)> tabs,
+    required Widget content,
+    required List<Widget> comments,
+  }) {
+    return LayoutBuilder(builder: (context, constraints) {
+      // 左右兩欄之間的距離（太窄時右欄卡片看起來和左欄黏在一起）
+      const gap = 28.0;
+      final half = (constraints.maxWidth - gap) / 2;
+      // 影片維持 16:9，視窗太矮時以剩下的高度為上限
+      final videoHeight = math.max(
+          0.0,
+          math.min(half * 9 / 16,
+              constraints.maxHeight - _barHeight - 1 - _contentTop));
+      // 評分卡在左欄的起點（影片正下方；沒有影片時在最上方）
+      final commentsTop = hasVideo ? _contentTop + videoHeight : 0.0;
+      return Column(children: [
+        // 分頁文字的左緣對齊右欄內容的左緣（每個分頁左右各留 10）
+        _landscapeBar(half + gap - 10, title, onSearch, tabs),
+        const Divider(height: 1),
+        Expanded(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SizedBox(
+              width: half,
+              child: Stack(fit: StackFit.expand, children: [
+                NotificationListener<Notification>(
+                  onNotification: (n) => _onCommentsScroll(n, commentsTop),
+                  // 右欄也有捲動清單，左欄不接頁面的主要捲動控制器，兩邊各捲各的
+                  child: CustomScrollView(primary: false, slivers: [
+                    if (hasVideo)
+                      SliverPadding(
+                        padding: const EdgeInsets.only(top: _contentTop),
+                        sliver: SliverToBoxAdapter(
+                          child: _buildVideo(videoHeight),
+                        ),
+                      ),
+                    ...comments,
+                  ]),
+                ),
+                // 新增留言的按鈕在左欄右下角
+                Positioned(
+                  right: 8,
+                  bottom: 8,
+                  child: ValueListenableBuilder<bool>(
+                    valueListenable: _showCommentButton,
+                    builder: (context, show, child) => AnimatedScale(
+                      scale: show ? 1 : 0,
+                      duration: const Duration(milliseconds: 150),
+                      child: child,
+                    ),
+                    child: _addCommentButton(),
                   ),
                 ),
-                vsync: this,
-                child: Container(),
+              ]),
+            ),
+            const SizedBox(width: gap),
+            Expanded(child: content),
+          ]),
+        ),
+      ]);
+    });
+  }
+
+  // 左欄捲動時決定「＋」要不要顯示：評分卡還在左欄下半部時先藏起來，免得蓋住評分按鈕。
+  // 評分卡頂端離左欄底部超過 200（評分卡約 140＋按鈕區 56），或已捲到底，才顯示。
+  bool _onCommentsScroll(Notification n, double commentsTop) {
+    final metrics = switch (n) {
+      ScrollNotification(:final metrics) => metrics,
+      ScrollMetricsNotification(:final metrics) => metrics,
+      _ => null,
+    };
+    if (metrics != null) {
+      _showCommentButton.value =
+          commentsTop - metrics.pixels <= metrics.viewportDimension - 200 ||
+              metrics.pixels >= metrics.maxScrollExtent - 1;
+    }
+    return false;
+  }
+
+  // 橫向上方工具列：左邊返回＋歌名（與影片同寬），右邊分頁、主頁、搜尋；返回、搜尋的位置與直向相同
+  Widget _landscapeBar(double titleWidth, Widget title, VoidCallback onSearch,
+      List<(IconData, String)> tabs) {
+    final appBarTheme = Theme.of(context).appBarTheme;
+    final iconColor = appBarTheme.iconTheme?.color;
+    final route = ModalRoute.of(context);
+    // 與 AppBar 自動顯示返回鍵的條件相同
+    final canPop =
+        (route?.canPop ?? false) || (route?.impliesAppBarDismissal ?? false);
+    return SizedBox(
+      height: _barHeight,
+      child: Row(children: [
+        SizedBox(
+          width: titleWidth,
+          child: Row(children: [
+            if (canPop) BackButton(color: iconColor),
+            const SizedBox(width: 12),
+            Expanded(
+              child: DefaultTextStyle.merge(
+                style: appBarTheme.titleTextStyle,
+                child: title,
               ),
-            Column(children: [
-              (InitData.miyukiUser.vip == false)
-                  ? Container(height: 4) //No vip
-                  : widget.loadVideo != null
-                      ? SizedBox(height: 245, child: _WebConcertVideo(load: widget.loadVideo!))
-                      : (concert == null) //No video
-                      ? Container(
-                          height: 245,
-                          child: Center(
-                            child: CircularProgressIndicator(),
-                          ),
-                        )
-                      : Container(
-                          height: 245,
-                          child: NetworkVideoPlayer(
-                            //video
-                            concert: concert,
-                            index: song_index,
-                          ),
-                        ),
-              SizedBox(height: 5),
-              (_curr_index == _livesTab) //bottom bar
+            ),
+          ]),
+        ),
+        Expanded(
+          child: TabBar(
+            controller: _tabController,
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
+            dividerHeight: 0,
+            labelPadding: const EdgeInsets.symmetric(horizontal: 10),
+            onTap: (index) => _onTap(index + 1),
+            // 只有現場、發行、歌詞；留言在左欄
+            tabs: [
+              for (final (_, label) in tabs.sublist(_livesTab, _commentsTab))
+                Tab(text: label)
+            ],
+          ),
+        ),
+        IconButton(
+          tooltip: tabs.first.$2,
+          color: iconColor,
+          onPressed: () => _onTap(0),
+          icon: Icon(tabs.first.$1),
+        ),
+        IconButton(
+          color: iconColor,
+          onPressed: onSearch,
+          icon: const Icon(Icons.search),
+        ),
+      ]),
+    );
+  }
+
+  //Add Comment Button
+  Widget _addCommentButton() => FloatingActionButton.small(
+        backgroundColor: theme_purple,
+        onPressed: _createComment,
+        child: Icon(Icons.add),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final screen = MediaQuery.sizeOf(context);
+    final landscape = screen.width > screen.height && screen.width >= 600;
+    final hasVideo = InitData.miyukiUser.vip != false;
+    // 橫向時右邊各分頁第一個元件往下留 _contentTop，與影片頂端切齊
+    final top = landscape ? _contentTop : 0.0;
+    final tabs = [
+      (Icons.home, l10n.home),
+      (Icons.calendar_month, l10n.lives),
+      (Icons.album_outlined, l10n.releases),
+      (Icons.lyrics, l10n.lyrics),
+      (Icons.comment, l10n.comment),
+    ];
+    final title = SelectableText(
+      StringService.dashToSpace(song!.name),
+      style: TextStyle(fontSize: 18),
+      minLines: 1,
+      maxLines: landscape ? 1 : 3,
+    );
+    void openSearch() =>
+        showSearch(context: context, delegate: CustomSearchDelegate());
+    // 評分卡＋留言：直向在留言分頁，橫向在左欄（影片下方）
+    final commentSlivers = <Widget>[
+      SliverToBoxAdapter(
+        child: RatingCard(song: song!),
+      ),
+      (song!.comment!.elementAt(0) != '')
+          ? SliverList(
+              delegate: SliverChildBuilderDelegate(
+                childCount: song!.comment!.length,
+                ((context, index) {
+                  //0:uid,1:userName,2:sent time,3:comment
+                  String rawComment = song!.comment!.elementAt(index);
+                  List<String> commentSplit = rawComment.split('%%');
+                  bool isMine = (InitData.miyukiUser.uid == commentSplit[0]);
+                  return CommentTile(
+                    commentRaw: rawComment,
+                    isMyComment: isMine,
+                    onDelete: () async => _deleteComment(rawComment),
+                    onReport: () async => _reportComment(rawComment),
+                  );
+                }),
+              ),
+            )
+          : SliverToBoxAdapter(
+              child: Center(
+                child: Text(
+                  'コメント無し No Comment',
+                  style: TextStyle(fontSize: 18),
+                ),
+              ),
+            ),
+      SliverToBoxAdapter(child: SizedBox(height: 30)),
+    ];
+    // 目前顯示的分頁：橫向的右欄只有現場／發行／歌詞，依上方分頁列
+    final pane = landscape ? _tabController.index + 1 : _curr_index;
+    final content = Column(children: [
+              if (!landscape) ...[
+                hasVideo ? _buildVideo(245) : Container(height: 4), //No vip
+                SizedBox(height: 5),
+              ],
+              (pane == _livesTab) //bottom bar
                   ? //Live List
                   (song!.live?.isNotEmpty == true && song!.live!.first != '')
                       ? Expanded(
                           child: ListView.builder(
+                              padding: landscape
+                                  ? const EdgeInsets.only(top: _contentTop)
+                                  : null,
                               itemCount: song!.live!.length,
                               itemBuilder: ((context, index) {
                                 //shorten concert name
@@ -470,6 +664,8 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
 
                                 return Container(
                                   height: 60,
+                                  // 卡片之間留一點距離（只留下方，第一張仍與影片頂端切齊）
+                                  margin: const EdgeInsets.only(bottom: 6),
                                   child: GestureDetector(
                                     onTap: () async {
                                       String concertYear =
@@ -514,31 +710,35 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          //Year
+                                          //Year（字級小於演唱會名稱，與卡片邊緣留距離）
                                           Card(
                                             color: theme_dark_grey,
+                                            margin: const EdgeInsets.only(
+                                                left: 12, right: 6),
                                             child: Container(
-                                              height: 28,
-                                              width: 50,
+                                              height: 22,
+                                              width: 44,
                                               child: Center(
                                                 child: Text(
                                                   MyDecoder.yearToConcertYear(
                                                       song!.live!
                                                           .elementAt(index)),
                                                   style:
-                                                      TextStyle(fontSize: 15),
+                                                      TextStyle(fontSize: 12),
                                                 ),
                                               ),
                                             ),
                                           ),
-                                          //Concert Name
-                                          SizedBox(
-                                            width: 220,
-                                            child: Align(
-                                              child: Text(
-                                                concertName,
-                                                style: TextStyle(fontSize: 13),
-                                                overflow: TextOverflow.ellipsis,
+                                          //Concert Name（欄位較窄時縮短並以 … 結尾）
+                                          Flexible(
+                                            child: SizedBox(
+                                              width: 220,
+                                              child: Align(
+                                                child: Text(
+                                                  concertName,
+                                                  style: TextStyle(fontSize: 13),
+                                                  overflow: TextOverflow.ellipsis,
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -557,106 +757,108 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                                 );
                               })),
                         )
-                      : Text(
-                          '公演無し No Live',
-                          style: TextStyle(fontSize: 18),
+                      : Padding(
+                          padding: EdgeInsets.only(top: top),
+                          child: Text(
+                            '公演無し No Live',
+                            style: TextStyle(fontSize: 18),
+                          ),
                         )
-                  : (_curr_index == _lyricsTab)
+                  : (pane == _lyricsTab)
                       ? //Lyrics
                       Expanded(
                           child: SingleChildScrollView(
                             child: Padding(
-                              padding: const EdgeInsets.all(15),
+                              // 橫向：每行歌詞上方本來就留 8，外框頂端不再加距離（沒歌詞時補上）
+                              padding: landscape
+                                  ? EdgeInsets.fromLTRB(15,
+                                      lyricsList.first == '' ? _contentTop : 0, 15, 15)
+                                  : const EdgeInsets.all(15),
                               child: Column(
                                 children: lyricsTexts,
                               ),
                             ),
                           ),
                         )
-                      : (_curr_index == _releasesTab)
-                          ? Expanded(child: SongReleaseList(songId: song!.name))
-                          : // Comment
+                      : (pane == _releasesTab)
+                          ? Expanded(
+                              child: Padding(
+                              padding: EdgeInsets.only(top: top),
+                              child: SongReleaseList(songId: song!.name),
+                            ))
+                          : // Comment（直向的留言分頁；橫向時在左欄）
                           Expanded(
-                              child: CustomScrollView(
-                                slivers: <Widget>[
-                                  SliverToBoxAdapter(
-                                    child: RatingCard(song: song!),
-                                  ),
-                                  (song!.comment!.elementAt(0) != '')
-                                      ? SliverList(
-                                          delegate: SliverChildBuilderDelegate(
-                                            childCount: song!.comment!.length,
-                                            ((context, index) {
-                                              //0:uid,1:userName,2:sent time,3:comment
-                                              String rawComment = song!.comment!
-                                                  .elementAt(index);
-                                              List<String> commentSplit =
-                                                  rawComment.split('%%');
-                                              bool isMine =
-                                                  (InitData.miyukiUser.uid ==
-                                                      commentSplit[0]);
-                                              return CommentTile(
-                                                commentRaw: rawComment,
-                                                isMyComment: isMine,
-                                                onDelete: () async =>
-                                                    _deleteComment(rawComment),
-                                                onReport: () async =>
-                                                    _reportComment(rawComment),
-                                              );
-                                            }),
-                                          ),
-                                        )
-                                      : SliverToBoxAdapter(
-                                          child: Center(
-                                            child: Text(
-                                              'コメント無し No Comment',
-                                              style: TextStyle(fontSize: 18),
-                                            ),
-                                          ),
-                                        ),
-                                  SliverToBoxAdapter(
-                                      child: SizedBox(height: 30)),
-                                ],
-                              ),
+                              child: CustomScrollView(slivers: commentSlivers),
                             ),
-            ]),
-          ],
-        ),
-      ),
-
-      //Add Comment Button
-      floatingActionButton: Visibility(
-        visible: _curr_index == _commentsTab,
-        child: FloatingActionButton.small(
-          backgroundColor: theme_purple,
-          onPressed: _createComment,
-          child: Icon(Icons.add),
-        ),
-      ),
-      //Bottom Bar
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        fixedColor: theme_pink,
-        currentIndex: _curr_index,
-        items: [
-          BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: AppLocalizations.of(context)!.home),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.calendar_month),
-              label: AppLocalizations.of(context)!.lives),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.album_outlined),
-              label: AppLocalizations.of(context)!.releases),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.lyrics),
-              label: AppLocalizations.of(context)!.lyrics),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.comment),
-              label: AppLocalizations.of(context)!.comment),
+            ]);
+    final page = WebPageShell(
+      maxWidth: 1200,
+      padding: kIsWeb
+          ? (landscape
+              ? const EdgeInsets.fromLTRB(12, 0, 12, 8)
+              : const EdgeInsets.symmetric(horizontal: 28, vertical: 18))
+          : null,
+      child: Stack(
+        children: [
+          //Background（網頁版不跑每幀重繪的泡泡動畫，避免手機卡頓與耗記憶體）
+          if (!kIsWeb)
+            AnimatedBackground(
+              behaviour: BubblesBehaviour(
+                options: BubbleOptions(
+                  bubbleCount: 10,
+                  maxTargetRadius: 100,
+                ),
+              ),
+              vsync: this,
+              child: Container(),
+            ),
+          landscape
+              ? _landscapeLayout(
+                  hasVideo: hasVideo,
+                  title: title,
+                  onSearch: openSearch,
+                  tabs: tabs,
+                  content: content,
+                  comments: commentSlivers,
+                )
+              : content,
         ],
-        onTap: (idx) => _onTap(idx),
       ),
+    );
+    return Scaffold(
+      // 鍵盤（搜尋頁、留言視窗）跳出時不擠壓後面的歌曲頁，換頁淡入淡出時畫面不會跳動
+      resizeToAvoidBottomInset: false,
+      appBar: landscape
+          ? null
+          : AppBar(
+              title: SizedBox(width: 230, child: title),
+              actions: [
+                IconButton(
+                    onPressed: openSearch, icon: const Icon(Icons.search))
+              ],
+            ),
+      body: landscape ? SafeArea(child: page) : page,
+
+      //Add Comment Button（直向在留言分頁顯示；橫向在左欄右下角）
+      floatingActionButton: landscape
+          ? null
+          : Visibility(
+              visible: _curr_index == _commentsTab,
+              child: _addCommentButton(),
+            ),
+      //Bottom Bar（橫向時改成上方工具列的分頁，留言改放左欄）
+      bottomNavigationBar: landscape
+          ? null
+          : BottomNavigationBar(
+              type: BottomNavigationBarType.fixed,
+              fixedColor: theme_pink,
+              currentIndex: _curr_index,
+              items: [
+                for (final (icon, label) in tabs)
+                  BottomNavigationBarItem(icon: Icon(icon), label: label),
+              ],
+              onTap: (idx) => _onTap(idx),
+            ),
     );
   }
 }

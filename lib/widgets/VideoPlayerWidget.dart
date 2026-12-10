@@ -23,8 +23,8 @@ class VideoPlayerWidget extends StatelessWidget {
                 child: CircularProgressIndicator(),
               ),
             );
+  // 高度由外框決定：直向 245，橫向依影片欄寬度放大
   Widget buildVideo() => Container(
-        constraints: BoxConstraints(maxHeight: 245),
         child: Stack(
           children: [
             buildVideoPlayer(),
