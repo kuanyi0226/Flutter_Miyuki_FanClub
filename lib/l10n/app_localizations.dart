@@ -940,6 +940,18 @@ abstract class AppLocalizations {
   /// **'Song not found'**
   String get concert_song_not_found;
 
+  /// No description provided for @video_choose_live.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the video icon in Lives to watch a performance'**
+  String get video_choose_live;
+
+  /// No description provided for @video_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No video available for this performance'**
+  String get video_unavailable;
+
   /// No description provided for @releases.
   ///
   /// In en, this message translates to:

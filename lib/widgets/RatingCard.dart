@@ -11,8 +11,13 @@ import 'package:provider/provider.dart';
 
 class RatingCard extends StatefulWidget {
   final Song song;
+  final EdgeInsets margin;
 
-  const RatingCard({Key? key, required this.song}) : super(key: key);
+  const RatingCard({
+    Key? key,
+    required this.song,
+    this.margin = const EdgeInsets.all(8.0),
+  }) : super(key: key);
 
   @override
   _RatingCardState createState() => _RatingCardState();
@@ -159,7 +164,7 @@ class _RatingCardState extends State<RatingCard> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: widget.margin,
       child: Card(
         elevation: 5,
         child: Padding(

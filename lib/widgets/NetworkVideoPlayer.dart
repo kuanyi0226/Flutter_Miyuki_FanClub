@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:project5_miyuki/l10n/app_localizations.dart';
 import 'package:video_player/video_player.dart';
 
 import '../widgets/VideoPlayerWidget.dart';
@@ -39,10 +40,11 @@ class _PageState extends State<NetworkVideoPlayer> {
       ..addListener(() => setState(() {}))
       ..setLooping(true);
     if (kIsWeb) {
-      controller!.initialize();
+      // GitHub 上沒有這支影片時會失敗，由 build 依 hasError 顯示提示
+      controller!.initialize().catchError((_) {});
     } else {
       //auto begin
-      controller!.initialize().then((_) => controller!.play());
+      controller!.initialize().then((_) => controller!.play()).catchError((_) {});
     }
   }
 
@@ -54,8 +56,12 @@ class _PageState extends State<NetworkVideoPlayer> {
 
   // 不包 Column：影片要照外框大小縮放（歌曲頁橫向時外框依影片欄寬度而定）
   @override
-  Widget build(BuildContext context) => Container(
-        alignment: Alignment.center,
-        child: VideoPlayerWidget(controller: controller),
-      );
+  Widget build(BuildContext context) => controller!.value.hasError
+      ? VideoMessage(
+          icon: Icons.videocam_off_outlined,
+          text: AppLocalizations.of(context)!.video_unavailable)
+      : Container(
+          alignment: Alignment.center,
+          child: VideoPlayerWidget(controller: controller),
+        );
 }

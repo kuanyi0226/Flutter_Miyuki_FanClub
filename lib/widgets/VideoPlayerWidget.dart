@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
+import '../materials/web_theme.dart';
 import './BasicOverlayWidget.dart';
 
 class VideoPlayerWidget extends StatelessWidget {
@@ -35,5 +36,34 @@ class VideoPlayerWidget extends StatelessWidget {
   Widget buildVideoPlayer() => AspectRatio(
         aspectRatio: controller!.value.aspectRatio,
         child: VideoPlayer(controller!),
+      );
+}
+
+/// 影片區沒有影片可播時的提示（還沒選場次、或這場沒有影片）。
+class VideoMessage extends StatelessWidget {
+  const VideoMessage({super.key, required this.icon, this.text});
+
+  final IconData icon;
+  final String? text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        alignment: Alignment.center,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: yukiWebSurface,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Icon(icon, size: 40, color: yukiWebMuted),
+          if (text != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              text!,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: yukiWebMuted),
+            ),
+          ],
+        ]),
       );
 }

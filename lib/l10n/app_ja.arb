@@ -139,6 +139,8 @@
   "concert_except": "{when}以外",
   "concert_not_found": "コンサート情報が見つかりません",
   "concert_song_not_found": "曲が見つかりません",
+  "video_choose_live": "「ライブ」の映像アイコンをタップすると再生できます",
+  "video_unavailable": "この公演の映像はありません",
   "releases": "リリース",
   "release_empty": "収録が確認できた作品はありません",
   "release_load_error": "読み込めませんでした。再試行",

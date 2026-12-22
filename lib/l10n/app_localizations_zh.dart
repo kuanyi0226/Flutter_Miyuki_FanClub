@@ -440,6 +440,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get concert_song_not_found => '找不到歌曲';
 
   @override
+  String get video_choose_live => '在「現場」點選影片圖示即可播放';
+
+  @override
+  String get video_unavailable => '這場演出沒有影片';
+
+  @override
   String get releases => '發行';
 
   @override

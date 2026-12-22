@@ -441,6 +441,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get concert_song_not_found => '曲が見つかりません';
 
   @override
+  String get video_choose_live => '「ライブ」の映像アイコンをタップすると再生できます';
+
+  @override
+  String get video_unavailable => 'この公演の映像はありません';
+
+  @override
   String get releases => 'リリース';
 
   @override

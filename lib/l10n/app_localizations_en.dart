@@ -467,6 +467,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get concert_song_not_found => 'Song not found';
 
   @override
+  String get video_choose_live =>
+      'Tap the video icon in Lives to watch a performance';
+
+  @override
+  String get video_unavailable => 'No video available for this performance';
+
+  @override
   String get releases => 'Releases';
 
   @override
