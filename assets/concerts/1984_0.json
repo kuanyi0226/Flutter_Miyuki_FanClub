@@ -104,7 +104,7 @@
     {"date": "1984-04-21", "venue": "広島郵便貯金ホール", "area": "広島県広島市", "org": "夢番地", "setlist": null},
     {"date": "1984-04-24", "venue": "秋田県民会館", "area": "秋田県秋田市", "org": "ミュージックギルド", "setlist": 1},
     {"date": "1984-04-26", "venue": "旭川市民文化会館", "area": "北海道旭川市", "org": "WESS", "setlist": null},
-    {"date": "1984-04-27", "venue": "北海道厚生年金会館", "area": "北海道札幌市", "org": "WESS", "setlist": null},
+    {"date": "1984-04-27", "venue": "北海道厚生年金会館", "area": "北海道札幌市", "org": "WESS", "open": "18:00", "start": "18:30", "fees": ["S ¥3,000"], "setlist": null, "note": "協賛：日本航空"},
     {"date": "1984-05-05", "venue": "名古屋市民会館", "area": "愛知県名古屋市", "org": "サンデーフォーク", "setlist": null},
     {"date": "1984-05-06", "venue": "京都会館第一ホール", "area": "京都府京都市", "org": "夢番地", "setlist": null},
     {"date": "1984-05-08", "venue": "茨城県民文化センター", "area": "茨城県水戸市", "org": "フリップサイド", "setlist": null},
