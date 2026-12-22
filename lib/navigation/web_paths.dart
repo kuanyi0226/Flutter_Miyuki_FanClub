@@ -3,6 +3,8 @@ class WebPaths {
   static const login = '/login';
   static const concerts = '/concerts';
   static const concertPattern = '/concerts/:concertId';
+  static const yakais = '/yakais';
+  static const yakaiPattern = '/yakais/:yakaiId';
   static const releasePattern = '/releases/:releaseId';
   static const songPattern = '/songs/:songId';
   static const chat = '/chat';
@@ -16,6 +18,9 @@ class WebPaths {
 
   static String concert(String concertId) =>
       '$concerts/${Uri.encodeComponent(concertId)}';
+
+  static String yakai(String yakaiId) =>
+      '$yakais/${Uri.encodeComponent(yakaiId)}';
 
   static String release(String releaseId) =>
       '/releases/${Uri.encodeComponent(releaseId)}';

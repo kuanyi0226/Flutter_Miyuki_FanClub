@@ -50,6 +50,8 @@ void main() {
       WebPaths.home,
       WebPaths.concerts,
       WebPaths.concert('2007_0'),
+      WebPaths.yakais,
+      WebPaths.yakai('y1989'),
       WebPaths.song('100人目の恋人'),
       WebPaths.release('miyuki-yccw-00004'),
       WebPaths.chat,
@@ -63,6 +65,46 @@ void main() {
       expect(find.byType(LoginOrRegisterPage), findsOneWidget);
       expect(find.byType(SonglistPage), findsNothing);
     }
+  });
+
+  testWidgets('登入後的目標不存在時回到首頁', (tester) async {
+    final session = _TestSession()..setStatus(WebSessionStatus.signedOut);
+    final router = createWebRouter(session,
+        homeBuilder: (_) => const Text('home'));
+    addTearDown(session.dispose);
+    addTearDown(router.dispose);
+    await tester.pumpWidget(MaterialApp.router(
+      routerConfig: webRouterConfig(router),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+    ));
+    router.go('/login?next=/releases');
+    await tester.pumpAndSettle();
+    session.setStatus(WebSessionStatus.ready);
+    await tester.pumpAndSettle();
+    expect(router.routerDelegate.currentConfiguration.uri.path, WebPaths.home);
+    expect(find.text('home'), findsOneWidget);
+  });
+
+  test('公開頁用到的網址，App 都有對應的頁面', () {
+    final session = _TestSession();
+    final router = createWebRouter(session);
+    addTearDown(session.dispose);
+    addTearDown(router.dispose);
+    bool found(String path) =>
+        !router.configuration.findMatch(Uri.parse(path)).isError;
+    for (final path in [
+      WebPaths.home,
+      WebPaths.concerts,
+      WebPaths.concert('2007_0'),
+      WebPaths.yakais,
+      WebPaths.yakai('y1989'),
+      WebPaths.song('時代'),
+      WebPaths.release('miyuki-10421'),
+    ]) {
+      expect(found(path), isTrue, reason: path);
+    }
+    expect(found('/releases'), isFalse);
   });
 
   testWidgets('等初始化完成才開啟原本指定的演唱會', (tester) async {

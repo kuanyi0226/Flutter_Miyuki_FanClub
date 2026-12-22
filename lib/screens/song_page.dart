@@ -878,6 +878,11 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                                           song!.live!.elementAt(index);
                                       //Yakai
                                       if (concertYear[0] == 'y') {
+                                        if (kIsWeb) {
+                                          context.push(
+                                              WebPaths.yakai(concertYear));
+                                          return;
+                                        }
                                         Navigator.of(context).push(
                                             MaterialPageRoute(
                                                 builder: (context) =>

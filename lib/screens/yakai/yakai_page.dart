@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:project5_miyuki/class/MyDecoder.dart';
 import 'package:project5_miyuki/materials/InitData.dart';
+import 'package:project5_miyuki/navigation/web_paths.dart';
 import 'package:project5_miyuki/screens/yakai/yakai_songlist_page.dart';
 import 'package:project5_miyuki/widgets/ClubCachedImage.dart';
 import 'package:project5_miyuki/widgets/web_page_shell.dart';
@@ -84,11 +86,7 @@ Widget _buildWebYakaiCard(BuildContext context, String year) {
   return Card(
     child: InkWell(
       borderRadius: BorderRadius.circular(18),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => YakaiSonglistPage(yakai_year: year),
-        ),
-      ),
+      onTap: () => context.push(WebPaths.yakai(year)),
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(

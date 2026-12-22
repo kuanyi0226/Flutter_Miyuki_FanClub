@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:intl/intl.dart';
@@ -19,6 +20,7 @@ import 'concert/concert_page.dart';
 import './setting_system/settings_page.dart';
 import 'admin_page.dart';
 import 'Yuki_Sekai/yuki_world_entry.dart';
+import '../navigation/web_paths.dart';
 import 'yakai/yakai_page.dart';
 
 import '../materials/MyText.dart';
@@ -195,8 +197,12 @@ class _HomeDrawerPageState extends State<HomeDrawerPage> {
               leading: Icon(Icons.nightlife),
               title: Text('夜会 Yakai'),
               onTap: () {
-                Navigator.of(context)
-                    .push(MaterialPageRoute(builder: (context) => YakaiPage()));
+                if (kIsWeb) {
+                  context.push(WebPaths.yakais);
+                } else {
+                  Navigator.of(context).push(
+                      MaterialPageRoute(builder: (context) => YakaiPage()));
+                }
                 scaffoldKey.currentState!.openEndDrawer(); //close drawer
               }),
           ListTile(

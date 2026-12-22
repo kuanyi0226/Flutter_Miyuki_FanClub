@@ -2,17 +2,18 @@ import 'package:project5_miyuki/widgets/ClubCachedImage.dart';
 import 'package:project5_miyuki/widgets/web_page_shell.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../services/string_service.dart';
 import '../../class/Concert.dart';
 import '../../class/MyDecoder.dart';
 import '../../class/Song.dart';
 import '../../materials/colors.dart';
 import '../../screens/song_page.dart';
-import '../web_song_entry.dart';
+import '../../navigation/web_paths.dart';
 
 class YakaiSonglistPage extends StatefulWidget {
   String yakai_year;
-  YakaiSonglistPage({required this.yakai_year});
+  YakaiSonglistPage({super.key, required this.yakai_year});
   @override
   State<YakaiSonglistPage> createState() =>
       _YakaiSonglistPageState(yakai_year: yakai_year);
@@ -135,10 +136,8 @@ class _YakaiSonglistPageState extends State<YakaiSonglistPage> {
                                 if (_openingSong) return;
                                 _openingSong = true;
                                 try {
-                                  await Navigator.of(context).push(MaterialPageRoute(
-                                    builder: (_) => WebSongEntry(songId: songName,
-                                        concertId: yakai_year, track: index + 1),
-                                  ));
+                                  await context.push(WebPaths.song(songName,
+                                      concertId: yakai_year, track: index + 1));
                                 } finally {
                                   _openingSong = false;
                                 }

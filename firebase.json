@@ -7,7 +7,7 @@
             "trailingSlash":false,
             "headers":[
                 {"source":"/","headers":[{"key":"Cache-Control","value":"no-cache"}]},
-                {"source":"/@(concerts|songs|releases|zh|en|app|login|chat|yuki-world){,/**}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+                {"source":"/@(concerts|yakais|songs|releases|app|login|chat|yuki-world){,/**}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"/@(sitemap.xml|robots.txt)","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"/@(login|chat|yuki-world|app){,/**}","headers":[{"key":"X-Robots-Tag","value":"noindex"}]},
                 {"source":"**/*.html","headers":[{"key":"Cache-Control","value":"no-cache"}]},
@@ -16,6 +16,7 @@
                 {"source":"**/*.otf","headers":[{"key":"Cache-Control","value":"no-cache"}]}
             ],
             "ignore":["firebase.json","**/.*","**/node_modules/**"],
+            "redirects":[{"source":"/@(songs|releases|zh|en)","destination":"/","type":301}],
             "rewrites":[{"source":"!/concerts{,/**}","destination":"/app.html"}]
         },  
         {
@@ -25,7 +26,7 @@
             "trailingSlash":false,
             "headers":[
                 {"source":"/","headers":[{"key":"Cache-Control","value":"no-cache"}]},
-                {"source":"/@(concerts|songs|releases|zh|en|app|login|chat|yuki-world){,/**}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+                {"source":"/@(concerts|yakais|songs|releases|app|login|chat|yuki-world){,/**}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"/@(sitemap.xml|robots.txt)","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"/@(login|chat|yuki-world|app){,/**}","headers":[{"key":"X-Robots-Tag","value":"noindex"}]},
                 {"source":"**/*.html","headers":[{"key":"Cache-Control","value":"no-cache"}]},
@@ -34,6 +35,7 @@
                 {"source":"**/*.otf","headers":[{"key":"Cache-Control","value":"no-cache"}]}
             ],
             "ignore":["firebase.json","**/.*","**/node_modules/**"],
+            "redirects":[{"source":"/@(songs|releases|zh|en)","destination":"/","type":301}],
             "rewrites":[{"source":"!/concerts{,/**}","destination":"/app.html"}]}],
     "flutter":
     {

@@ -5,6 +5,7 @@ import '../class/Concert.dart';
 import '../screens/web_song_entry.dart';
 import '../class/Song.dart';
 import '../l10n/app_localizations.dart';
+import '../materials/InitData.dart';
 import '../materials/MyText.dart';
 import '../screens/MyHomePage.dart';
 import '../screens/Yuki_Sekai/yuki_world_entry.dart';
@@ -14,6 +15,8 @@ import '../screens/concert/songlist_page.dart';
 import '../screens/public_chat_room_page.dart';
 import '../screens/release_page.dart';
 import '../screens/web_home_layout.dart';
+import '../screens/yakai/yakai_page.dart';
+import '../screens/yakai/yakai_songlist_page.dart';
 import 'web_paths.dart';
 import 'web_session.dart';
 
@@ -27,6 +30,8 @@ GoRouter createWebRouter(
   GoRouter.optionURLReflectsImperativeAPIs = true;
   return GoRouter(
     refreshListenable: session,
+    // 網址不存在時回首頁，不顯示 go_router 的英文錯誤頁。
+    onException: (_, __, router) => router.go(WebPaths.home),
     redirect: (context, state) {
       final isLogin = state.uri.path == WebPaths.login;
       final isPublicConcert =
@@ -122,6 +127,28 @@ GoRouter createWebRouter(
                       guestMode: session.status == WebSessionStatus.signedOut,
                     ),
                   );
+                },
+              ),
+              GoRoute(
+                path: WebPaths.yakais,
+                builder: (context, state) => YakaiPage(),
+              ),
+              GoRoute(
+                path: WebPaths.yakaiPattern,
+                builder: (context, state) {
+                  final yakaiId = state.pathParameters['yakaiId']!;
+                  if (!InitData.YAKAIS.contains(yakaiId)) {
+                    return Scaffold(
+                      appBar: AppBar(title: const Text('夜会 Yakai')),
+                      body: Center(
+                        child: Text(
+                          AppLocalizations.of(context)!.concert_not_found,
+                        ),
+                      ),
+                    );
+                  }
+                  return YakaiSonglistPage(
+                      key: ValueKey(yakaiId), yakai_year: yakaiId);
                 },
               ),
               GoRoute(
