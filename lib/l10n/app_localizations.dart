@@ -952,6 +952,18 @@ abstract class AppLocalizations {
   /// **'No video available for this performance'**
   String get video_unavailable;
 
+  /// No description provided for @video_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the video. Tap to retry.'**
+  String get video_load_failed;
+
+  /// No description provided for @view_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn more'**
+  String get view_details;
+
   /// No description provided for @releases.
   ///
   /// In en, this message translates to:

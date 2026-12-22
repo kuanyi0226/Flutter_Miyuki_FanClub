@@ -185,6 +185,8 @@
   "concert_song_not_found": "Song not found",
   "video_choose_live": "Tap the video icon in Lives to watch a performance",
   "video_unavailable": "No video available for this performance",
+  "video_load_failed": "Couldn't load the video. Tap to retry.",
+  "view_details": "Learn more",
   "releases": "Releases",
   "release_empty": "No confirmed releases",
   "release_load_error": "Could not load. Retry",

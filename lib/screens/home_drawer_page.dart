@@ -17,6 +17,7 @@ import '../services/firebase/official_service.dart';
 import '../widgets/InstallGuideDialog.dart';
 import 'concert/concert_page.dart';
 import './setting_system/settings_page.dart';
+import 'admin_page.dart';
 import 'Yuki_Sekai/yuki_world_entry.dart';
 import 'yakai/yakai_page.dart';
 
@@ -271,6 +272,15 @@ class _HomeDrawerPageState extends State<HomeDrawerPage> {
             title: Text('リソース共有する Share Resource'),
             onTap: () => _launchURL('https', 'forms.gle', '7mJKqXmXtVU2xphQ6'),
           ),
+          if (InitData.miyukiUser.isAdmin)
+            ListTile(
+                leading: Icon(Icons.admin_panel_settings),
+                title: Text('管理 Admin'),
+                onTap: () {
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (context) => const AdminPage()));
+                  scaffoldKey.currentState!.openEndDrawer(); //close drawer
+                }),
           ListTile(
               leading: Icon(Icons.settings),
               title: Text('設定 Settings'),

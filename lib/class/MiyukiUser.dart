@@ -7,6 +7,7 @@ class MiyukiUser {
   String? name;
   String? email;
   bool? vip = false; //set by admin
+  bool isAdmin = false; // Firebase Auth 自訂權限 admin，不存在 Firestore
   int? coin = 0;
   String? imgUrl;
   List? collections;
@@ -51,6 +52,23 @@ class MiyukiUser {
         .doc(email)
         .set(userData);
   }
+
+  // 管理員查詢會員、設定 VIP（權限由 Firestore 規則把關）；沒有這個會員時回傳 null
+  static Future<MiyukiUser?> findMember(String email) async {
+    final document = await FirebaseFirestore.instance
+        .collection('miyukiusers')
+        .doc(email)
+        .get();
+    return document.exists
+        ? (MiyukiUser.fromJson(document.data()!)..email = email)
+        : null;
+  }
+
+  static Future<void> setVip(String email, bool vip) => FirebaseFirestore
+      .instance
+      .collection('miyukiusers')
+      .doc(email)
+      .update({'vip': vip});
 
   //search user
   static Future<MiyukiUser> readUser(

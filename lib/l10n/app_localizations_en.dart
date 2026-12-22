@@ -474,6 +474,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get video_unavailable => 'No video available for this performance';
 
   @override
+  String get video_load_failed => 'Couldn\'t load the video. Tap to retry.';
+
+  @override
+  String get view_details => 'Learn more';
+
+  @override
   String get releases => 'Releases';
 
   @override

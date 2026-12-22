@@ -178,6 +178,14 @@ class ChatroomService {
     }
   }
 
+  // 只有管理員有權限（Firestore 規則）
+  Future<void> deleteMessage(String messageId) => FirebaseFirestore.instance
+      .collection('public-chat-room')
+      .doc(chatRoomId)
+      .collection('messages')
+      .doc(messageId)
+      .delete();
+
   // read data
   Stream<List<ChatMessage>> readMessages(int limit) {
     return FirebaseFirestore.instance
@@ -188,7 +196,7 @@ class ChatroomService {
         .limit(limit)
         .snapshots()
         .map((snapshot) => snapshot.docs
-            .map((doc) => ChatMessage.fromJson(doc.data()))
+            .map((doc) => ChatMessage.fromJson(doc.data())..docId = doc.id)
             .toList());
   }
 }

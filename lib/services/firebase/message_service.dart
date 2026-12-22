@@ -35,6 +35,12 @@ class MessageService {
     await docMessage.set(json);
   }
 
+  // 管理員清空留言板的一格（五格固定，不刪文件）
+  Future<void> clearMessage(int id) => FirebaseFirestore.instance
+      .collection('message-board')
+      .doc('message$id')
+      .update({'text': '', 'userName': '', 'senderImgUrl': ''});
+
   //read data
   Stream<List<Message>> readMessages({required String target_to_read}) {
     return FirebaseFirestore.instance

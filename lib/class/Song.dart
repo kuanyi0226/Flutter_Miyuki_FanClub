@@ -84,6 +84,24 @@ class Song {
     }
   }
 
+  // 管理員修改歌詞（以 % 分行）；只寫有變動的欄位，成功後才更新 [song]
+  static Future<void> updateLyrics(Song song,
+      {required String jp, required String cn, required String en}) async {
+    final changes = {
+      if (jp != (song.lyrics_jp ?? '')) '8': jp,
+      if (cn != (song.lyrics_cn ?? '')) '9': cn,
+      if (en != (song.lyrics_en ?? '')) '10': en,
+    };
+    if (changes.isEmpty) return;
+    await FirebaseFirestore.instance
+        .collection('songs')
+        .doc(song.name)
+        .update(changes);
+    song.lyrics_jp = jp;
+    song.lyrics_cn = cn;
+    song.lyrics_en = en;
+  }
+
   //add comment
   static Future addComment(String songName, String newComment) async {
     Song currSong = await Song.readSong(songName);

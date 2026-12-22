@@ -19,6 +19,7 @@ import '../widgets/web_page_shell.dart';
 import '../widgets/ClubCachedImage.dart';
 import '../services/string_service.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
+import 'admin_page.dart';
 
 class PublicChatRoomPage extends StatefulWidget {
   const PublicChatRoomPage({Key? key}) : super(key: key);
@@ -843,7 +844,16 @@ Widget buildMessage(ChatMessage message, BuildContext context) {
               ),
               Text(
                 '${message.sentTime.month}/${message.sentTime.day} ${(message.sentTime.hour < 10 ? '0' + message.sentTime.hour.toString() : message.sentTime.hour)}:${(message.sentTime.minute < 10 ? '0' + message.sentTime.minute.toString() : message.sentTime.minute)}',
-              )
+              ),
+              if (InitData.miyukiUser.isAdmin && message.docId != null)
+                IconButton(
+                  onPressed: () => confirmAdminDelete(
+                      context,
+                      message.text,
+                      () => ChatroomService().deleteMessage(message.docId!)),
+                  icon: const Icon(Icons.delete_outline, size: 18),
+                  visualDensity: VisualDensity.compact,
+                ),
             ],
           ),
         )

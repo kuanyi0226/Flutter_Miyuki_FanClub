@@ -19,6 +19,7 @@ import '../services/string_service.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 import '../class/Concert.dart';
 import '../services/custom_search_delegate.dart';
+import 'admin_page.dart';
 import 'concert/songlist_page.dart';
 import 'release_page.dart';
 import 'web_song_entry.dart';
@@ -74,6 +75,11 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
     _tabController =
         TabController(length: 3, vsync: this, initialIndex: _curr_index - 1);
     //setAnalytics();
+    _loadLyrics();
+  }
+
+  void _loadLyrics() {
+    lyricsTexts = [];
     lyricsList = (song!.lyrics_jp ?? '').split('%');
     if (lyricsList.elementAt(0) == '') {
       lyricsTexts.add(Text(
@@ -96,6 +102,12 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
         ));
       }
     }
+  }
+
+  Future<void> _editLyrics() async {
+    final saved = await Navigator.of(context).push<bool>(
+        MaterialPageRoute(builder: (_) => LyricsEditPage(song: song!)));
+    if (saved == true && mounted) setState(_loadLyrics);
   }
 
   @override
@@ -816,7 +828,8 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                   bool isMine = (InitData.miyukiUser.uid == commentSplit[0]);
                   return CommentTile(
                     commentRaw: rawComment,
-                    isMyComment: isMine,
+                    // 管理員可以刪除任何人的留言
+                    isMyComment: isMine || InitData.miyukiUser.isAdmin,
                     onDelete: () async => _deleteComment(rawComment),
                     onReport: () async => _reportComment(rawComment),
                   );
@@ -973,9 +986,28 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                                       lyricsList.first == '' ? _contentTop : 0,
                                       videoLandscape ? 4 : 15, 15)
                                   : const EdgeInsets.all(15),
-                              child: videoLandscape && lyricsList.first != ''
-                                  ? _panelLyrics()
-                                  : Column(children: lyricsTexts),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  if (InitData.miyukiUser.isAdmin)
+                                    Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: TextButton.icon(
+                                        onPressed: _editLyrics,
+                                        // 鉛筆和歌詞左緣切齊
+                                        style: TextButton.styleFrom(
+                                          padding: EdgeInsets.fromLTRB(
+                                              videoLandscape ? 4 : 8, 8, 8, 8),
+                                        ),
+                                        icon: const Icon(Icons.edit, size: 18),
+                                        label: const Text('編輯歌詞'),
+                                      ),
+                                    ),
+                                  videoLandscape && lyricsList.first != ''
+                                      ? _panelLyrics()
+                                      : Column(children: lyricsTexts),
+                                ],
+                              ),
                             ),
                           ),
                         )

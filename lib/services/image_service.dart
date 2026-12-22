@@ -44,6 +44,15 @@ class ImageService {
     return downloadUrl;
   }
 
+  // 首頁廣告圖片（只有管理員能寫入 announcements/）；選圖時已縮小過
+  static Future<String> uploadAnnouncementImage(XFile file) async {
+    final ref = FirebaseStorage.instance
+        .ref('announcements/imgs/${DateTime.now().millisecondsSinceEpoch}');
+    await ref.putData(await file.readAsBytes(),
+        SettableMetadata(contentType: file.mimeType ?? 'image/jpeg'));
+    return ref.getDownloadURL();
+  }
+
   static Future<String> saveData({required Uint8List file}) async {
     String resp = 'img: Some error occured';
     try {

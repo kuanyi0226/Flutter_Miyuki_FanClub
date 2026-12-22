@@ -447,6 +447,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get video_unavailable => 'この公演の映像はありません';
 
   @override
+  String get video_load_failed => '動画を読み込めませんでした。タップして再試行';
+
+  @override
+  String get view_details => '詳しく見る';
+
+  @override
   String get releases => 'リリース';
 
   @override

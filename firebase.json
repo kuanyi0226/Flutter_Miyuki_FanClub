@@ -12,7 +12,8 @@
                 {"source":"/@(login|songs|chat|yuki-world){,/**}","headers":[{"key":"X-Robots-Tag","value":"noindex"}]},
                 {"source":"**/*.html","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.js","headers":[{"key":"Cache-Control","value":"no-cache"}]},
-                {"source":"**/*.json","headers":[{"key":"Cache-Control","value":"no-cache"}]}
+                {"source":"**/*.json","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+                {"source":"**/*.otf","headers":[{"key":"Cache-Control","value":"no-cache"}]}
             ],
             "ignore":["firebase.json","**/.*","**/node_modules/**"],
             "rewrites":[{"source":"!/concerts{,/**}","destination":"/index.html"}]
@@ -29,7 +30,8 @@
                 {"source":"/@(login|songs|chat|yuki-world){,/**}","headers":[{"key":"X-Robots-Tag","value":"noindex"}]},
                 {"source":"**/*.html","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.js","headers":[{"key":"Cache-Control","value":"no-cache"}]},
-                {"source":"**/*.json","headers":[{"key":"Cache-Control","value":"no-cache"}]}
+                {"source":"**/*.json","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+                {"source":"**/*.otf","headers":[{"key":"Cache-Control","value":"no-cache"}]}
             ],
             "ignore":["firebase.json","**/.*","**/node_modules/**"],
             "rewrites":[{"source":"!/concerts{,/**}","destination":"/index.html"}]}],

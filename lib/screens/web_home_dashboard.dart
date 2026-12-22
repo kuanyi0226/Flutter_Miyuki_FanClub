@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 
 import '../class/Message.dart';
+import '../materials/InitData.dart';
+import '../services/firebase/message_service.dart';
 import '../widgets/ClubCachedImage.dart';
 import '../widgets/PromoCarouselWidget.dart';
+import 'admin_page.dart';
 
 class WebHomeDashboard extends StatelessWidget {
   const WebHomeDashboard({
@@ -39,6 +42,7 @@ class WebHomeDashboard extends StatelessWidget {
   final VoidCallback changeChannel;
   final VoidCallback sendMessage;
 
+  static const _wideHeight = 490.0;
   static const _background = Color(0xff11131c);
   static const _surface = Color(0xff1c202c);
   static const _border = Color(0xff353949);
@@ -189,7 +193,10 @@ class WebHomeDashboard extends StatelessWidget {
                     },
                   ),
                   const SizedBox(height: 24),
-                  const PromoCarouselWidget(),
+                  // 寬螢幕填滿剩下的高度，底部與留言板切齊
+                  wide
+                      ? const Expanded(child: PromoCarouselWidget())
+                      : const PromoCarouselWidget(),
                 ],
               );
               final board = _buildBoard(context, strings);
@@ -205,26 +212,52 @@ class WebHomeDashboard extends StatelessWidget {
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 1200),
                     child: wide
-                        ? Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                flex: 3,
-                                child: RepaintBoundary(child: primary),
-                              ),
-                              const SizedBox(width: 24),
-                              Expanded(
-                                flex: 2,
-                                child: RepaintBoundary(child: board),
-                              ),
-                            ],
+                        // 高度由留言板內容決定（至少 _wideHeight），左欄與留言板外框一起填滿
+                        ? ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              minHeight: _wideHeight,
+                            ),
+                            child: Stack(
+                              children: [
+                                Positioned.fill(
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      Expanded(
+                                        flex: 3,
+                                        child: RepaintBoundary(child: primary),
+                                      ),
+                                      const SizedBox(width: 24),
+                                      Expanded(
+                                        flex: 2,
+                                        child: _panel(
+                                          child: const SizedBox.expand(),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const Spacer(flex: 3),
+                                    const SizedBox(width: 24),
+                                    Expanded(
+                                      flex: 2,
+                                      child: RepaintBoundary(child: board),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
                           )
                         : Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               RepaintBoundary(child: primary),
                               const SizedBox(height: 24),
-                              RepaintBoundary(child: board),
+                              RepaintBoundary(child: _panel(child: board)),
                             ],
                           ),
                   ),
@@ -238,7 +271,8 @@ class WebHomeDashboard extends StatelessWidget {
   }
 
   Widget _buildBoard(BuildContext context, AppLocalizations strings) {
-    return _panel(
+    return Material(
+      type: MaterialType.transparency,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -315,7 +349,7 @@ class WebHomeDashboard extends StatelessWidget {
                   children: [
                     for (final message in entries) ...[
                       const Divider(color: _border, height: 1),
-                      _messageRow(message),
+                      _messageRow(context, message),
                     ],
                   ],
                 );
@@ -327,7 +361,7 @@ class WebHomeDashboard extends StatelessWidget {
     );
   }
 
-  Widget _messageRow(Message message) {
+  Widget _messageRow(BuildContext context, Message message) {
     final name = message.userName?.trim() ?? '';
     final photo = message.senderImgUrl?.trim() ?? '';
     final time = message.sentTime;
@@ -399,6 +433,13 @@ class WebHomeDashboard extends StatelessWidget {
               ],
             ),
           ),
+          if (InitData.miyukiUser.isAdmin && message.text.isNotEmpty)
+            IconButton(
+              onPressed: () => confirmAdminDelete(context, message.text,
+                  () => MessageService().clearMessage(message.id)),
+              icon: const Icon(Icons.delete_outline, size: 18, color: _muted),
+              visualDensity: VisualDensity.compact,
+            ),
         ],
       ),
     );

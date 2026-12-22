@@ -141,6 +141,8 @@
   "concert_song_not_found": "曲が見つかりません",
   "video_choose_live": "「ライブ」の映像アイコンをタップすると再生できます",
   "video_unavailable": "この公演の映像はありません",
+  "video_load_failed": "動画を読み込めませんでした。タップして再試行",
+  "view_details": "詳しく見る",
   "releases": "リリース",
   "release_empty": "収録が確認できた作品はありません",
   "release_load_error": "読み込めませんでした。再試行",

@@ -61,6 +61,11 @@ class InitDataService {
     );
     member.uid = user.uid;
     member.imgUrl = user.photoURL;
+    try {
+      member.isAdmin = (await user.getIdTokenResult()).claims?['admin'] == true;
+    } catch (_) {
+      // 讀不到權限就當一般會員，不影響登入
+    }
     return member;
   }
 

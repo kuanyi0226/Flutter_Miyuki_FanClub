@@ -446,6 +446,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get video_unavailable => '這場演出沒有影片';
 
   @override
+  String get video_load_failed => '影片載入失敗，點一下重試';
+
+  @override
+  String get view_details => '查看更多';
+
+  @override
   String get releases => '發行';
 
   @override

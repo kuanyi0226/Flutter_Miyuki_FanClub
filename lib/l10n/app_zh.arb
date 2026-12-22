@@ -141,6 +141,8 @@
   "concert_song_not_found": "找不到歌曲",
   "video_choose_live": "在「現場」點選影片圖示即可播放",
   "video_unavailable": "這場演出沒有影片",
+  "video_load_failed": "影片載入失敗，點一下重試",
+  "view_details": "查看更多",
   "releases": "發行",
   "release_empty": "目前沒有已確認的收錄資料",
   "release_load_error": "載入失敗，重試",
