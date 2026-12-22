@@ -29,6 +29,7 @@ class _PromoCarouselWidgetState extends State<PromoCarouselWidget> {
   );
   final _pageController = PageController(initialPage: _initialPage);
   final _page = ValueNotifier(_initialPage);
+  final _backdrops = <String>{};
   Timer? _timer;
   int _count = 0;
   bool _visible = true;
@@ -219,32 +220,51 @@ class _PromoCarouselWidgetState extends State<PromoCarouselWidget> {
     );
   }
 
-  // 極小縮圖放大就是柔和的色彩底，不必即時運算模糊；換頁時淡入淡出
+  // 極小縮圖放大就是柔和的色彩底，不必即時運算模糊；換頁時淡入淡出。
+  // 前後張先載入，載過的都留著（一張不到 1KB），淡入時圖片一定已備好
   Widget _backdrop(List<Announcement> ads) => RepaintBoundary(
         child: ValueListenableBuilder<int>(
           valueListenable: _page,
           builder: (context, page, _) {
-            final url = ads[page % ads.length].imageUrl;
-            return AnimatedSwitcher(
-              duration: const Duration(milliseconds: 500),
-              layoutBuilder: (child, previous) => Stack(
-                fit: StackFit.expand,
-                children: [...previous, if (child != null) child],
-              ),
-              child: url.isEmpty
-                  ? const SizedBox.expand()
-                  : Image(
-                      key: ValueKey(url),
-                      image: BoundedNetworkImage(url, 12),
-                      fit: BoxFit.cover,
-                      color: const Color(0xb8141620),
-                      colorBlendMode: BlendMode.srcATop,
-                      filterQuality: FilterQuality.high,
-                      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            final current = page % ads.length;
+            for (final i in [page - 1, page, page + 1]) {
+              _backdrops.add(ads[i % ads.length].imageUrl);
+            }
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                for (var i = 0; i < ads.length; i++)
+                  if (ads[i].imageUrl.isNotEmpty &&
+                      _backdrops.contains(ads[i].imageUrl))
+                    _fade(
+                      key: ValueKey(i),
+                      visible: i == current,
+                      child: Image(
+                        image: BoundedNetworkImage(ads[i].imageUrl, 12),
+                        fit: BoxFit.cover,
+                        color: const Color(0xb8141620),
+                        colorBlendMode: BlendMode.srcATop,
+                        filterQuality: FilterQuality.high,
+                        // 還沒載好就被跳到時，載好後淡入而不是突然出現
+                        frameBuilder: (_, child, frame, synchronous) =>
+                            synchronous
+                                ? child
+                                : _fade(visible: frame != null, child: child),
+                        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                      ),
                     ),
+              ],
             );
           },
         ),
+      );
+
+  Widget _fade({Key? key, required bool visible, required Widget child}) =>
+      AnimatedOpacity(
+        key: key,
+        opacity: visible ? 1 : 0,
+        duration: const Duration(milliseconds: 500),
+        child: child,
       );
 
   // 圖片依原本比例縮放；不加陰影，帶透明邊的圖才不會多出一塊暗色方框

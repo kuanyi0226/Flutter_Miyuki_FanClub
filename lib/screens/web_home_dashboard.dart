@@ -10,6 +10,7 @@ import '../widgets/ClubCachedImage.dart';
 import '../widgets/PromoCarouselWidget.dart';
 import '../widgets/site_footer.dart';
 import 'admin_page.dart';
+import 'home_drawer_page.dart';
 
 class WebHomeDashboard extends StatelessWidget {
   const WebHomeDashboard({
@@ -200,6 +201,7 @@ class WebHomeDashboard extends StatelessWidget {
                   wide
                       ? const Expanded(child: PromoCarouselWidget())
                       : const PromoCarouselWidget(),
+                  HomeDrawerPage.preload(),
                 ],
               );
               final board = _buildBoard(context, strings);

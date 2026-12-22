@@ -14,8 +14,11 @@ Future<void> main() async {
   if (kIsWeb) {
     usePathUrlStrategy();
     final imageCache = PaintingBinding.instance.imageCache;
-    imageCache.maximumSize = 48;
-    imageCache.maximumSizeBytes = 8 * 1024 * 1024;
+    // 手機瀏覽器記憶體少，維持小快取；電腦版放得下整頁海報，來回捲動才不必重新下載解碼
+    final mobile = defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.android;
+    imageCache.maximumSize = mobile ? 48 : 200;
+    imageCache.maximumSizeBytes = (mobile ? 8 : 64) * 1024 * 1024;
   }
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);

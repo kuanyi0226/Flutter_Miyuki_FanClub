@@ -32,6 +32,7 @@ class _YakaiSonglistPageState extends State<YakaiSonglistPage> {
     // get the certain yakai song list
     songlist = MyDecoder.getYakaiSongList(yakai: yakai_year);
     yakaiName = MyDecoder.yearToConcertName(yakai_year);
+    StringService.warmWebFonts([yakaiName, ...songlist]);
   }
 
   @override

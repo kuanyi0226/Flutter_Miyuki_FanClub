@@ -26,9 +26,25 @@ import 'yakai/yakai_page.dart';
 import '../materials/MyText.dart';
 import '../materials/colors.dart';
 
+const _cover = AssetImage('assets/images/login_icon_cover.jpg');
+
+Widget _avatar() => InitData.miyukiUser.imgUrl != null
+    ? ClubCachedAvatar(url: InitData.miyukiUser.imgUrl, radius: 64)
+    : const CircleAvatar(
+        radius: 64, backgroundImage: AssetImage('assets/images/logo.png'));
+
 class HomeDrawerPage extends StatefulWidget {
   GlobalKey<ScaffoldState> scaffoldKey;
   HomeDrawerPage({super.key, required this.scaffoldKey});
+
+  /// 放在首頁、不會顯示：先載好選單頂部的圖片並留著，打開選單時才不會突然跳出來。
+  /// 72 是 UserAccountsDrawerHeader 的頭像大小，尺寸相同才會共用同一張圖
+  static Widget preload() => Offstage(
+        child: SizedBox.square(
+          dimension: 72,
+          child: Stack(children: [const Image(image: _cover), _avatar()]),
+        ),
+      );
 
   @override
   State<HomeDrawerPage> createState() => _HomeDrawerPageState(
@@ -113,16 +129,9 @@ class _HomeDrawerPageState extends State<HomeDrawerPage> {
             decoration: BoxDecoration(
                 color: theme_dark_grey,
                 image: DecorationImage(
-                    image: AssetImage('assets/images/login_icon_cover.jpg'),
+                    image: _cover,
                     fit: BoxFit.fill)),
-            currentAccountPicture: (InitData.miyukiUser.imgUrl != null)
-                ? ClubCachedAvatar(
-                    url: InitData.miyukiUser.imgUrl,
-                    radius: 64,
-                  )
-                : CircleAvatar(
-                    radius: 64,
-                    backgroundImage: AssetImage('assets/images/logo.png')),
+            currentAccountPicture: _avatar(),
             accountName: Text(InitData.miyukiUser.name!,
                 style: TextStyle(
                   fontSize: 18,
