@@ -7,16 +7,16 @@
             "trailingSlash":false,
             "headers":[
                 {"source":"/","headers":[{"key":"Cache-Control","value":"no-cache"}]},
-                {"source":"/concerts{,/**}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+                {"source":"/@(concerts|songs|releases|zh|en|app|login|chat|yuki-world){,/**}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"/@(sitemap.xml|robots.txt)","headers":[{"key":"Cache-Control","value":"no-cache"}]},
-                {"source":"/@(login|songs|chat|yuki-world){,/**}","headers":[{"key":"X-Robots-Tag","value":"noindex"}]},
+                {"source":"/@(login|chat|yuki-world|app){,/**}","headers":[{"key":"X-Robots-Tag","value":"noindex"}]},
                 {"source":"**/*.html","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.js","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.json","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.otf","headers":[{"key":"Cache-Control","value":"no-cache"}]}
             ],
             "ignore":["firebase.json","**/.*","**/node_modules/**"],
-            "rewrites":[{"source":"!/concerts{,/**}","destination":"/index.html"}]
+            "rewrites":[{"source":"!/concerts{,/**}","destination":"/app.html"}]
         },  
         {
             "target":"app",
@@ -25,16 +25,16 @@
             "trailingSlash":false,
             "headers":[
                 {"source":"/","headers":[{"key":"Cache-Control","value":"no-cache"}]},
-                {"source":"/concerts{,/**}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+                {"source":"/@(concerts|songs|releases|zh|en|app|login|chat|yuki-world){,/**}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"/@(sitemap.xml|robots.txt)","headers":[{"key":"Cache-Control","value":"no-cache"}]},
-                {"source":"/@(login|songs|chat|yuki-world){,/**}","headers":[{"key":"X-Robots-Tag","value":"noindex"}]},
+                {"source":"/@(login|chat|yuki-world|app){,/**}","headers":[{"key":"X-Robots-Tag","value":"noindex"}]},
                 {"source":"**/*.html","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.js","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.json","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.otf","headers":[{"key":"Cache-Control","value":"no-cache"}]}
             ],
             "ignore":["firebase.json","**/.*","**/node_modules/**"],
-            "rewrites":[{"source":"!/concerts{,/**}","destination":"/index.html"}]}],
+            "rewrites":[{"source":"!/concerts{,/**}","destination":"/app.html"}]}],
     "flutter":
     {
         "platforms":

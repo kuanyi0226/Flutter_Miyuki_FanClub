@@ -14,14 +14,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Yuki Club">
-  <!-- APP_LINKS_START -->
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 
   <link rel="manifest" href="manifest.json">
-  <!-- APP_LINKS_END -->
   <!-- APP_TITLE_START --><title>雪クラブ Yuki Club</title><!-- APP_TITLE_END -->
-  <!-- PUBLIC_CONCERT_HEAD -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 
   <script>
@@ -119,7 +116,6 @@
   </style>
 </head>
 <body>
-  <!-- PUBLIC_CONCERT_BODY -->
   <div id="flutter-app"></div>
   <div id="home-snow" aria-hidden="true" hidden></div>
   <script src="home-snow.js?v=20261202"></script>
@@ -195,8 +191,7 @@
       const navigation = performance.getEntriesByType('navigation')[0];
       if (history.state !== null ||
           (navigation && navigation.type !== 'navigate') ||
-          (document.documentElement.hasAttribute('data-public-concert') &&
-            document.referrer && new URL(document.referrer).origin === location.origin) ||
+          (document.referrer && new URL(document.referrer).origin === location.origin) ||
           home.origin !== location.origin ||
           location.pathname === home.pathname ||
           !location.pathname.startsWith(home.pathname)) return;
@@ -210,15 +205,12 @@
     })();
   </script>
   <script>
-    window.setYukiPublicConcert = (path, status) => {
-      const links = document.getElementById('member-app-links');
-      if (!links) return;
-      const activeLinks = document.head.querySelectorAll('[data-member-app-link]');
-      if (status === 'ready' && activeLinks.length === 0) {
-        document.head.append(links.content.cloneNode(true));
-      } else if (status !== 'ready') {
-        activeLinks.forEach(link => link.remove());
-      }
+    // 記住這台裝置是否已登入：公開頁（tool/public_page.html）據此決定直接進 App 或顯示文字頁。
+    window.setYukiPublicConcert = (_, status) => {
+      try {
+        if (status === 'ready') localStorage.setItem('yukiMember', '1');
+        else if (status === 'signedOut') localStorage.removeItem('yukiMember');
+      } catch (_) {}
     };
   </script>
   <script src="flutter_bootstrap.js" async></script>

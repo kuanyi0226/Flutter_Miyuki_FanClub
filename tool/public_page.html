@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{lang}">
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta id="public-viewport" name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title}</title>
+  <meta name="description" content="{description}">
+  <link rel="canonical" href="{canonical}">
+  {alternates}
+  <meta name="google-site-verification" content="18ZT-V3OnLMKzDthlUpxw4yrRQ623n8jzgfPrTI0PSA">
+  <meta name="theme-color" content="#10121a">
+  <meta property="og:site_name" content="雪クラブ Yuki Club">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{description}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{origin}/public-hero.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/icons/Icon-192.png">
+  <style>html {{ background: #10121a; }} html.yuki-app #public-page {{ display: none; }}</style>
+  <link id="public-css" rel="stylesheet" href="/public-page.css">
+  <script type="application/ld+json">{json_ld}</script>
+  {head_script}
+</head>
+<body>
+<div id="public-page">
+  <header class="site-header">
+    <a class="brand" href="{home}">YUKI CLUB</a>
+    <nav aria-label="{nav_label}">
+      <a href="/concerts">{nav_concerts}</a>
+      <a href="/songs">{nav_songs}</a>
+      <a href="/releases">{nav_releases}</a>
+    </nav>
+    <a class="button small" href="{login}" rel="nofollow">{login_label}</a>
+  </header>
+  <main>
+{content}
+  </main>
+  <footer>
+    <div>
+      <p><strong>YUKI CLUB</strong> Since 2023</p>
+      <p>{footer_unofficial}</p>
+      <p><a href="mailto:miyukisamafansclub@gmail.com">miyukisamafansclub@gmail.com</a></p>
+    </div>
+    <div>
+      <p>{footer_rights}<br>Copyright © Yamaha Music Entertainment Holdings, Inc. All rights reserved.</p>
+      <p>{footer_site} © 2023–{year} Yuki Club</p>
+      <p><a href="/" hreflang="ja">日本語</a>　<a href="/zh" hreflang="zh-Hant">中文</a>　<a href="/en" hreflang="en">English</a></p>
+    </div>
+  </footer>
+</div>
+{app}
+</body>
+</html>
