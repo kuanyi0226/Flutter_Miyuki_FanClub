@@ -12,6 +12,7 @@ class MiyukiUser {
   String? imgUrl;
   List? collections;
   int? checkInDays = 0;
+  String? language; // 介面語言 zh／ja／en，沒有就自動偵測
 
   MiyukiUser(
       {required this.name,
@@ -39,7 +40,7 @@ class MiyukiUser {
         coin: json['coin'],
         collections: json['collections'],
         checkInDays: json['checkInDays'],
-      );
+      )..language = json['language'] as String?;
   //create user(only create once)
   static Future createUser(
       {required String name, required String email}) async {
@@ -112,6 +113,15 @@ class MiyukiUser {
         .collection('miyukiusers')
         .doc(InitData.miyukiUser.email)
         .update({'name': name});
+  }
+
+  //Update language（null：改回自動偵測）
+  static Future<void> updateLanguage(String? language) async {
+    await FirebaseFirestore.instance
+        .collection('miyukiusers')
+        .doc(InitData.miyukiUser.email)
+        .update({'language': language ?? FieldValue.delete()});
+    InitData.miyukiUser.language = language;
   }
 
   //Update collections

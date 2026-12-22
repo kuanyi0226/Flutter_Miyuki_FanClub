@@ -36,6 +36,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get account => '帳戶';
 
   @override
+  String get language_setting => '語言 Language';
+
+  @override
+  String get language_auto => '自動偵測';
+
+  @override
   String get forgot_password => '忘記密碼';
 
   @override
@@ -447,6 +453,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get video_load_failed => '影片載入失敗，點一下重試';
+
+  @override
+  String get footer_unofficial =>
+      '本站是中島美雪的非官方粉絲團，不以營利為目的，與中島美雪本人、Yamaha Music Entertainment Holdings, Inc. 及相關公司沒有隸屬或合作關係。';
+
+  @override
+  String get footer_rights =>
+      '歌曲、歌詞、影像、照片等作品的著作權，屬於 Yamaha Music Entertainment Holdings, Inc. 及各權利人。';
+
+  @override
+  String get footer_site => '網站設計、功能與本站整理編寫的內容';
 
   @override
   String get view_details => '查看更多';

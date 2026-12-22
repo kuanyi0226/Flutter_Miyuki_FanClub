@@ -5,6 +5,7 @@ import json
 import os
 import re
 import subprocess
+from datetime import date
 from html import escape
 from pathlib import Path
 from urllib.parse import quote, urlencode
@@ -126,6 +127,7 @@ def render_page(shell, template, path, title, description, content, *, detail=Fa
             if detail else ""
         ),
         content=content,
+        year=date.today().year,
     )
     return (
         shell.replace("<html>", '<html lang="ja" data-public-concert>', 1)

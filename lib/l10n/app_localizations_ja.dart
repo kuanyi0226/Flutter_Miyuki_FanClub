@@ -36,6 +36,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get account => 'アカウント';
 
   @override
+  String get language_setting => '言語 Language';
+
+  @override
+  String get language_auto => '自動';
+
+  @override
   String get forgot_password => 'パスワードを忘れた場合';
 
   @override
@@ -448,6 +454,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get video_load_failed => '動画を読み込めませんでした。タップして再試行';
+
+  @override
+  String get footer_unofficial =>
+      '当サイトは中島みゆきさんの非公式ファンサイトです。営利を目的とせず、ご本人、株式会社ヤマハミュージックエンタテインメントホールディングスおよび関連会社とは一切関係ありません。';
+
+  @override
+  String get footer_rights =>
+      '楽曲・歌詞・映像・写真等の著作権は、株式会社ヤマハミュージックエンタテインメントホールディングスおよび各権利者に帰属します。';
+
+  @override
+  String get footer_site => 'サイトのデザイン・機能・当サイトが編集した内容';
 
   @override
   String get view_details => '詳しく見る';

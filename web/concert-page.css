@@ -48,6 +48,7 @@ body { position: static; }
 
 #public-concert-login:hover,
 #public-concert-login:focus-visible { background: #362b3d; }
+#public-concert footer { margin-top: 3rem; border-top: 1px solid #413847; color: #a89db0; font-size: .8rem; }
 .concert-intro { white-space: pre-line; }
 .concert-list li { margin: .4rem 0; }
 .concert-part { font-weight: bold; margin-top: .5rem; }

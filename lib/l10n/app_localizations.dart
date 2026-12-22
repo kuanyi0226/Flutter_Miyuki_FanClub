@@ -154,6 +154,18 @@ abstract class AppLocalizations {
   /// **'Account'**
   String get account;
 
+  /// No description provided for @language_setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language_setting;
+
+  /// No description provided for @language_auto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get language_auto;
+
   /// No description provided for @forgot_password.
   ///
   /// In en, this message translates to:
@@ -957,6 +969,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load the video. Tap to retry.'**
   String get video_load_failed;
+
+  /// No description provided for @footer_unofficial.
+  ///
+  /// In en, this message translates to:
+  /// **'An unofficial, non-profit fan site for Miyuki Nakajima. Not affiliated with or endorsed by Miyuki Nakajima, Yamaha Music Entertainment Holdings, Inc., or related companies.'**
+  String get footer_unofficial;
+
+  /// No description provided for @footer_rights.
+  ///
+  /// In en, this message translates to:
+  /// **'Songs, lyrics, videos and photos belong to Yamaha Music Entertainment Holdings, Inc. and their respective owners.'**
+  String get footer_rights;
+
+  /// No description provided for @footer_site.
+  ///
+  /// In en, this message translates to:
+  /// **'Site design, features and original compiled content'**
+  String get footer_site;
 
   /// No description provided for @view_details.
   ///

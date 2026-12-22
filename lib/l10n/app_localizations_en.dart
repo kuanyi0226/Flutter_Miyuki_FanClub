@@ -36,6 +36,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get account => 'Account';
 
   @override
+  String get language_setting => 'Language';
+
+  @override
+  String get language_auto => 'Automatic';
+
+  @override
   String get forgot_password => 'Forgot Password';
 
   @override
@@ -475,6 +481,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get video_load_failed => 'Couldn\'t load the video. Tap to retry.';
+
+  @override
+  String get footer_unofficial =>
+      'An unofficial, non-profit fan site for Miyuki Nakajima. Not affiliated with or endorsed by Miyuki Nakajima, Yamaha Music Entertainment Holdings, Inc., or related companies.';
+
+  @override
+  String get footer_rights =>
+      'Songs, lyrics, videos and photos belong to Yamaha Music Entertainment Holdings, Inc. and their respective owners.';
+
+  @override
+  String get footer_site =>
+      'Site design, features and original compiled content';
 
   @override
   String get view_details => 'Learn more';

@@ -1,6 +1,8 @@
 import 'dart:ui' as ui;
 import 'package:translator/translator.dart';
 
+import '../l10n/l10n.dart';
+
 class TranslateService {
   static final GoogleTranslator _translator = GoogleTranslator();
 
@@ -35,6 +37,10 @@ class TranslateService {
   /// Helper method to fetch the current device locale
   static String _getDeviceLanguageCode() {
     try {
+      // 使用者在設定頁選了語言就以它為準（本站中文是繁體）
+      final selected = L10n.selected.value?.languageCode;
+      if (selected != null) return selected == 'zh' ? 'zh-tw' : selected;
+
       // Fetch the platform locale
       final ui.Locale platformLocale = ui.PlatformDispatcher.instance.locale;
 

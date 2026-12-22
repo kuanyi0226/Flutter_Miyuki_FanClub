@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../class/MiyukiUser.dart';
+import '../l10n/l10n.dart';
 import '../materials/InitData.dart';
 import 'firebase/remote_config_service.dart';
 import 'string_service.dart';
@@ -49,6 +50,7 @@ class InitDataService {
     InitData.miyukiUser = InitData.emptyMiyukiUser();
     InitData.curr_garment = InitData.defaultGarment;
     InitData.checkinDate = '';
+    L10n.select(null);
   }
 
   static Future<MiyukiUser> _loadMiyukiUser(
@@ -71,6 +73,7 @@ class InitDataService {
 
   static void _applyMiyukiUser(MiyukiUser member) {
     InitData.miyukiUser = member;
+    L10n.select(member.language);
     for (final collection in member.collections ?? const []) {
       if (collection is String &&
           collection.startsWith('[garment]') &&

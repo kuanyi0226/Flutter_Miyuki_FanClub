@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:project5_miyuki/widgets/ClubCachedImage.dart';
+import 'package:project5_miyuki/widgets/site_footer.dart';
 import 'package:project5_miyuki/widgets/web_page_shell.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -67,6 +68,13 @@ class _ConcertPageState extends State<ConcertPage>
     });
   }
 
+  Widget _webScrollView({required Key key, required Widget sliver}) =>
+      CustomScrollView(
+        key: key,
+        controller: _scrollController,
+        slivers: [sliver, const SliverSiteFooter()],
+      );
+
   @override
   Widget build(BuildContext context) {
     //initConcertList();
@@ -111,17 +119,18 @@ class _ConcertPageState extends State<ConcertPage>
                             .toList();
 
                         if (constraints.maxWidth < 600) {
-                          return ListView.separated(
+                          return _webScrollView(
                             key: ValueKey('concert-list-$_currentTab'),
-                            controller: _scrollController,
-                            itemCount: concerts.length,
-                            separatorBuilder: (_, __) =>
-                                const SizedBox(height: 10),
-                            itemBuilder: (context, index) =>
-                                _buildWebConcertListTile(
-                              concerts[index],
-                              context,
-                              widget.guestMode,
+                            sliver: SliverList.separated(
+                              itemCount: concerts.length,
+                              separatorBuilder: (_, __) =>
+                                  const SizedBox(height: 10),
+                              itemBuilder: (context, index) =>
+                                  _buildWebConcertListTile(
+                                concerts[index],
+                                context,
+                                widget.guestMode,
+                              ),
                             ),
                           );
                         }
@@ -131,19 +140,20 @@ class _ConcertPageState extends State<ConcertPage>
                             : constraints.maxWidth >= 760
                                 ? 3
                                 : 2;
-                        return GridView.builder(
+                        return _webScrollView(
                           key: ValueKey('concert-grid-$_currentTab'),
-                          controller: _scrollController,
-                          gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: columns,
-                            crossAxisSpacing: 16,
-                            mainAxisSpacing: 16,
-                            childAspectRatio: widget.guestMode ? 2.65 : 1.18,
+                          sliver: SliverGrid.builder(
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: columns,
+                              crossAxisSpacing: 16,
+                              mainAxisSpacing: 16,
+                              childAspectRatio: widget.guestMode ? 2.65 : 1.18,
+                            ),
+                            itemCount: concerts.length,
+                            itemBuilder: (context, index) => _buildWebConcertCard(
+                                concerts[index], context, widget.guestMode),
                           ),
-                          itemCount: concerts.length,
-                          itemBuilder: (context, index) => _buildWebConcertCard(
-                              concerts[index], context, widget.guestMode),
                         );
                       },
                     )

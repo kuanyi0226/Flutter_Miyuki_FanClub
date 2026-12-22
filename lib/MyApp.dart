@@ -85,34 +85,38 @@ class _MyAppState extends State<MyApp> {
     final theme = buildYukiDarkTheme();
     return ChangeNotifierProvider<WebSession>.value(
       value: _webSession,
-      child: MaterialApp.router(
-        routerConfig: _webRouterConfig,
-        debugShowCheckedModeBanner: false,
-        title: webPageTitle('雪クラブ Yuki Club'),
-        theme: theme,
-        darkTheme: theme,
-        themeMode: ThemeMode.dark,
-        scrollBehavior: const YukiScrollBehavior(),
-        // 網頁版把鍵盤高度補進 viewInsets，讓 Scaffold 自動把輸入欄推到鍵盤上方。
-        builder: (context, child) => ValueListenableBuilder<double>(
-          valueListenable: webKeyboardInset,
-          builder: (context, inset, _) {
-            final media = MediaQuery.of(context);
-            return MediaQuery(
-              data: media.copyWith(
-                gestureSettings: mobileWebGestureSettings(media.gestureSettings, defaultTargetPlatform),
-                viewInsets: media.viewInsets.copyWith(bottom: inset),
-              ),
-              child: child!,
-            );
-          },
+      child: ValueListenableBuilder<Locale?>(
+        valueListenable: L10n.selected,
+        builder: (context, locale, _) => MaterialApp.router(
+          locale: locale,
+          routerConfig: _webRouterConfig,
+          debugShowCheckedModeBanner: false,
+          title: webPageTitle('雪クラブ Yuki Club'),
+          theme: theme,
+          darkTheme: theme,
+          themeMode: ThemeMode.dark,
+          scrollBehavior: const YukiScrollBehavior(),
+          // 網頁版把鍵盤高度補進 viewInsets，讓 Scaffold 自動把輸入欄推到鍵盤上方。
+          builder: (context, child) => ValueListenableBuilder<double>(
+            valueListenable: webKeyboardInset,
+            builder: (context, inset, _) {
+              final media = MediaQuery.of(context);
+              return MediaQuery(
+                data: media.copyWith(
+                  gestureSettings: mobileWebGestureSettings(media.gestureSettings, defaultTargetPlatform),
+                  viewInsets: media.viewInsets.copyWith(bottom: inset),
+                ),
+                child: child!,
+              );
+            },
+          ),
+          supportedLocales: L10n.all,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
         ),
-        supportedLocales: L10n.all,
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
       ),
     );
   }

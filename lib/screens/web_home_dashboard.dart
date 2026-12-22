@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 
@@ -6,6 +8,7 @@ import '../materials/InitData.dart';
 import '../services/firebase/message_service.dart';
 import '../widgets/ClubCachedImage.dart';
 import '../widgets/PromoCarouselWidget.dart';
+import '../widgets/site_footer.dart';
 import 'admin_page.dart';
 
 class WebHomeDashboard extends StatelessWidget {
@@ -154,7 +157,7 @@ class WebHomeDashboard extends StatelessWidget {
                       final columns = linksConstraints.maxWidth >= 500 ? 4 : 2;
                       final buttonWidth =
                           (linksConstraints.maxWidth - 10 * (columns - 1)) /
-                          columns;
+                              columns;
                       return Wrap(
                         spacing: 10,
                         runSpacing: 10,
@@ -200,66 +203,78 @@ class WebHomeDashboard extends StatelessWidget {
                 ],
               );
               final board = _buildBoard(context, strings);
+              final verticalPadding = wide ? 28.0 : 18.0;
               return SingleChildScrollView(
                 physics: const ClampingScrollPhysics(),
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
-                padding: EdgeInsets.symmetric(
-                  horizontal: wide ? 32 : 16,
-                  vertical: wide ? 28 : 18,
+                padding: EdgeInsets.fromLTRB(
+                  wide ? 32 : 16,
+                  verticalPadding,
+                  wide ? 32 : 16,
+                  0,
                 ),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 1200),
-                    child: wide
-                        // 高度由留言板內容決定（至少 _wideHeight），左欄與留言板外框一起填滿
-                        ? ConstrainedBox(
-                            constraints: const BoxConstraints(
-                              minHeight: _wideHeight,
-                            ),
-                            child: Stack(
-                              children: [
-                                Positioned.fill(
-                                  child: Row(
+                    child: _withFooter(
+                      // 頁尾排在第一個畫面之外，不影響初始版面
+                      minHeight: math.max(
+                        0,
+                        constraints.maxHeight - verticalPadding,
+                      ),
+                      child: wide
+                          // 高度由留言板內容決定（至少 _wideHeight），左欄與留言板外框一起填滿
+                          ? ConstrainedBox(
+                              constraints: const BoxConstraints(
+                                minHeight: _wideHeight,
+                              ),
+                              child: Stack(
+                                children: [
+                                  Positioned.fill(
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        Expanded(
+                                          flex: 3,
+                                          child:
+                                              RepaintBoundary(child: primary),
+                                        ),
+                                        const SizedBox(width: 24),
+                                        Expanded(
+                                          flex: 2,
+                                          child: _panel(
+                                            child: const SizedBox.expand(),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Row(
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Expanded(
-                                        flex: 3,
-                                        child: RepaintBoundary(child: primary),
-                                      ),
+                                      const Spacer(flex: 3),
                                       const SizedBox(width: 24),
                                       Expanded(
                                         flex: 2,
-                                        child: _panel(
-                                          child: const SizedBox.expand(),
-                                        ),
+                                        child: RepaintBoundary(child: board),
                                       ),
                                     ],
                                   ),
-                                ),
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    const Spacer(flex: 3),
-                                    const SizedBox(width: 24),
-                                    Expanded(
-                                      flex: 2,
-                                      child: RepaintBoundary(child: board),
-                                    ),
-                                  ],
-                                ),
+                                ],
+                              ),
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                RepaintBoundary(child: primary),
+                                const SizedBox(height: 24),
+                                RepaintBoundary(child: _panel(child: board)),
                               ],
                             ),
-                          )
-                        : Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              RepaintBoundary(child: primary),
-                              const SizedBox(height: 24),
-                              RepaintBoundary(child: _panel(child: board)),
-                            ],
-                          ),
+                    ),
                   ),
                 ),
               );
@@ -269,6 +284,25 @@ class WebHomeDashboard extends StatelessWidget {
       ),
     );
   }
+
+  Widget _withFooter({required double minHeight, required Widget child}) =>
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(minHeight: minHeight),
+            child: Align(
+              alignment: Alignment.topCenter,
+              heightFactor: 1,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 32),
+                child: child,
+              ),
+            ),
+          ),
+          const RepaintBoundary(child: SiteFooter()),
+        ],
+      );
 
   Widget _buildBoard(BuildContext context, AppLocalizations strings) {
     return Material(

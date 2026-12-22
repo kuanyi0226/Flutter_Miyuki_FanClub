@@ -5,6 +5,9 @@ import 'package:project5_miyuki/screens/setting_system/about_app_page.dart';
 import 'package:project5_miyuki/screens/setting_system/copyright_page.dart';
 import 'package:project5_miyuki/screens/setting_system/privacy_policy_page.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
+import '../../class/MiyukiUser.dart';
+import '../../l10n/l10n.dart';
+import '../../materials/web_theme.dart';
 import '../../screens/auth_system/forgot_password_page.dart';
 import '../../services/ad_mob_service.dart';
 import '../../services/firebase/official_service.dart';
@@ -42,6 +45,44 @@ class _SettingsPageState extends State<SettingsPage> {
     setState(() {
       _bannerAdLoaded = true;
     });
+  }
+
+  String _languageName(String? code) => switch (code) {
+        'zh' => '中文',
+        'ja' => '日本語',
+        'en' => 'English',
+        _ => AppLocalizations.of(context)!.language_auto,
+      };
+
+  Future<void> _chooseLanguage() async {
+    final current = L10n.selected.value?.languageCode;
+    final choice = await showDialog<(String?,)>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text(AppLocalizations.of(context)!.language_setting),
+        children: [
+          for (final code in [null, 'zh', 'ja', 'en'])
+            ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+              selected: code == current,
+              title: Text(_languageName(code)),
+              trailing: code == current ? const Icon(Icons.check) : null,
+              onTap: () => Navigator.of(context).pop((code,)),
+            ),
+        ],
+      ),
+    );
+    if (choice == null || choice.$1 == current) return;
+    // 先切換畫面再存檔，存不進去就換回原本的語言
+    L10n.select(choice.$1);
+    try {
+      await MiyukiUser.updateLanguage(choice.$1);
+    } catch (_) {
+      L10n.select(current);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context)!.channel_error)));
+    }
   }
 
   @override
@@ -86,6 +127,25 @@ class _SettingsPageState extends State<SettingsPage> {
                       style: TextStyle(fontSize: 20),
                     ),
                     trailing: Icon(Icons.arrow_forward_ios),
+                  ),
+                ),
+                //Language
+                ListTile(
+                  onTap: _chooseLanguage,
+                  title: Text(
+                    AppLocalizations.of(context)!.language_setting,
+                    style: TextStyle(fontSize: 20),
+                  ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        _languageName(L10n.selected.value?.languageCode),
+                        style: TextStyle(fontSize: 15, color: yukiWebMuted),
+                      ),
+                      SizedBox(width: 10),
+                      Icon(Icons.arrow_forward_ios),
+                    ],
                   ),
                 ),
               ]),

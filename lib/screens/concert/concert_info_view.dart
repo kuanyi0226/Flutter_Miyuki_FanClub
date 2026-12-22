@@ -5,6 +5,7 @@ import 'package:project5_miyuki/l10n/app_localizations.dart';
 import '../../class/ConcertInfo.dart';
 import '../../materials/web_theme.dart';
 import '../../widgets/ClubCachedImage.dart';
+import '../../widgets/site_footer.dart';
 
 /// 單一演唱會資訊頁：頁首＋「曲目／公演日程／公演資訊」三個分頁。
 /// 所有內容來自 [ConcertInfo]（assets/concerts/{id}.json）。
@@ -54,39 +55,44 @@ class _ConcertInfoViewState extends State<ConcertInfoView> {
     final info = widget.info;
     return LayoutBuilder(builder: (context, constraints) {
       final compact = constraints.maxWidth < 640;
-      return ListView(
+      return CustomScrollView(
         controller: _scroll,
-        padding: EdgeInsets.fromLTRB(0, compact ? 4 : 8, 0, 48),
-        children: [
-          _Header(
-            info: info,
-            posterUrl: widget.posterUrl,
-            compact: compact,
-            showImages: widget.showImages,
-          ),
-          _PageTabs(
-            current: _page,
-            onChanged: (p) => setState(() => _page = p),
-          ),
-          const SizedBox(height: 16),
-          switch (_page) {
-            _Page.songs => _SetlistCard(
+        slivers: [
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(0, compact ? 4 : 8, 0, 16),
+            sliver: SliverList.list(children: [
+              _Header(
                 info: info,
-                tab: _setlistTab,
-                onTab: (t) => setState(() => _setlistTab = t),
-                onSongTap: widget.onSongTap,
-              ),
-            _Page.schedule => _ScheduleCard(
-                info: info,
-                compact: compact,
-                onSetlist: _openSetlist,
-              ),
-            _Page.info => _InfoSection(
-                info: info,
+                posterUrl: widget.posterUrl,
                 compact: compact,
                 showImages: widget.showImages,
               ),
-          },
+              _PageTabs(
+                current: _page,
+                onChanged: (p) => setState(() => _page = p),
+              ),
+              const SizedBox(height: 16),
+              switch (_page) {
+                _Page.songs => _SetlistCard(
+                    info: info,
+                    tab: _setlistTab,
+                    onTab: (t) => setState(() => _setlistTab = t),
+                    onSongTap: widget.onSongTap,
+                  ),
+                _Page.schedule => _ScheduleCard(
+                    info: info,
+                    compact: compact,
+                    onSetlist: _openSetlist,
+                  ),
+                _Page.info => _InfoSection(
+                    info: info,
+                    compact: compact,
+                    showImages: widget.showImages,
+                  ),
+              },
+            ]),
+          ),
+          const SliverSiteFooter(),
         ],
       );
     });
