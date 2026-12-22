@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class L10n {
   static final all = [
     const Locale('en'),
-    const Locale('zh'),
+    const Locale('zh', 'TW'), // 只寫 zh 的話，Flutter 內建的提示文字會變成簡體
     const Locale('ja')
   ];
 

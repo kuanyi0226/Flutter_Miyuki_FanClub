@@ -127,25 +127,6 @@ class ConcertInfo {
     return Concert(name: title, year: parts.first, year_index: parts.last);
   }
 
-  /// 頁面上會出現的所有文字（網頁版預先載入字型用）
-  Iterable<String> get texts sync* {
-    yield* [title, kana, duration, intro, production];
-    for (final s in setlists) {
-      yield s.label;
-      yield* s.items.expand((i) => [i.text, i.note]);
-    }
-    for (final s in shows) {
-      yield* [s.venue, s.area, s.org, s.note, ...s.fees];
-    }
-    for (final c in credits) {
-      yield c.group;
-      yield* c.rows.expand((r) => r);
-    }
-    for (final g in goods) {
-      yield* [g.name, g.spec, g.price];
-    }
-  }
-
   /// 預設 Setlist 的編號（1 起算）；沒標 default 就用第 1 份。
   int get defaultNo {
     final i = setlists.indexWhere((s) => s.isDefault);

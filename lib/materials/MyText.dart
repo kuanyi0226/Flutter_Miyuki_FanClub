@@ -1,8 +1,9 @@
-const CURR_VERSION = 'V1.8.0';
+const CURR_VERSION = 'V1.8.1';
 const APPNAME_EN = 'YUKI CLUB';
 const APPNAME_JP = '雪クラブ';
 
 const UPDATE_CONTENT = [
+  '--V1.8.1-- 2026/12/23\nnew: Smoother scrolling and page changes on the web; language setting saved to your account; new landscape layout on song pages (video, rating and comments on the left, lives, releases and lyrics on the right); new ad carousel; pages for concerts, yakai, songs and releases can be read without signing in; site footer; daily song goes through every song before repeating; more concert data (1978-1995);\nfix: Japanese and Chinese text briefly showing as boxes, slow touch response on phones, images flashing while scrolling, keyboard getting stuck after typing @ in the chat room, endless loading when a performance has no video',
   '--V1.8.0-- 2026/12/07\nnew: Release catalog on song pages with official and archived discography data, cover art, release details, track versions and credits;\nfix: track details expand from the row while song links open only from the title; Web startup Provider error',
   '--V1.7.0-- 2026/12/05\nnew: Redesigned concert pages (Songs / Schedule / About): all-songs overview merged from every setlist with notes on songs played only at some shows, schedule with venue, time and ticket details, musicians and merchandise; zh/ja/en. Yuki Bot answers from the new concert data and can search across all concerts. Download App guide (iOS), Yuki chat multi-language; fix: Yuki chat message order, searching status and keyboard behavior',
   '--V1.6.1-- 2026/12/04\nnew: Yuki World one-hand joystick & larger view in portrait, new lighting for 2006 stage (warm lights, twinkling stars, train lights); fix: other players flickering when turning, spotlight flicker, garbled CJK text, lower memory usage in Yuki World',

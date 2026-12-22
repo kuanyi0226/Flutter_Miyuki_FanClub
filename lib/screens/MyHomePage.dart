@@ -28,7 +28,7 @@ import './home_drawer_page.dart';
 import './web_home_dashboard.dart';
 import './web_home_layout.dart';
 import './web_home_viewport.dart'
-    if (dart.library.html) './web_home_viewport_web.dart';
+    if (dart.library.js_interop) './web_home_viewport_web.dart';
 
 import '../class/Message.dart';
 import '../navigation/web_paths.dart';

@@ -1,12 +1,13 @@
-import 'dart:js' as js;
 import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
 
 void setWebPublicConcert(String? path, String status) {
-  if (js.context.hasProperty('setYukiPublicConcert')) {
-    js.context.callMethod('setYukiPublicConcert', [path, status]);
+  if (globalContext.has('setYukiPublicConcert')) {
+    globalContext.callMethod(
+        'setYukiPublicConcert'.toJS, path?.toJS, status.toJS);
   }
 }
 
@@ -28,15 +29,15 @@ bool get isWebCrawler {
 }
 
 void setWebHomeViewport(bool active) {
-  if (js.context.hasProperty('setYukiHomeLayout')) {
-    js.context.callMethod('setYukiHomeLayout', [active]);
+  if (globalContext.has('setYukiHomeLayout')) {
+    globalContext.callMethod('setYukiHomeLayout'.toJS, active.toJS);
   }
 }
 
 /// 安裝 PWA：回傳 'prompted'（已跳出系統安裝視窗）、'installed'，
 /// 或需要顯示教學的裝置類型 'ios-safari'、'ios-chrome'、'android'、'desktop'。
-String requestWebInstall() => js.context.hasProperty('yukiInstall')
-    ? js.context.callMethod('yukiInstall') as String
+String requestWebInstall() => globalContext.has('yukiInstall')
+    ? globalContext.callMethod<JSString>('yukiInstall'.toJS).toDart
     : 'desktop';
 
 /// 網頁版鍵盤高度（邏輯像素）。Flutter 嵌在 #flutter-app 時引擎把鍵盤高度算成 0，
@@ -46,3 +47,12 @@ void listenWebKeyboardInset() {
   globalContext['yukiKeyboardInset'] =
       ((JSNumber inset) => webKeyboardInset.value = inset.toDartDouble).toJS;
 }
+
+/// 上傳檔案到 Storage。目前的 firebase_storage 在 WebAssembly 版用 putData 會失敗
+/// （不接受 Uint8List），所以先包成瀏覽器的 Blob。
+UploadTask uploadBytes(Reference ref, Uint8List bytes,
+        [SettableMetadata? metadata]) =>
+    ref.putBlob(
+        (globalContext['Blob'] as JSFunction)
+            .callAsConstructor<JSObject>([bytes.toJS].toJS),
+        metadata);

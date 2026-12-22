@@ -9,7 +9,7 @@ class AuthService {
   Future<UserCredential?> signInWithGoogle() async {
     final UserCredential credential;
     if (kIsWeb) {
-      // google_sign_in 5.x 的 Web 版依賴已停用的 gapi.auth2，改用 Firebase 彈出視窗。
+      // 網頁版用 Firebase 彈出視窗登入，不經過 google_sign_in。
       final provider = GoogleAuthProvider()
         ..setCustomParameters({'prompt': 'select_account'});
       try {

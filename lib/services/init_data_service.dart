@@ -4,7 +4,6 @@ import '../class/MiyukiUser.dart';
 import '../l10n/l10n.dart';
 import '../materials/InitData.dart';
 import 'firebase/remote_config_service.dart';
-import 'string_service.dart';
 
 class InitDataService {
   static Future<bool> checkInit() async {
@@ -12,7 +11,6 @@ class InitDataService {
     if (InitData.allSongs.isEmpty || InitData.allSongs == null) {
       print('init data for: all songs');
       InitData.allSongs = await RemoteConfigService().fetchAllSongs();
-      StringService.warmWebFonts(InitData.allSongs);
       needSetState = true;
     } else if (InitData.miyukiUser.email == 'No data') {
       print('init data for: MiyukiUser');

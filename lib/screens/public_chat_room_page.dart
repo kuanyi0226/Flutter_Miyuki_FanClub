@@ -490,7 +490,7 @@ class _PublicChatRoomPage extends State<PublicChatRoomPage>
                         return const Text('Something went wrong!');
                       } else if (snapshot.hasData) {
                         final messages = snapshot.data!;
-                        StringService.warmWebFonts(
+                        StringService.warmWebSymbols(
                             messages.expand((m) => [m.text, m.senderName]));
 
                         return NotificationListener<ScrollNotification>(

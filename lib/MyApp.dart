@@ -11,7 +11,7 @@ import './materials/web_theme.dart';
 import './navigation/web_router.dart';
 import './navigation/web_session.dart';
 import './screens/web_home_viewport.dart'
-    if (dart.library.html) './screens/web_home_viewport_web.dart';
+    if (dart.library.js_interop) './screens/web_home_viewport_web.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 

@@ -1,3 +1,4 @@
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
 
 void setWebPublicConcert(String? path, String status) {}
@@ -15,3 +16,8 @@ void listenWebKeyboardInset() {}
 
 /// 搜尋引擎爬蟲（只有網頁版有作用）。
 bool get isWebCrawler => false;
+
+/// 上傳檔案到 Storage（網頁版寫法不同）。
+UploadTask uploadBytes(Reference ref, Uint8List bytes,
+        [SettableMetadata? metadata]) =>
+    ref.putData(bytes, metadata);

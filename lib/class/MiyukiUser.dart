@@ -37,9 +37,9 @@ class MiyukiUser {
         name: json['name'],
         email: json['email'],
         vip: json['vip'],
-        coin: json['coin'],
+        coin: (json['coin'] as num?)?.toInt(),
         collections: json['collections'],
-        checkInDays: json['checkInDays'],
+        checkInDays: (json['checkInDays'] as num?)?.toInt(),
       )..language = json['language'] as String?;
   //create user(only create once)
   static Future createUser(

@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 
 import '../materials/colors.dart';
+import '../materials/web_theme.dart';
 import '../screens/web_home_viewport.dart'
-    if (dart.library.html) '../screens/web_home_viewport_web.dart';
+    if (dart.library.js_interop) '../screens/web_home_viewport_web.dart';
 
 /// 選單「Download App」：能直接安裝就跳出系統安裝視窗，否則顯示圖文教學。
 void installWebApp(BuildContext context) {
@@ -171,7 +172,10 @@ class _InstallGuide extends StatelessWidget {
           initialIndex: device == 'ios-chrome' ? 1 : 0,
           child: Column(children: [
             const TabBar(
-              labelStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              labelStyle: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  fontFamilyFallback: yukiWebFonts),
               tabs: [Tab(text: 'Safari'), Tab(text: 'Chrome')],
             ),
             Expanded(

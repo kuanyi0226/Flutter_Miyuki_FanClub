@@ -4,6 +4,7 @@ import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
 import 'package:project5_miyuki/materials/InitData.dart';
+import 'package:project5_miyuki/materials/web_theme.dart';
 import 'package:project5_miyuki/services/Yuki_Sekai/YukiSekai.dart';
 import 'package:project5_miyuki/services/Yuki_Sekai/yuki_sekai_service.dart';
 import 'package:project5_miyuki/widgets/Yuki_Sekai/components/collision_block.dart';
@@ -53,13 +54,12 @@ class OtherPlayer extends SpriteAnimationGroupComponent
     //init animation
     _loadAllAnimations();
     //init name tag（置中於角色上方；轉身時用 scale 抵銷鏡像）
-    nameTag = TextComponent(text: name)
-      ..textRenderer = _nameStyle()
+    nameTag = TextComponent(text: name, textRenderer: _nameStyle())
       ..anchor = Anchor.topCenter
       ..position = Vector2(size.x / 2, -16.0)
       ..priority = 300;
     add(nameTag);
-    // 網頁版中日文字型是用到才下載，下載完成前名字會變成方塊；
+    // 名字裡的罕見字與表情符號是用到才下載，下載完成前會變成方塊；
     // 字型載入後重新排版名字
     PaintingBinding.instance.systemFonts.addListener(_refreshNameTag);
     add(RectangleHitbox(
@@ -69,8 +69,11 @@ class OtherPlayer extends SpriteAnimationGroupComponent
     return super.onLoad();
   }
 
-  static TextPaint _nameStyle() =>
-      TextPaint(style: const TextStyle(fontSize: 13, color: Colors.white));
+  static TextPaint _nameStyle() => TextPaint(
+      style: const TextStyle(
+          fontSize: 13,
+          color: Colors.white,
+          fontFamilyFallback: yukiWebFonts));
 
   void _refreshNameTag() => nameTag.textRenderer = _nameStyle();
 

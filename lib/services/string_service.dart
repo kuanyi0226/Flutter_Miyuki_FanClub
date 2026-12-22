@@ -2,23 +2,27 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 
+import '../materials/web_theme.dart';
+
 class StringService {
   static final Set<int> _warmedRunes = {};
 
-  /// 網頁版的中日文字型是 Flutter 遇到新字才臨時下載，捲動中下載會卡頓；
-  /// 資料一載入就先把會用到的字排版一次，讓字型提前下載好。
-  static void warmWebFonts(Iterable<String?> texts) {
+  /// 表情符號與特殊符號不在網頁版字型裡，Flutter 遇到才下載，下載完成前會變成方塊；
+  /// 資料一載入就先排版一次，讓它們提早下載。
+  static void warmWebSymbols(Iterable<String?> texts) {
     if (!kIsWeb) return;
     final chars = StringBuffer();
     for (final text in texts) {
       for (final rune in (text ?? '').runes) {
-        if (rune > 0x7F && _warmedRunes.add(rune)) chars.writeCharCode(rune);
+        final symbol = rune >= 0x1F000 || (rune >= 0x2600 && rune < 0x2E80);
+        if (symbol && _warmedRunes.add(rune)) chars.writeCharCode(rune);
       }
     }
     if (chars.isEmpty) return;
-    (ui.ParagraphBuilder(ui.ParagraphStyle())..addText(chars.toString()))
-        .build()
-        .layout(const ui.ParagraphConstraints(width: 4000));
+    final builder = ui.ParagraphBuilder(ui.ParagraphStyle())
+      ..pushStyle(ui.TextStyle(fontFamilyFallback: yukiWebFonts))
+      ..addText(chars.toString());
+    builder.build().layout(const ui.ParagraphConstraints(width: 4000));
   }
 
   /// Return original Firestore IDs from the song list already loaded at login.
@@ -90,7 +94,6 @@ class StringService {
       if (songString.contains(query)) {
         if (isLowercaseAZ(query)) {
           List<int> indices = findAllOccurrences(songString, query);
-          print('indices: ' + indices.toString() + songString);
           for (int index in indices) {
             //dont search the case like, query: is, song: this...
             if (index == 0 || !isLowercaseAZ(songString[index - 1])) {

@@ -580,19 +580,29 @@ def generate_concert_index():
     )
 
 
+def slim_releases():
+    # legacyArchive（舊網站原文封存）占檔案八成但 App 用不到，不放進網站，開歌曲頁才不會停頓。
+    asset = WEB / "assets/assets/releases.json"
+    releases = json.loads(asset.read_text(encoding="utf-8"))["releases"]
+    asset.write_text(
+        json.dumps({"releases": releases}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-pub", action="store_true", help="使用已安裝的 Flutter 依賴")
     args = parser.parse_args()
     generate_concert_index()
     command = [
-        "flutter", "build", "web", "--release",
+        "flutter", "build", "web", "--release", "--wasm",
         "--dart-define=PUBLIC_CONCERTS=true",
         f"--dart-define=YUKI_ASK_URL={os.environ.get('YUKI_ASK_URL', ASK_URL)}",
     ]
     if args.no_pub:
         command.append("--no-pub")
     subprocess.run(command, cwd=ROOT, check=True)
+    slim_releases()
     generate_pages()
 
 

@@ -17,8 +17,7 @@ import 'songlist_page.dart';
 import 'concert_guest_login.dart';
 import '../../navigation/web_paths.dart';
 import '../web_home_viewport.dart'
-    if (dart.library.html) '../web_home_viewport_web.dart';
-import '../../services/string_service.dart';
+    if (dart.library.js_interop) '../web_home_viewport_web.dart';
 
 class ConcertPage extends StatefulWidget {
   const ConcertPage({super.key, this.guestMode = false});
@@ -44,7 +43,6 @@ class _ConcertPageState extends State<ConcertPage>
     if (InitData.concertList.isEmpty || ConcertInfo.isPreview) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         InitData.concertList = await readConcerts();
-        StringService.warmWebFonts(InitData.concertList.map((c) => c.name));
         if (mounted) setState(() {});
       });
     }

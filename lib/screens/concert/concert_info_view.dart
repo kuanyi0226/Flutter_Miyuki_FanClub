@@ -1034,7 +1034,10 @@ class _InfoSection extends StatelessWidget {
     return _Card(
       title: title,
       child: Theme(
-        data: ThemeData.dark().copyWith(dividerColor: Colors.transparent),
+        data: ThemeData(
+          brightness: Brightness.dark,
+          fontFamilyFallback: yukiWebFonts,
+        ).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
           title: Text(l.concert_people(group.rows.length),
               style: const TextStyle(color: _Palette.muted, fontSize: 14)),

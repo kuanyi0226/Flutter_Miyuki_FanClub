@@ -6,7 +6,6 @@ import 'package:project5_miyuki/class/MyDecoder.dart';
 import 'package:project5_miyuki/materials/InitData.dart';
 import 'package:project5_miyuki/navigation/web_paths.dart';
 import 'package:project5_miyuki/screens/yakai/yakai_songlist_page.dart';
-import 'package:project5_miyuki/services/string_service.dart';
 import 'package:project5_miyuki/widgets/ClubCachedImage.dart';
 import 'package:project5_miyuki/widgets/web_page_shell.dart';
 
@@ -16,12 +15,6 @@ class YakaiPage extends StatefulWidget {
 }
 
 class _PageState extends State<YakaiPage> {
-  @override
-  void initState() {
-    super.initState();
-    StringService.warmWebFonts(InitData.YAKAIS.map(MyDecoder.yearToConcertName));
-  }
-
   @override
   Widget build(BuildContext context) => Scaffold(
       appBar: AppBar(

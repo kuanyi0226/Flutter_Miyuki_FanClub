@@ -87,7 +87,7 @@ class _HomeDrawerPageState extends State<HomeDrawerPage> {
   //sign out
   void _signOut() {
     FirebaseAuth.instance.signOut();
-    GoogleSignIn().signOut();
+    if (!kIsWeb) GoogleSignIn().signOut();
   }
 
   void _showCheckinDialog(bool checkinStatus) {

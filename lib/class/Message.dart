@@ -24,7 +24,7 @@ class Message {
       };
 
   static Message fromJson(Map<String, dynamic> json) => Message(
-        id: json['id'],
+        id: (json['id'] as num).toInt(),
         userName: json['userName'],
         text: json['text'],
         sentTime: (json['sentTime'] as Timestamp).toDate(),

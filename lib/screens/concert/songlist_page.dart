@@ -10,10 +10,9 @@ import '../../class/Concert.dart';
 import '../../class/ConcertInfo.dart';
 import '../../class/MyDecoder.dart';
 import '../../class/Song.dart';
-import '../../services/string_service.dart';
 import '../../navigation/web_paths.dart';
 import '../web_home_viewport.dart'
-    if (dart.library.html) '../web_home_viewport_web.dart';
+    if (dart.library.js_interop) '../web_home_viewport_web.dart';
 import '../../navigation/web_session.dart';
 import '../song_page.dart';
 import 'concert_info_view.dart';
@@ -56,11 +55,7 @@ class _PageState extends State<SonglistPage> {
       widget.concertId ??
       '${widget.concert!.year}_${widget.concert!.year_index}';
 
-  late final Future<ConcertInfo?> _info = ConcertInfo.load(_id).then((info) {
-    // 網頁版中日文字型是遇到新字才下載，先排版一次避免切分頁時缺字
-    if (info != null) StringService.warmWebFonts(info.texts);
-    return info;
-  });
+  late final Future<ConcertInfo?> _info = ConcertInfo.load(_id);
 
   String get _posterUrl =>
       'https://raw.githubusercontent.com//kuanyi0226/Yuki_DataBase/main/Image/${widget.concert_type}/$_id/poster.png';
