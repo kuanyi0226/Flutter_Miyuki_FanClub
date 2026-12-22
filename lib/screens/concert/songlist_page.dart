@@ -12,6 +12,8 @@ import '../../class/MyDecoder.dart';
 import '../../class/Song.dart';
 import '../../services/string_service.dart';
 import '../../navigation/web_paths.dart';
+import '../web_home_viewport.dart'
+    if (dart.library.html) '../web_home_viewport_web.dart';
 import '../../navigation/web_session.dart';
 import '../song_page.dart';
 import 'concert_info_view.dart';
@@ -41,7 +43,7 @@ class _PageState extends State<SonglistPage> {
   @override
   void initState() {
     super.initState();
-    if (kIsWeb) _webSemantics = SemanticsBinding.instance.ensureSemantics();
+    if (isWebCrawler) _webSemantics = SemanticsBinding.instance.ensureSemantics();
   }
 
   @override

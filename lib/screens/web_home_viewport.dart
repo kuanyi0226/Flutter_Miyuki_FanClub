@@ -12,3 +12,6 @@ String requestWebInstall() => '';
 /// 網頁版鍵盤高度（邏輯像素）；非 web 平台恆為 0。
 final webKeyboardInset = ValueNotifier<double>(0);
 void listenWebKeyboardInset() {}
+
+/// 搜尋引擎爬蟲（只有網頁版有作用）。
+bool get isWebCrawler => false;

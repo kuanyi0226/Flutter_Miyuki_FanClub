@@ -16,6 +16,17 @@ String webPageTitle(String fallback) {
   return (document?['title'] as JSString?)?.toDart ?? fallback;
 }
 
+/// 搜尋引擎爬蟲才需要把畫面文字輸出成 DOM（語意層）。一般訪客不可開啟：引擎會把每次觸控
+/// 扣住 200ms 才交給 Flutter（ClickDebouncer），且一旦開啟整個分頁都關不掉，滑動和按鈕全站都會卡。
+bool get isWebCrawler {
+  final navigator = globalContext['navigator'] as JSObject?;
+  final userAgent = (navigator?['userAgent'] as JSString?)?.toDart ?? '';
+  return RegExp(
+    r'Googlebot|Google-InspectionTool|GoogleOther|bingbot|Applebot|DuckDuckBot|YandexBot|Baiduspider|Slurp',
+    caseSensitive: false,
+  ).hasMatch(userAgent);
+}
+
 void setWebHomeViewport(bool active) {
   if (js.context.hasProperty('setYukiHomeLayout')) {
     js.context.callMethod('setYukiHomeLayout', [active]);

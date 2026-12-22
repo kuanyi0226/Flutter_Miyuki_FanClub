@@ -15,6 +15,8 @@ import '../../class/ConcertInfo.dart';
 import 'songlist_page.dart';
 import 'concert_guest_login.dart';
 import '../../navigation/web_paths.dart';
+import '../web_home_viewport.dart'
+    if (dart.library.html) '../web_home_viewport_web.dart';
 import '../../services/string_service.dart';
 
 class ConcertPage extends StatefulWidget {
@@ -36,7 +38,7 @@ class _ConcertPageState extends State<ConcertPage>
   @override
   void initState() {
     super.initState();
-    if (kIsWeb) _webSemantics = SemanticsBinding.instance.ensureSemantics();
+    if (isWebCrawler) _webSemantics = SemanticsBinding.instance.ensureSemantics();
     // 本機預覽模式每次進頁面都重讀，新增的 JSON 立即出現
     if (InitData.concertList.isEmpty || ConcertInfo.isPreview) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
