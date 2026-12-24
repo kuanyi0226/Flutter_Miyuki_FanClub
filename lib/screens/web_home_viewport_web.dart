@@ -6,8 +6,9 @@ import 'package:flutter/foundation.dart';
 
 void setWebPublicConcert(String? path, String status) {
   if (globalContext.has('setYukiPublicConcert')) {
-    globalContext.callMethod(
-        'setYukiPublicConcert'.toJS, path?.toJS, status.toJS);
+    // path 可能是 null；callMethod 會略過 null，使 status 被當成第一個參數。
+    globalContext.callMethodVarArgs(
+        'setYukiPublicConcert'.toJS, [path?.toJS, status.toJS]);
   }
 }
 

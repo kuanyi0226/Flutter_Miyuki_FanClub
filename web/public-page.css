@@ -105,6 +105,8 @@ table { width: 100%; border-collapse: collapse; font-size: .94rem; }
 th, td { padding: .55rem .9rem .55rem 0; border-bottom: 1px solid #292d3a; text-align: start; vertical-align: top; }
 th { color: #aeb4c5; font-weight: 500; white-space: nowrap; }
 .dated td:nth-child(3) { white-space: nowrap; }
+.stages td:first-child, .stages td:nth-child(3) { white-space: nowrap; }
+.stages td:nth-child(n+6) { min-width: 8.5rem; }
 time { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .member-note {
   display: flex;
@@ -141,7 +143,7 @@ time { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .columns, .rows.two, #public-page > footer { grid-template-columns: 1fr; }
   thead { display: none; }
   tr { display: grid; grid-template-columns: 6.4rem 1fr; padding: .6rem 0; border-bottom: 1px solid #292d3a; }
-  .numbered tr { grid-template-columns: 3.4rem 1fr; }
+  .numbered tr, .stages tr { grid-template-columns: 3.4rem 1fr; }
   td, .dated td:nth-child(3) { padding: 0; border: 0; white-space: normal; }
   td:empty { display: none; }
   td:nth-child(n+3) { grid-column: 2; color: #aeb4c5; font-size: .85rem; }

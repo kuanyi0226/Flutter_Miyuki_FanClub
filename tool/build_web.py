@@ -34,8 +34,8 @@ def section(heading, body):
 
 
 def song_name(song):
-    """songs.json 以底線代替空格；"You_don"t_know" 的引號是舊資料的撇號。"""
-    return song.replace("_", " ").replace('"', "'")
+    """songs.json 以底線代替空格。"""
+    return song.replace("_", " ")
 
 
 def song_path(song):
@@ -223,6 +223,18 @@ MOUNT_SCRIPT = """(() => {
     document.body.replaceChildren(body);
   };
   if (root.classList.contains('yuki-app')) return mountApp();
+  // 登入後按上一頁，瀏覽器會直接還原先前的公開頁，不會重新執行上面的判斷。
+  window.addEventListener('pageshow', (event) => {
+    try {
+      if (event.persisted && !root.classList.contains('yuki-app') && localStorage.getItem('yukiMember')) mountApp();
+    } catch (_) {}
+  });
+  // 產生網頁時不知道網址後面的參數（例如從哪場演唱會點進歌曲），登入連結要一起帶著才會回到同一頁。
+  if (location.search) {
+    for (const link of document.querySelectorAll('a[href^="/login?next="]')) {
+      link.href = '/login?next=' + encodeURIComponent(location.pathname + location.search);
+    }
+  }
   showList();
   window.addEventListener('hashchange', showList);
   // 沒有登入記號時，再看 Firebase Auth 存在瀏覽器裡的登入狀態；沒有資料庫就中止，不建立空的。
@@ -427,7 +439,7 @@ def write_yakais(site, yakais, songs):
 
 
 def track_song(track):
-    return (track.get("songId") or "").replace("You_don't_know", 'You_don"t_know')
+    return track.get("songId") or ""
 
 
 def write_releases(site, releases, songs):
@@ -459,9 +471,133 @@ def write_releases(site, releases, songs):
         )
 
 
-def write_songs(site, songs, included, performed, staged, concerts, yakais):
-    yakai_names = {yakai_id: name for yakai_id, name, _ in yakais}
-    titles = {cid: concert["title"] for cid, concert in concerts}
+INSTRUMENTAL = re.compile(r"inst|インスト", re.IGNORECASE)
+TIE_UP = re.compile(r".*(?:主題歌|エンディングテーマ|イメージソング|挿入歌)")
+
+
+def counted(number, unit):
+    return f"{number}{'つ' if number < 10 else ''}の{unit}"
+
+
+def work_name(title):
+    return title if "『" in title else f"『{title}』"
+
+
+def concert_name(title):
+    return f"『{title}』" if "「" in title else f"「{title}」"
+
+
+def tie_up_notes(entries):
+    """曲目備註中的主題歌等資料；同一部作品只留一種寫法。"""
+    found = {}
+    for _, track in entries:
+        if match := TIE_UP.match(track.get("note") or ""):
+            found.setdefault(re.sub(r"[-\s]", "", match[0]), match[0])
+    return [note for key, note in found.items() if not any(key != other and key in other for other in found)]
+
+
+def performance(entries, song):
+    """entries 為 [(歌, 段落, 備註)]；回傳 (第幾首, 段落, 備註, 前一首, 後一首)，優先取有唱的那次。"""
+    hits = [index for index, entry in enumerate(entries) if entry[0] == song]
+    index = next((hit for hit in hits if not INSTRUMENTAL.search(entries[hit][2])), hits[0])
+    # 比賽型演出的其他曲目是別的參賽者唱的，不當成前後曲。
+    contest = "地区代表" in entries[index][2]
+    before = next((name for name, _, _ in reversed(entries[:index]) if name != song), "")
+    after = next((name for name, _, _ in entries[index + 1:] if name != song), "")
+    return (index + 1, entries[index][1], entries[index][2], *(("", "") if contest else (before, after)))
+
+
+def concert_row(cid, concert, song, songs):
+    setlists = []
+    for number, setlist in enumerate(concert.get("setlists") or [], 1):
+        entries, part = [], ""
+        for item in setlist.get("items") or []:
+            if isinstance(item, dict) and "section" in item:
+                part = item["section"]
+            elif isinstance(item, str) or item.get("song"):
+                entries.append((item, part, "") if isinstance(item, str) else (item["song"], part, item.get("note") or ""))
+        if entries:
+            setlists.append((number, entries))
+    sung = [(number, entries) for number, entries in setlists if any(entry[0] == song for entry in entries)]
+    number, entries = sung[0]
+    order, part, note, before, after = performance(entries, song)
+    remarks = ["アンコール" if part.startswith("アンコール") else "", note, "一部の公演のみ" if len(sung) < len(setlists) and "一部" not in note else ""]
+    path = f"/concerts/{cid}"
+    return (
+        f"{cid[:4]}年", f'<a href="{path}">{escape(concert["title"])}</a>',
+        f'<a href="{path}#setlist-{number}">{order}曲目</a>（全{len(entries)}曲）',
+        song_link(before, songs), song_link(after, songs), escape("、".join(filter(None, remarks))),
+    )
+
+
+def yakai_entries(items):
+    entries, scene = [], ""
+    for kind, text, note, target in items:
+        if kind != "section":
+            entries.append((target, scene, note.strip("（）() ")))
+        elif text != "MC":
+            scene = text
+    return entries
+
+
+def yakai_row(yakai_id, name, items, song, songs):
+    entries = yakai_entries(items)
+    order, scene, note, before, after = performance(entries, song)
+    return (
+        f"{yakai_id[1:]}年", f'<a href="/yakais/{yakai_id}">{escape(name)}</a>',
+        f"{order}曲目（全{len(entries)}曲）", song_link(before, songs), song_link(after, songs),
+        escape(scene), escape(note),
+    )
+
+
+def song_release_rows(entries):
+    rows = {}
+    for item, track in entries:
+        _, arrangers, remarks = rows.setdefault(item["id"], (item, {}, {}))
+        arrangers[track.get("arranger") or ""] = remarks[track.get("note") or ""] = None
+    return [
+        (f'<time datetime="{item["date"]}">{item["date"]}</time>',
+         f'<a href="/releases/{item["id"]}">{escape(item["title"])}</a>'
+         + ("" if item["artist"] == "中島みゆき" else f' <small>{escape(item["artist"])}</small>'),
+         CATEGORIES.get(item["category"], ""), escape("、".join(filter(None, arrangers))),
+         escape("、".join(filter(None, remarks))))
+        for item, arrangers, remarks in rows.values()
+    ]
+
+
+def chip_section(heading, others, song, songs):
+    chips = "".join(
+        f"<li>{song_link(other, songs)}</li>"
+        for other in [other for other in dict.fromkeys(others) if other in songs and other != song][:24]
+    )
+    return section(escape(heading), f'<ul class="chips">{chips}</ul>') if chips else ""
+
+
+def same_scene(name, items, song, songs):
+    entries = yakai_entries(items)
+    scene = performance(entries, song)[1]
+    others = [target for target, part, _ in entries if part == scene]
+    return chip_section(f"{name} {scene}のほかの曲".replace(" の", "の"), others, song, songs)
+
+
+def same_release(entries, song, songs):
+    """最早收錄這首歌的中島みゆき專輯（沒有就取單曲等其他作品）裡的其他歌。"""
+    works = sorted(
+        (item for item, _ in entries if item["artist"] == "中島みゆき" and item["category"] != "video"),
+        key=lambda item: item["category"] != "album",
+    )
+    for item in works:
+        kind = CATEGORIES.get(item["category"], "作品")
+        heading = ("" if item["title"].startswith(kind) else kind) + work_name(item["title"]) + "のほかの曲"
+        if chips := chip_section(heading, map(track_song, item["tracks"]), song, songs):
+            return chips
+    return ""
+
+
+def write_songs(site, songs, included, performed, staged, concerts, yakais, released):
+    """released：每首歌在全部資料（含不公開條目）中最早的發售日。"""
+    concert_info = dict(concerts)
+    yakai_info = {yakai_id: (name, items) for yakai_id, name, items in yakais}
     for song in songs:
         path = song_path(song)
         name = song_name(song)
@@ -471,43 +607,55 @@ def write_songs(site, songs, included, performed, staged, concerts, yakais):
         credit = {
             key: next((track[key] for _, track in entries if track.get(key)), "") for key in ("lyricist", "composer")
         }
+        tie_ups = tie_up_notes(entries)
         facts = "".join(
-            f"<dt>{label}</dt><dd>{escape(credit[key])}</dd>"
-            for key, label in (("lyricist", "作詞"), ("composer", "作曲")) if credit[key]
+            f"<dt>{label}</dt><dd>{escape(value)}</dd>"
+            for label, value in (
+                ("作詞", credit["lyricist"]), ("作曲", credit["composer"]), ("タイアップ", "、".join(tie_ups)),
+            ) if value
         )
-        release_rows = list(dict.fromkeys(
-            (f'<time datetime="{item["date"]}">{item["date"]}</time>',
-             f'<a href="/releases/{item["id"]}">{escape(item["title"])}</a>',
-             CATEGORIES.get(item["category"], ""), escape(track.get("arranger") or ""))
-            for item, track in entries
-        ))
         works = list(dict.fromkeys(item["title"] for item, _ in entries))
         summary = "、".join(filter(None, (
-            f"『{works[0]}』" + (f"など{len(works)}作品に収録" if len(works) > 1 else "に収録") if works else "",
-            f"{len(shows)}のコンサートで演奏" if shows else "",
-            f"{len(stages)}の夜会で上演" if stages else "",
+            work_name(works[0]) + (f"など{len(works)}作品に収録" if len(works) > 1 else "に収録") if works else "",
+            f"{counted(len(shows), 'コンサート')}で演奏" if shows else "",
+            f"{counted(len(stages), '夜会')}で上演" if stages else "",
         )))
-        concert_rows = "".join(
-            f'<li><small>{cid[:4]}</small><a href="/concerts/{cid}">{escape(titles[cid])}</a></li>' for cid in shows
-        )
-        yakai_rows = "".join(
-            f'<li><small>{yakai_id[1:]}</small><a href="/yakais/{yakai_id}">{escape(yakai_names[yakai_id])}</a></li>'
-            for yakai_id in stages
-        )
+        story = [f"中島みゆきの楽曲。{summary}。"]
+        # 有更早但不公開的作品時，不寫最早收錄於哪一張。
+        if entries and entries[0][0]["date"] <= released[song]:
+            first = entries[0][0]
+            artist = "" if first["artist"] == "中島みゆき" else f"{first['artist']}の"
+            kind = CATEGORIES.get(first["category"], "作品")
+            year, month = first["date"].split("-")[:2]
+            story.append(
+                f"最も古い収録作品は、{year}年{int(month)}月発売の{artist}"
+                f"{'' if first['title'].startswith(kind) else kind}{work_name(first['title'])}です。"
+            )
+        if len(shows) > 1:
+            newest, oldest = (f"{cid[:4]}年の{concert_name(concert_info[cid]['title'])}" for cid in (shows[0], shows[-1]))
+            story.append(f"当サイトに掲載しているセットリストでは、{oldest}が最も古く、{newest}が最も新しい演奏です。")
+        concert_rows = [concert_row(cid, concert_info[cid], song, songs) for cid in shows]
+        yakai_rows = [yakai_row(yakai_id, *yakai_info[yakai_id], song, songs) for yakai_id in stages]
         note = MEMBER_NOTE.format("ログインすると、この曲の歌詞やファンのコメントを見られます。", escape(login_url(path)))
         json_ld = {"@type": "MusicComposition", "name": name, "url": ORIGIN + path}
         for key in ("lyricist", "composer"):
             if credit[key]:
                 json_ld[key] = {"@type": "Person", "name": credit[key]}
+        topics = "・".join(filter(None, (
+            "収録アルバム" if entries else "", "コンサート" if shows else "", "夜会" if stages else "",
+        )))
         site.write(
-            path, f"{name}｜中島みゆき 収録アルバム・コンサート・夜会",
-            f"中島みゆきの楽曲「{name}」。{summary}。収録アルバム・シングルの発売日と、歌われたコンサート・夜会の一覧。",
+            path, f"{name}｜中島みゆき {topics}",
+            f"中島みゆきの楽曲「{name}」。{''.join(f'{tie_up}。' for tie_up in tie_ups[:1])}{summary}。"
+            + ("歌われた公演の曲順と前後の曲も掲載。" if shows or stages else "発売日・編曲・同じ作品のほかの曲も掲載。"),
             f'{breadcrumb(("楽曲", "/#songs"))}<h1>{escape(name)}</h1>'
-            f'<p class="lead">中島みゆきの楽曲。{escape(summary)}。</p>'
+            f'<p class="lead">{escape("".join(story))}</p>'
             + (f'<dl class="facts">{facts}</dl>' if facts else "")
-            + section("収録作品", table(("発売日", "作品", "種類", "編曲"), release_rows, "dated"))
-            + section("歌われたコンサート", f'<ul class="rows">{concert_rows}</ul>' if concert_rows else "")
-            + section("歌われた夜会", f'<ul class="rows">{yakai_rows}</ul>' if yakai_rows else "")
+            + section("収録作品", table(("発売日", "作品", "種類", "編曲", "備考"), song_release_rows(entries), "dated"))
+            + section("歌われたコンサート", table(("年", "公演", "曲順", "前の曲", "次の曲", "備考"), concert_rows, "stages"))
+            + section("歌われた夜会", table(("年", "公演", "曲順", "前の曲", "次の曲", "場面", "歌"), yakai_rows, "stages"))
+            + (same_release(entries, song, songs)
+               or (same_scene(*yakai_info[stages[0]], song, songs) if stages else ""))
             + note,
             [breadcrumb_ld((name, path)), json_ld],
         )
@@ -525,6 +673,13 @@ def generate_pages():
     concerts = load_concerts()
     yakais = load_yakais()
     releases = load_releases()
+    released = {}
+    for item in sorted(
+        json.loads((ROOT / "assets/releases.json").read_text(encoding="utf-8"))["releases"],
+        key=lambda item: item["date"],
+    ):
+        for track in item["tracks"]:
+            released.setdefault(track_song(track), item["date"])
     included, performed, staged = {}, {}, {}
     for item in reversed(releases):
         for track in item["tracks"]:
@@ -550,7 +705,7 @@ def generate_pages():
     write_home(site, concerts, yakais, songs, releases, performed)
     write_concerts(site, concerts, songs)
     write_yakais(site, yakais, songs)
-    write_songs(site, songs, included, performed, staged, concerts, yakais)
+    write_songs(site, songs, included, performed, staged, concerts, yakais, released)
     write_releases(site, releases, songs)
 
     locations = "\n".join(f"  <url><loc>{escape(ORIGIN + path)}</loc></url>" for path in site.paths)

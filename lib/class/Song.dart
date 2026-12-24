@@ -50,7 +50,8 @@ class Song {
         author: json['2'],
         composer: json['3'],
         live: json['4'],
-        comment: json['5'],
+        // 少數歌曲的留言欄是空字串或空陣列；頁面固定用 [''] 表示沒有留言
+        comment: json['5'] is List && json['5'].isNotEmpty ? json['5'] : [''],
         review_cn: json['6'],
         review_en: json['7'],
         lyrics_jp: json['8'],
