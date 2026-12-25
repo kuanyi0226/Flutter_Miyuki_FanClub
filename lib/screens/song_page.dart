@@ -20,6 +20,7 @@ import 'package:project5_miyuki/l10n/app_localizations.dart';
 import '../class/Concert.dart';
 import '../services/custom_search_delegate.dart';
 import 'admin_page.dart';
+import 'concert/concert_page.dart' show readConcerts;
 import 'concert/songlist_page.dart';
 import 'release_page.dart';
 import 'web_song_entry.dart';
@@ -28,6 +29,7 @@ import '../widgets/NetworkVideoPlayer.dart';
 import '../widgets/VideoPlayerWidget.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 import '../class/MyDecoder.dart';
+import '../class/OtherLive.dart';
 import '../materials/colors.dart';
 import '../materials/web_theme.dart';
 import '../services/translate_service.dart';
@@ -76,6 +78,48 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
         TabController(length: 3, vsync: this, initialIndex: _curr_index - 1);
     //setAnalytics();
     _loadLyrics();
+    _loadOtherLives();
+  }
+
+  /// 「現場」分頁的代號：2007_0、y1989、o2002_0（「其他」：客串、電視等）
+  late List<String> _liveIds = [
+    for (final id in song!.live ?? const [])
+      if (id != '') id,
+  ];
+  List<OtherLive> _otherLives = [];
+
+  /// 加上「其他」現場，全部依第一天的日期排列
+  Future<void> _loadOtherLives() async {
+    try {
+      final lives = await OtherLive.ofSong(song!.name);
+      if (lives.isEmpty) return;
+      if (InitData.concertList.isEmpty) {
+        InitData.concertList = await readConcerts();
+      }
+      if (!mounted) return;
+      final dates = {
+        ...InitData.yakaiFirstDates,
+        for (final concert in InitData.concertList)
+          '${concert.year}_${concert.year_index}': concert.firstDate,
+        for (final live in lives) live.id: live.toConcert().firstDate,
+      };
+      // 查不到日期的場次至少依年份
+      String date(String id) => dates[id] ?? MyDecoder.yearToConcertYear(id);
+      setState(() {
+        _otherLives = lives;
+        _liveIds = [..._liveIds, for (final live in lives) live.id]
+          ..sort((a, b) => date(a).compareTo(date(b)));
+      });
+    } catch (_) {
+      // 讀不到時只顯示原本的演唱會與夜会
+    }
+  }
+
+  String _liveName(String id) {
+    for (final live in _otherLives) {
+      if (live.id == id) return live.info.title;
+    }
+    return MyDecoder.yearToConcertName(id);
   }
 
   void _loadLyrics() {
@@ -461,7 +505,7 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
   // 還沒選場次（例如從搜尋開啟歌曲）：提示去「現場」挑影片，不要一直轉圈
   Widget _noVideoHint() => VideoMessage(
         icon: Icons.music_video,
-        text: song!.live?.isNotEmpty == true && song!.live!.first != ''
+        text: _liveIds.isNotEmpty
             ? AppLocalizations.of(context)!.video_choose_live
             : null,
       );
@@ -855,18 +899,17 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
               ],
               (pane == _livesTab) //bottom bar
                   ? //Live List
-                  (song!.live?.isNotEmpty == true && song!.live!.first != '')
+                  _liveIds.isNotEmpty
                       ? Expanded(
                           child: ListView.builder(
                               padding: landscape
                                   ? const EdgeInsets.only(top: _contentTop)
                                   : null,
-                              itemCount: song!.live!.length,
+                              itemCount: _liveIds.length,
                               itemBuilder: ((context, index) {
                                 //shorten concert name
                                 String concertName =
-                                    MyDecoder.yearToConcertName(
-                                        song!.live!.elementAt(index));
+                                    _liveName(_liveIds[index]);
 
                                 return Container(
                                   height: 60,
@@ -874,8 +917,13 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                                   margin: const EdgeInsets.only(bottom: 6),
                                   child: GestureDetector(
                                     onTap: () async {
-                                      String concertYear =
-                                          song!.live!.elementAt(index);
+                                      String concertYear = _liveIds[index];
+                                      //Others
+                                      if (concertYear[0] == 'o') {
+                                        context.push(
+                                            WebPaths.otherLive(concertYear));
+                                        return;
+                                      }
                                       //Yakai
                                       if (concertYear[0] == 'y') {
                                         if (kIsWeb) {
@@ -900,7 +948,7 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                                         //Read the concert tapped
                                         Concert tap_concert =
                                             await Concert.readConcert(
-                                                song!.live!.elementAt(index));
+                                                concertYear);
                                         //Jump to the correspond concert songlist page
                                         Navigator.of(context).push(
                                             MaterialPageRoute(
@@ -932,8 +980,9 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                                               child: Center(
                                                 child: Text(
                                                   MyDecoder.yearToConcertYear(
-                                                      song!.live!
-                                                          .elementAt(index)),
+                                                      _liveIds[index]
+                                                          .replaceFirst(
+                                                              'o', '')),
                                                   style:
                                                       TextStyle(fontSize: 12),
                                                 ),
@@ -962,8 +1011,8 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                                               ? Container() //not vip
                                               : IconButton(
                                                   onPressed: () async {
-                                                    _switchVideo(song!.live!
-                                                        .elementAt(index));
+                                                    _switchVideo(
+                                                        _liveIds[index]);
                                                   },
                                                   icon: Icon(Icons.music_video))
                                         ],

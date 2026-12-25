@@ -262,6 +262,30 @@ abstract class AppLocalizations {
   /// **'Lives'**
   String get lives;
 
+  /// No description provided for @live_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Others'**
+  String get live_other;
+
+  /// No description provided for @live_tv.
+  ///
+  /// In en, this message translates to:
+  /// **'TV'**
+  String get live_tv;
+
+  /// No description provided for @live_guest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get live_guest;
+
+  /// No description provided for @live_event.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get live_event;
+
   /// No description provided for @lyrics.
   ///
   /// In en, this message translates to:

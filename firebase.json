@@ -8,9 +8,9 @@
             "headers":[
                 {"source":"**","headers":[{"key":"Document-Isolation-Policy","value":"isolate-and-credentialless"}]},
                 {"source":"/","headers":[{"key":"Cache-Control","value":"no-cache"}]},
-                {"source":"/@(concerts|yakais|songs|releases|app|login|chat|yuki-world){,/**}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+                {"source":"/@(live|concerts|yakais|songs|releases|app|login|chat|yuki-world){,/**}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"/@(sitemap.xml|robots.txt)","headers":[{"key":"Cache-Control","value":"no-cache"}]},
-                {"source":"/@(login|chat|yuki-world|app){,/**}","headers":[{"key":"X-Robots-Tag","value":"noindex"}]},
+                {"source":"/@(live|login|chat|yuki-world|app){,/**}","headers":[{"key":"X-Robots-Tag","value":"noindex"}]},
                 {"source":"**/*.html","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.@(js|mjs|wasm)","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.json","headers":[{"key":"Cache-Control","value":"no-cache"}]},
@@ -28,9 +28,9 @@
             "headers":[
                 {"source":"**","headers":[{"key":"Document-Isolation-Policy","value":"isolate-and-credentialless"}]},
                 {"source":"/","headers":[{"key":"Cache-Control","value":"no-cache"}]},
-                {"source":"/@(concerts|yakais|songs|releases|app|login|chat|yuki-world){,/**}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+                {"source":"/@(live|concerts|yakais|songs|releases|app|login|chat|yuki-world){,/**}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"/@(sitemap.xml|robots.txt)","headers":[{"key":"Cache-Control","value":"no-cache"}]},
-                {"source":"/@(login|chat|yuki-world|app){,/**}","headers":[{"key":"X-Robots-Tag","value":"noindex"}]},
+                {"source":"/@(live|login|chat|yuki-world|app){,/**}","headers":[{"key":"X-Robots-Tag","value":"noindex"}]},
                 {"source":"**/*.html","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.@(js|mjs|wasm)","headers":[{"key":"Cache-Control","value":"no-cache"}]},
                 {"source":"**/*.json","headers":[{"key":"Cache-Control","value":"no-cache"}]},

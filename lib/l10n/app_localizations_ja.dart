@@ -90,6 +90,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lives => 'ライブ';
 
   @override
+  String get live_other => 'その他';
+
+  @override
+  String get live_tv => 'テレビ';
+
+  @override
+  String get live_guest => 'ゲスト出演';
+
+  @override
+  String get live_event => 'イベント';
+
+  @override
   String get lyrics => '歌詞';
 
   @override

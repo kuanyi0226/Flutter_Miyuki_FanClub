@@ -1,6 +1,8 @@
 class WebPaths {
   static const home = '/';
   static const login = '/login';
+  static const live = '/live';
+  static const otherLivePattern = '/live/:liveId';
   static const concerts = '/concerts';
   static const concertPattern = '/concerts/:concertId';
   static const yakais = '/yakais';
@@ -11,10 +13,20 @@ class WebPaths {
   static const world = '/yuki-world';
   static final concertIdPattern = RegExp(r'^\d{4}_\d+$');
 
+  /// 「其他」現場的代號，例如 o2002_0（演唱會是 2007_0、夜会是 y1989）
+  static final otherLiveIdPattern = RegExp(r'^o\d{4}_\d+$');
+
   static bool isConcert(String path) =>
       path == concerts ||
       (path.startsWith('$concerts/') &&
           concertIdPattern.hasMatch(path.substring(concerts.length + 1)));
+
+  /// 「現場」列表；type 是篩選標籤（concert、yakai、other），不帶則為全部
+  static String lives([String? type]) =>
+      type == null ? live : '$live?type=$type';
+
+  static String otherLive(String liveId) =>
+      '$live/${Uri.encodeComponent(liveId)}';
 
   static String concert(String concertId) =>
       '$concerts/${Uri.encodeComponent(concertId)}';

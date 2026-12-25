@@ -91,6 +91,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lives => 'Lives';
 
   @override
+  String get live_other => 'Others';
+
+  @override
+  String get live_tv => 'TV';
+
+  @override
+  String get live_guest => 'Guest';
+
+  @override
+  String get live_event => 'Event';
+
+  @override
   String get lyrics => 'Lyrics';
 
   @override

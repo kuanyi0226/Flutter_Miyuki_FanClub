@@ -289,7 +289,10 @@ Future<List<Concert>> readConcerts() async {
       final id = data['id'] as String;
       final parts = id.split('_');
       return Concert(
-          name: data['title'] as String, year: parts[0], year_index: parts[1]);
+          name: data['title'] as String,
+          year: parts[0],
+          year_index: parts[1],
+          firstDate: data['date'] as String?);
     }).toList(growable: false);
   }
   final infos = await ConcertInfo.loadAll();

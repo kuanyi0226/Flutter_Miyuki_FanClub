@@ -728,7 +728,9 @@ def generate_concert_index():
         title = concert.get("title")
         if not isinstance(title, str) or not title.strip():
             raise ValueError(f"演唱會缺少 title：{asset.name}")
-        entries.append({"id": asset.stem, "title": title})
+        # 第一場的日期，「現場」頁用來排序
+        date = min((show["date"] for show in concert.get("shows") or []), default=None)
+        entries.append({"id": asset.stem, "title": title, "date": date})
     (ROOT / "assets/concert_index.json").write_text(
         json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",

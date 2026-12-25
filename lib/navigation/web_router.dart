@@ -12,6 +12,8 @@ import '../screens/Yuki_Sekai/yuki_world_entry.dart';
 import '../screens/auth_system/login_or_register_page.dart';
 import '../screens/concert/concert_page.dart';
 import '../screens/concert/songlist_page.dart';
+import '../screens/live/live_page.dart';
+import '../screens/live/other_live_page.dart';
 import '../screens/public_chat_room_page.dart';
 import '../screens/release_page.dart';
 import '../screens/web_home_layout.dart';
@@ -96,6 +98,18 @@ GoRouter createWebRouter(
             builder: (context, state) => _WebHomeRoute(builder: homeBuilder),
             // 受保護分頁共用站內返回的起點，包含直接開啟的連結。
             routes: [
+              GoRoute(
+                path: WebPaths.live,
+                builder: (context, state) =>
+                    LivePage(type: state.uri.queryParameters['type']),
+              ),
+              GoRoute(
+                path: WebPaths.otherLivePattern,
+                builder: (context, state) {
+                  final liveId = state.pathParameters['liveId']!;
+                  return OtherLivePage(key: ValueKey(liveId), liveId: liveId);
+                },
+              ),
               GoRoute(
                 path: WebPaths.concerts,
                 builder: (context, state) => ListenableBuilder(

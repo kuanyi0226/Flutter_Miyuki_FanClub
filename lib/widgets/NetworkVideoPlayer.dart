@@ -37,9 +37,14 @@ class _PageState extends State<NetworkVideoPlayer> {
     print(
         'Video-current concert year: ${concert!.year}_${concert!.year_index}; song: ${index}');
     //Video Url
-    _videoUrl = concert!.year[0] != 'y'
-        ? '$_videoRoot/Concert/${concert!.year}_${concert!.year_index}/${index}_0.mp4'
-        : '$_videoRoot/Yakai/${concert!.year.substring(1)}_${concert!.year_index}/${index}_0.mp4';
+    // 演唱會 2007、夜会 y1989、其他 o2002
+    final year = concert!.year;
+    final folder = switch (year[0]) {
+      'y' => 'Yakai/${year.substring(1)}',
+      'o' => 'Other/${year.substring(1)}',
+      _ => 'Concert/$year',
+    };
+    _videoUrl = '$_videoRoot/${folder}_${concert!.year_index}/${index}_0.mp4';
     _load();
   }
 

@@ -1,13 +1,21 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:project5_miyuki/class/Concert.dart';
 import 'package:project5_miyuki/class/ReleaseCatalog.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
+import 'package:project5_miyuki/materials/InitData.dart';
 import 'package:project5_miyuki/navigation/web_paths.dart';
 import 'package:project5_miyuki/navigation/web_router.dart';
 import 'package:project5_miyuki/navigation/web_session.dart';
 import 'package:project5_miyuki/screens/auth_system/login_or_register_page.dart';
 import 'package:project5_miyuki/screens/concert/concert_page.dart';
 import 'package:project5_miyuki/screens/concert/songlist_page.dart';
+import 'package:project5_miyuki/screens/live/live_page.dart';
+import 'package:project5_miyuki/screens/live/other_live_page.dart';
+import 'package:project5_miyuki/widgets/ClubCachedImage.dart';
 
 class _TestSession extends ChangeNotifier implements WebSession {
   @override
@@ -48,6 +56,9 @@ void main() {
 
     for (final path in [
       WebPaths.home,
+      WebPaths.live,
+      WebPaths.lives('other'),
+      WebPaths.otherLive('o2002_1'),
       WebPaths.concerts,
       WebPaths.concert('2007_0'),
       WebPaths.yakais,
@@ -249,6 +260,70 @@ void main() {
     await tester.pump(const Duration(milliseconds: 700));
     expect(find.byType(ConcertPage), findsOneWidget);
     expect(find.byType(SonglistPage), findsNothing);
+  });
+
+  testWidgets('現場：看完「其他」的曲目回到同一標籤，再返回首頁', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final session = _TestSession()..setStatus(WebSessionStatus.ready);
+    final router =
+        createWebRouter(session, homeBuilder: (_) => const Text('home'));
+    addTearDown(session.dispose);
+    addTearDown(router.dispose);
+    await tester.pumpWidget(MaterialApp.router(
+      routerConfig: webRouterConfig(router),
+      locale: const Locale('zh'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+    ));
+    Future<void> settle() async {
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 700));
+    }
+
+    Uri location() => router.routeInformationParser
+        .restoreRouteInformation(router.routerDelegate.currentConfiguration)!
+        .uri;
+    await settle();
+
+    // 海報快取需要一個資料夾；測試環境抓不到圖，會顯示分類圖示
+    final cacheDir = Directory.systemTemp.createTempSync('yuki_test');
+    addTearDown(() => cacheDir.deleteSync(recursive: true));
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('plugins.flutter.io/path_provider'),
+        (_) async => cacheDir.path);
+    await tester.runAsync(ClubCachedImage.initializeCache);
+    InitData.concertList = [Concert(name: '', year: '2007', year_index: '0')];
+    addTearDown(() => InitData.concertList = []);
+    router.push(WebPaths.lives('other'));
+    await settle();
+    // 讀檔要在真實時間完成，分幾輪等待
+    for (var i = 0; i < 10; i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+    }
+    // 電腦與手機寬度都不能溢出
+    for (final size in [const Size(1200, 800), const Size(375, 812)]) {
+      tester.view.physicalSize = size;
+      await settle();
+      expect(tester.takeException(), isNull);
+    }
+    await tester.tap(find.byKey(ValueKey(WebPaths.otherLive('o1986_0'))));
+    await settle();
+    expect(find.byType(OtherLivePage), findsOneWidget);
+    expect(find.textContaining('港からやって来た女'), findsOneWidget);
+    // 資訊和曲目在同一頁，沒有公演日程分頁
+    expect(find.text('黒澤フィルムスタジオ'), findsOneWidget);
+    expect(find.text('公演日程'), findsNothing);
+
+    router.pop();
+    await settle();
+    expect(location().toString(), '/live?type=other');
+    router.pop();
+    await settle();
+    expect(find.text('home'), findsOneWidget);
+    expect(find.byType(LivePage), findsNothing);
   });
 
   testWidgets('直開曲目頁可用共用返回鍵回首頁', (tester) async {

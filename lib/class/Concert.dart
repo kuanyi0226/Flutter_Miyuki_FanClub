@@ -6,11 +6,15 @@ class Concert {
   String name;
   List? songs;
 
+  /// 第一場的日期（yyyy-MM-dd），只用來排序與顯示，不寫入 Firestore
+  String? firstDate;
+
   Concert({
     required this.name,
     required this.year,
     this.year_index,
     this.songs,
+    this.firstDate,
   });
 
   Map<String, dynamic> toJson() => {

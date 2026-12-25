@@ -1,0 +1,146 @@
+[
+  {
+    "id": "o1986_0",
+    "type": "guest",
+    "title": "甲斐バンド「SPECIAL LAST NIGHT」",
+    "intro": "甲斐バンド解散コンサートにゲスト出演。",
+    "setlists": [
+      {
+        "items": [
+          {"song": "港からやって来た女", "note": "甲斐よしひろとデュエット"},
+          "KANSAS CITY"
+        ]
+      }
+    ],
+    "shows": [
+      {"date": "1986-06-29", "venue": "黒澤フィルムスタジオ", "area": "神奈川県横浜市", "org": "", "setlist": 1}
+    ],
+    "source": "https://dugongstear.dousetsu.com/history1986.html"
+  },
+  {
+    "id": "o2002_0",
+    "type": "event",
+    "title": "川上源一氏 お別れの会",
+    "intro": "",
+    "setlists": [
+      {
+        "items": [
+          {"song": "時代", "note": "献奏"}
+        ]
+      }
+    ],
+    "shows": [
+      {"date": "2002-07-09", "venue": "", "area": "静岡県浜松市", "org": "", "setlist": 1}
+    ],
+    "source": "https://dugongstear.dousetsu.com/history2002.html"
+  },
+  {
+    "id": "o2002_1",
+    "type": "tv",
+    "title": "第53回NHK紅白歌合戦",
+    "intro": "",
+    "setlists": [
+      {
+        "items": [
+          "地上の星"
+        ]
+      }
+    ],
+    "shows": [
+      {"date": "2002-12-31", "venue": "黒部川第四発電所 地下トンネル（中継）", "area": "富山県", "org": "NHK", "setlist": 1}
+    ],
+    "source": "https://web.archive.org/web/2023/http://www.miyuki-lab.jp/broad/tv/ap/index.shtml"
+  },
+  {
+    "id": "o2004_0",
+    "type": "tv",
+    "title": "Live in L.A.",
+    "intro": "スタジオライブ。2005年1月1日、TBSチャンネルでドキュメントを放送。曲目は2005年3月23日発売のDVD・CDによるものです。",
+    "setlists": [
+      {
+        "items": [
+          "この空を飛べたら",
+          "地上の星",
+          "土用波",
+          "銀の龍の背に乗って",
+          "この世に二人だけ",
+          "夜行",
+          "歌姫"
+        ]
+      }
+    ],
+    "shows": [
+      {"date": "2004-09-28", "venue": "SONY PICTURES STUDIOS", "area": "ロサンゼルス", "org": "", "setlist": 1},
+      {"date": "2004-09-29", "venue": "SONY PICTURES STUDIOS", "area": "ロサンゼルス", "org": "", "setlist": 1}
+    ],
+    "source": "https://www.miyuki.jp/s/y10/discography/YCBW-10004"
+  },
+  {
+    "id": "o2005_0",
+    "type": "tv",
+    "title": "プロジェクトX 挑戦者たち 最終回スペシャル「地上の星たちへ」",
+    "intro": "瀬尾一三の指揮による特別アレンジ。",
+    "setlists": [
+      {
+        "items": [
+          "ヘッドライト・テールライト"
+        ]
+      }
+    ],
+    "shows": [
+      {"date": "2005-12-28", "venue": "NHK 101スタジオ", "area": "東京都渋谷区", "org": "NHK", "setlist": 1}
+    ],
+    "source": "https://web.archive.org/web/2023/http://www.miyuki-lab.jp/broad/tv/ap/index.shtml"
+  },
+  {
+    "id": "o2006_0",
+    "type": "guest",
+    "title": "吉田拓郎 & かぐや姫 Concert in つま恋 2006",
+    "intro": "",
+    "setlists": [
+      {
+        "items": [
+          {"song": "永遠の嘘をついてくれ", "note": "吉田拓郎とデュエット"}
+        ]
+      }
+    ],
+    "shows": [
+      {"date": "2006-09-23", "venue": "つま恋多目的広場", "area": "静岡県掛川市", "org": "拓郎＆かぐや姫2006コンサート事務局", "setlist": 1}
+    ],
+    "source": "https://web.archive.org/web/2023/http://www.miyuki-lab.jp/live/music/v060923/01.shtml"
+  },
+  {
+    "id": "o2014_0",
+    "type": "tv",
+    "title": "第65回NHK紅白歌合戦",
+    "intro": "",
+    "setlists": [
+      {
+        "items": [
+          "麦の唄"
+        ]
+      }
+    ],
+    "shows": [
+      {"date": "2014-12-31", "venue": "", "area": "", "org": "NHK", "setlist": 1}
+    ],
+    "source": "https://news.livedoor.com/article/detail/9632736/"
+  },
+  {
+    "id": "o2026_0",
+    "type": "tv",
+    "title": "第77回NHK紅白歌合戦",
+    "intro": "特別企画として出演予定（2026年12月22日発表）。",
+    "setlists": [
+      {
+        "items": [
+          "慕情"
+        ]
+      }
+    ],
+    "shows": [
+      {"date": "2026-12-31", "venue": "", "area": "", "org": "NHK", "setlist": 1}
+    ],
+    "source": "https://www.miyuki.jp/s/y10/news/detail/10228"
+  }
+]

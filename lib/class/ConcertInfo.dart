@@ -124,7 +124,11 @@ class ConcertInfo {
   /// 演唱會列表用的精簡資料（年份與當年第幾場由 id 拆出）
   Concert toConcert() {
     final parts = id.split('_');
-    return Concert(name: title, year: parts.first, year_index: parts.last);
+    return Concert(
+        name: title,
+        year: parts.first,
+        year_index: parts.last,
+        firstDate: firstDate?.toIso8601String().substring(0, 10));
   }
 
   /// 預設 Setlist 的編號（1 起算）；沒標 default 就用第 1 份。

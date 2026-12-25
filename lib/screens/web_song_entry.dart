@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../class/Concert.dart';
 import '../class/MyDecoder.dart';
+import '../class/OtherLive.dart';
 import '../class/Song.dart';
 import '../l10n/app_localizations.dart';
 import '../navigation/web_paths.dart';
@@ -47,7 +48,9 @@ class _WebSongEntryState extends State<WebSongEntry> {
     final id = widget.concertId;
     final yakai = id != null && RegExp(r'^y[0-9]{4}$').hasMatch(id);
     if (song.name == 'error' && !yakai) return null;
-    if (id == null || (!yakai && !WebPaths.concertIdPattern.hasMatch(id))) {
+    final other = id != null && WebPaths.otherLiveIdPattern.hasMatch(id);
+    if (id == null ||
+        (!yakai && !other && !WebPaths.concertIdPattern.hasMatch(id))) {
       return SongPage(song: song);
     }
     final occurrence = widget.occurrence;
@@ -65,8 +68,11 @@ class _WebSongEntryState extends State<WebSongEntry> {
                   year: id,
                   year_index: '0',
                   songs: MyDecoder.getYakaiSongList(yakai: id))
-              : await (widget.loadConcert?.call() ?? Concert.readConcert(id));
-          if (!mounted) return null;
+              : other
+                  ? (await OtherLive.load(id))?.toConcert()
+                  : await (widget.loadConcert?.call() ??
+                      Concert.readConcert(id));
+          if (!mounted || concert == null) return null;
           final track = widget.track ??
               MyDecoder.videoIndex(concert, widget.songId, occurrence ?? 1);
           final entries = concert.songs;

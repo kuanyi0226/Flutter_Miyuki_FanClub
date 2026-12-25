@@ -9,6 +9,7 @@ import '../../widgets/site_footer.dart';
 
 /// 單一演唱會資訊頁：頁首＋「曲目／公演日程／公演資訊」三個分頁。
 /// 所有內容來自 [ConcertInfo]（assets/concerts/{id}.json）。
+/// [singlePage]（「其他」現場）沒有分頁：基本資訊和曲目放在同一頁。
 class ConcertInfoView extends StatefulWidget {
   const ConcertInfoView({
     super.key,
@@ -16,12 +17,14 @@ class ConcertInfoView extends StatefulWidget {
     required this.posterUrl,
     required this.onSongTap,
     this.showImages = true,
+    this.singlePage = false,
   });
 
   final ConcertInfo info;
   final String posterUrl;
   final void Function(SetlistSong song) onSongTap;
   final bool showImages;
+  final bool singlePage;
 
   @override
   State<ConcertInfoView> createState() => _ConcertInfoViewState();
@@ -66,12 +69,17 @@ class _ConcertInfoViewState extends State<ConcertInfoView> {
                 posterUrl: widget.posterUrl,
                 compact: compact,
                 showImages: widget.showImages,
+                showFacts: !widget.singlePage,
               ),
-              _PageTabs(
-                current: _page,
-                onChanged: (p) => setState(() => _page = p),
-              ),
-              const SizedBox(height: 16),
+              if (widget.singlePage)
+                _BasicInfoCard(info: info, compact: compact)
+              else ...[
+                _PageTabs(
+                  current: _page,
+                  onChanged: (p) => setState(() => _page = p),
+                ),
+                const SizedBox(height: 16),
+              ],
               switch (_page) {
                 _Page.songs => _SetlistCard(
                     info: info,
@@ -236,12 +244,16 @@ class _Header extends StatelessWidget {
       {required this.info,
       required this.posterUrl,
       required this.compact,
-      required this.showImages});
+      required this.showImages,
+      required this.showFacts});
 
   final ConcertInfo info;
   final String posterUrl;
   final bool compact;
   final bool showImages;
+
+  /// 標題下方的期間、場數、演出時間
+  final bool showFacts;
 
   static const _factStyle = TextStyle(color: _Palette.muted, fontSize: 13);
   static const _strong =
@@ -282,23 +294,25 @@ class _Header extends StatelessWidget {
                         fontSize: compact ? 26 : 38,
                         fontWeight: FontWeight.w700,
                         height: 1.2)),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 18,
-                  runSpacing: 2,
-                  children: [
-                    Text(_Dates(context).period(info), style: _factStyle),
-                    Text(l.concert_shows(info.shows.length),
-                        style: _factStyle.merge(_strong)),
-                    if (info.duration.isNotEmpty)
-                      Text.rich(
-                          TextSpan(children: [
-                            TextSpan(text: '${l.concert_duration} '),
-                            TextSpan(text: info.duration, style: _strong),
-                          ]),
-                          style: _factStyle),
-                  ],
-                ),
+                if (showFacts) ...[
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 18,
+                    runSpacing: 2,
+                    children: [
+                      Text(_Dates(context).period(info), style: _factStyle),
+                      Text(l.concert_shows(info.shows.length),
+                          style: _factStyle.merge(_strong)),
+                      if (info.duration.isNotEmpty)
+                        Text.rich(
+                            TextSpan(children: [
+                              TextSpan(text: '${l.concert_duration} '),
+                              TextSpan(text: info.duration, style: _strong),
+                            ]),
+                            style: _factStyle),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
@@ -1044,6 +1058,44 @@ class _InfoSection extends StatelessWidget {
           tilePadding: const EdgeInsets.symmetric(horizontal: 18),
           children: [rows],
         ),
+      ),
+    );
+  }
+}
+
+/// 單頁版的基本資訊：日期、會場、地點、主辦與說明，沒有資料的列不顯示
+class _BasicInfoCard extends StatelessWidget {
+  const _BasicInfoCard({required this.info, required this.compact});
+
+  final ConcertInfo info;
+  final bool compact;
+
+  /// 連續幾天在同一個會場時只列一次
+  String _unique(String Function(ConcertShow show) value) =>
+      info.shows.map(value).where((v) => v.isNotEmpty).toSet().join('、');
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final rows = [
+      (l.concert_date, _Dates(context).period(info)),
+      (l.concert_venue, _unique((s) => s.venue)),
+      (l.concert_city, _unique((s) => s.area)),
+      (l.concert_promoter, _unique((s) => s.org)),
+    ];
+    return _Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _KeyValues(compact: compact, rows: [
+            for (final row in rows)
+              if (row.$2.isNotEmpty) row
+          ]),
+          if (info.intro.isNotEmpty) ...[
+            const Divider(height: 1, color: _Palette.line),
+            _ConcertIntro(text: info.intro),
+          ],
+        ],
       ),
     );
   }

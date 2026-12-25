@@ -90,6 +90,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lives => '現場';
 
   @override
+  String get live_other => '其他';
+
+  @override
+  String get live_tv => '電視';
+
+  @override
+  String get live_guest => '客串';
+
+  @override
+  String get live_event => '活動';
+
+  @override
   String get lyrics => '歌詞';
 
   @override
