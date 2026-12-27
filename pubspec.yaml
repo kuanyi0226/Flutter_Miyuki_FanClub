@@ -146,8 +146,11 @@ flutter:
     - assets/images/
     - assets/
     - assets/concerts/
+    - assets/archive/
+    - assets/archive/entries/
     - assets/fonts/
     - assets/images/release_covers/
+    - assets/images/archive_covers/
 
     - assets/tiles/
     - assets/images/yuki_sekai/Terrain/

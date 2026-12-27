@@ -7,6 +7,7 @@ import '../class/Song.dart';
 import '../l10n/app_localizations.dart';
 import '../navigation/web_paths.dart';
 import '../services/string_service.dart';
+import '../widgets/site_footer.dart';
 import '../widgets/web_page_shell.dart';
 import 'song_page.dart';
 
@@ -29,62 +30,159 @@ class SongReleaseList extends StatelessWidget {
           itemBuilder: (context, index) {
             final release = releases[index];
             final credits = _releaseSongCredits(strings, release, songId);
-            // 卡片之間留一點距離；標題最多兩行、行距收緊，避免一筆佔太高
-            return Card(
-              margin: const EdgeInsets.only(bottom: 6),
-              child: ListTile(
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 4,
-                ),
-                minVerticalPadding: 4,
-                minTileHeight: 0,
-                leading: _ReleaseCover(cover: release.cover, size: 48),
-                title: Text(
-                  release.title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 15, height: 1.35),
-                ),
-                isThreeLine: credits.isNotEmpty,
-                subtitle: DefaultTextStyle.merge(
-                  style: const TextStyle(height: 1.3),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SizedBox(
-                        width: double.infinity,
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: AlignmentDirectional.centerStart,
-                          child: Text(
-                            _releaseMetadata(strings, release).join(' · '),
-                            maxLines: 1,
-                            softWrap: false,
-                          ),
-                        ),
-                      ),
-                      if (credits.isNotEmpty)
-                        _ReleaseSongCreditsLine(credits: credits),
-                    ],
-                  ),
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () {
-                  if (kIsWeb) {
-                    context.push(WebPaths.release(release.id));
-                  } else {
-                    Navigator.of(context).push(MaterialPageRoute(
-                      builder: (_) => ReleasePage(releaseId: release.id),
-                    ));
-                  }
-                },
-              ),
-            );
+            return _ReleaseTile(release: release, credits: credits);
           },
         );
       },
+    );
+  }
+}
+
+/// 「資料室」作品的分類（只收中島みゆき本人的作品）
+enum ReleaseGroup {
+  all,
+  albums,
+  singles,
+  videos;
+
+  bool contains(MusicRelease release) =>
+      this == all ||
+      this ==
+          switch (release.category) {
+            'single' || 'digital' => singles,
+            'video' => videos,
+            _ => albums,
+          };
+}
+
+/// 「資料室」的作品列表，新的在前
+class ReleaseArchiveList extends StatelessWidget {
+  const ReleaseArchiveList(
+      {super.key,
+      required this.group,
+      required this.controller,
+      this.showImages = true});
+
+  final ReleaseGroup group;
+  final ScrollController controller;
+  final bool showImages;
+
+  @override
+  Widget build(BuildContext context) => _CatalogContent(
+        builder: (catalog) {
+          final releases = catalog.all
+              .where((release) =>
+                  release.artist == '中島みゆき' && group.contains(release))
+              .toList();
+          return CustomScrollView(
+            controller: controller,
+            slivers: [
+              SliverGrid.builder(
+                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 420,
+                  mainAxisExtent: 84,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 6,
+                ),
+                itemCount: releases.length,
+                itemBuilder: (_, index) =>
+                    _ReleaseTile(
+                        release: releases[index],
+                        grid: true,
+                        showImage: showImages),
+              ),
+              const SliverSiteFooter(),
+            ],
+          );
+        },
+      );
+}
+
+/// 作品卡片：歌曲頁的「發行」與「資料室」共用
+class _ReleaseTile extends StatelessWidget {
+  const _ReleaseTile({
+    required this.release,
+    this.credits = const [],
+    this.grid = false,
+    this.showImage = true,
+  });
+
+  final MusicRelease release;
+  final List<({String label, String value})> credits;
+
+  /// 資料室的格狀列表：封面較大，間距由格子決定
+  final bool grid;
+  final bool showImage;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context)!;
+    final theme = Theme.of(context).textTheme;
+    // 卡片之間留一點距離；標題最多兩行、行距收緊，避免一筆佔太高
+    return Card(
+      margin: EdgeInsets.only(bottom: grid ? 0 : 6),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () {
+          if (kIsWeb) {
+            context.push(WebPaths.release(release.id));
+          } else {
+            Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => ReleasePage(releaseId: release.id),
+            ));
+          }
+        },
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Row(
+            children: [
+              if (showImage) ...[
+                _ReleaseCover(cover: release.cover, size: grid ? 60 : 48),
+                const SizedBox(width: 14),
+              ],
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      release.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style:
+                          theme.bodyLarge?.copyWith(fontSize: 15, height: 1.35),
+                    ),
+                    DefaultTextStyle.merge(
+                      style: theme.bodyMedium?.copyWith(height: 1.3),
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            width: double.infinity,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Text(
+                                _releaseMetadata(strings, release).join(' · '),
+                                maxLines: 1,
+                                softWrap: false,
+                              ),
+                            ),
+                          ),
+                          if (credits.isNotEmpty)
+                            _ReleaseSongCreditsLine(credits: credits),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(Icons.chevron_right,
+                  color: ListTileTheme.of(context).iconColor),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

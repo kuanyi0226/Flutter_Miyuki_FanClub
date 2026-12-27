@@ -3,6 +3,8 @@ class WebPaths {
   static const login = '/login';
   static const live = '/live';
   static const otherLivePattern = '/live/:liveId';
+  static const archive = '/archive';
+  static const archiveItemPattern = '/archive/:type/:itemId';
   static const concerts = '/concerts';
   static const concertPattern = '/concerts/:concertId';
   static const yakais = '/yakais';
@@ -21,12 +23,23 @@ class WebPaths {
       (path.startsWith('$concerts/') &&
           concertIdPattern.hasMatch(path.substring(concerts.length + 1)));
 
+  /// 不登入也能看的頁面：演唱會與資料室（訪客看不到圖片）
+  static bool isPublic(String path) =>
+      isConcert(path) || path == archive || path.startsWith('$archive/');
+
   /// 「現場」列表；type 是篩選標籤（concert、yakai、other），不帶則為全部
   static String lives([String? type]) =>
       type == null ? live : '$live?type=$type';
 
   static String otherLive(String liveId) =>
       '$live/${Uri.encodeComponent(liveId)}';
+
+  /// 「資料室」；type 是分類標籤（releases、radio、tv…），不帶則為第一個
+  static String archives([String? type]) =>
+      type == null ? archive : '$archive?type=$type';
+
+  static String archiveItem(String type, String itemId) =>
+      '$archive/$type/${Uri.encodeComponent(itemId)}';
 
   static String concert(String concertId) =>
       '$concerts/${Uri.encodeComponent(concertId)}';

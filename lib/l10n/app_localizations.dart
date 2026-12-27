@@ -286,6 +286,210 @@ abstract class AppLocalizations {
   /// **'Event'**
   String get live_event;
 
+  /// No description provided for @archive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archive;
+
+  /// No description provided for @archive_releases.
+  ///
+  /// In en, this message translates to:
+  /// **'Releases'**
+  String get archive_releases;
+
+  /// No description provided for @archive_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found'**
+  String get archive_not_found;
+
+  /// No description provided for @archive_radio.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio'**
+  String get archive_radio;
+
+  /// No description provided for @archive_tv.
+  ///
+  /// In en, this message translates to:
+  /// **'TV'**
+  String get archive_tv;
+
+  /// No description provided for @archive_movies.
+  ///
+  /// In en, this message translates to:
+  /// **'Films'**
+  String get archive_movies;
+
+  /// No description provided for @archive_events.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get archive_events;
+
+  /// No description provided for @archive_host.
+  ///
+  /// In en, this message translates to:
+  /// **'Host'**
+  String get archive_host;
+
+  /// No description provided for @archive_guest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get archive_guest;
+
+  /// No description provided for @archive_appear.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearances'**
+  String get archive_appear;
+
+  /// No description provided for @archive_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice only'**
+  String get archive_voice;
+
+  /// No description provided for @archive_feature.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get archive_feature;
+
+  /// No description provided for @archive_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get archive_message;
+
+  /// No description provided for @archive_tribute.
+  ///
+  /// In en, this message translates to:
+  /// **'Tribute concert'**
+  String get archive_tribute;
+
+  /// No description provided for @archive_utaenishi.
+  ///
+  /// In en, this message translates to:
+  /// **'Utaenishi'**
+  String get archive_utaenishi;
+
+  /// No description provided for @archive_exhibition.
+  ///
+  /// In en, this message translates to:
+  /// **'Exhibition'**
+  String get archive_exhibition;
+
+  /// No description provided for @archive_bonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Cinema-only footage'**
+  String get archive_bonus;
+
+  /// No description provided for @archive_books.
+  ///
+  /// In en, this message translates to:
+  /// **'Books'**
+  String get archive_books;
+
+  /// No description provided for @archive_publisher.
+  ///
+  /// In en, this message translates to:
+  /// **'Publisher'**
+  String get archive_publisher;
+
+  /// No description provided for @archive_fanclub.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan club'**
+  String get archive_fanclub;
+
+  /// No description provided for @archive_novel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiction'**
+  String get archive_novel;
+
+  /// No description provided for @archive_essay.
+  ///
+  /// In en, this message translates to:
+  /// **'Essays'**
+  String get archive_essay;
+
+  /// No description provided for @archive_lyrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrics'**
+  String get archive_lyrics;
+
+  /// No description provided for @archive_poetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Poetry'**
+  String get archive_poetry;
+
+  /// No description provided for @archive_script.
+  ///
+  /// In en, this message translates to:
+  /// **'Script'**
+  String get archive_script;
+
+  /// No description provided for @archive_photobook.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo book'**
+  String get archive_photobook;
+
+  /// No description provided for @archive_picture_book.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture book'**
+  String get archive_picture_book;
+
+  /// No description provided for @archive_talk.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversations'**
+  String get archive_talk;
+
+  /// No description provided for @archive_place.
+  ///
+  /// In en, this message translates to:
+  /// **'Station / Venue'**
+  String get archive_place;
+
+  /// No description provided for @archive_time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get archive_time;
+
+  /// No description provided for @archive_date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get archive_date;
+
+  /// No description provided for @archive_count.
+  ///
+  /// In en, this message translates to:
+  /// **'Times'**
+  String get archive_count;
+
+  /// No description provided for @archive_songs.
+  ///
+  /// In en, this message translates to:
+  /// **'Songs ({count})'**
+  String archive_songs(int count);
+
+  /// No description provided for @archive_rerun.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get archive_rerun;
+
   /// No description provided for @lyrics.
   ///
   /// In en, this message translates to:

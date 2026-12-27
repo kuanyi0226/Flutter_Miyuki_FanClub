@@ -111,6 +111,12 @@ class ReleaseCatalog {
     }
   }
 
+  /// 全部作品，新的在前
+  late final List<MusicRelease> all = List.unmodifiable(
+    _byId.values.toList()
+      ..sort((a, b) => (b.date ?? '').compareTo(a.date ?? '')),
+  );
+
   MusicRelease? byId(String id) => _byId[id];
 
   List<MusicRelease> forSong(String songId) => _bySong[songId] ?? const [];

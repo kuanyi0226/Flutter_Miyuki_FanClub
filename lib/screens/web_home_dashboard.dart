@@ -22,6 +22,7 @@ class WebHomeDashboard extends StatelessWidget {
     required this.openSearch,
     required this.openChat,
     required this.openLive,
+    required this.openArchive,
     required this.openWorld,
     required this.messages,
     required this.messageController,
@@ -37,6 +38,7 @@ class WebHomeDashboard extends StatelessWidget {
   final VoidCallback openSearch;
   final VoidCallback openChat;
   final VoidCallback openLive;
+  final VoidCallback openArchive;
   final VoidCallback openWorld;
   final Stream<List<Message>> messages;
   final TextEditingController messageController;
@@ -58,6 +60,11 @@ class WebHomeDashboard extends StatelessWidget {
     final featureLinks = [
       (icon: Icons.forum_outlined, name: strings.chat_room, open: openChat),
       (icon: Icons.music_note_outlined, name: strings.lives, open: openLive),
+      (
+        icon: Icons.inventory_2_outlined,
+        name: strings.archive,
+        open: openArchive,
+      ),
       (icon: Icons.ac_unit, name: strings.yuki_world, open: openWorld),
     ];
 
@@ -144,7 +151,7 @@ class WebHomeDashboard extends StatelessWidget {
                   const SizedBox(height: 14),
                   LayoutBuilder(
                     builder: (context, linksConstraints) {
-                      final columns = featureLinks.length;
+                      final columns = linksConstraints.maxWidth >= 500 ? 4 : 2;
                       final buttonWidth =
                           (linksConstraints.maxWidth - 10 * (columns - 1)) /
                               columns;

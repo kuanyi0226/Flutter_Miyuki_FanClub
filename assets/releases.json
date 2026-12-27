@@ -67,6 +67,8 @@
       "artist": "工藤静香",
       "category": "other",
       "date": "2025-07-09",
+      "cover": "07a655297ee591d4d1b2ddf2.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f3/88/c0/f388c08b-61d4-35d6-1873-d21b3829d175/PCSP_06529_A.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-love-paradox", "https://www.miyuki.jp/s/y10/news/detail/10197", "https://shizuka-kudo.net/discography/album.html"],
       "tracks": [
         {"position": "1", "title": "荒野より", "songId": "荒野より", "lyricist": "中島みゆき", "composer": "中島みゆき"},
@@ -494,6 +496,8 @@
       "artist": "亀田誠治",
       "category": "soundtrack",
       "date": "2020-08-19",
+      "cover": "dd28e4093ebee9cb438ccb78.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/1a/d6/711ad661-709a-0e57-1e1d-48b72c02e655/OST.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-ito-soundtrack-2020", "https://www.yamaha-meh.co.jp/business/tune/original/ito.html"],
       "tracks": [
@@ -868,6 +872,8 @@
       "artist": "平原綾香",
       "category": "album",
       "date": "2016-04-27",
+      "cover": "e2f63181710bafa8b74fac33.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/22/c4/1e/22c41eac-342c-325e-531f-70d5db554f07/00600406699497.rgb.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-85f6b1c4b63f", "https://web.archive.org/web/20231001121926id_/http://miyuki-lab.jp/disco/soft/ofal_59.shtml"],
       "tracks": [
         {"position": "01", "title": "マスカット", "lyricist": "玉置浩二", "composer": "玉置浩二", "arranger": "新田雄一"},
@@ -1288,6 +1294,8 @@
       "artist": "織田哲郎",
       "category": "album",
       "date": "2013-10-30",
+      "cover": "c38baffed2ccfe884e937dee.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/be/b6/92/beb69290-5072-05dc-d58b-da1fa85749e8/KICS1977.8.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-6bacb93a3257", "https://web.archive.org/web/20150327105615id_/http://miyuki-lab.jp/disco/soft/ofal_55.shtml"],
       "tracks": [
         {"position": "1-01", "title": "天啓 ver.3", "lyricist": "織田哲郎", "composer": "織田哲郎", "arranger": "織田哲郎"},
@@ -1330,6 +1338,8 @@
       "artist": "Various Artists",
       "category": "box",
       "date": "2012-10-24",
+      "cover": "ac988941daf6acad459b69fa.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/4de85e37f2cc010ee64b5d765ea5758a79581da8e31f1e79dbb068181bd11d56/i-img1200x900-17824570563533zl47yl7851.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-instrumental-complete-box", "https://www.yamahamusic.co.jp/s/ymc/discography/655"],
       "tracks": [
@@ -1600,6 +1610,8 @@
       "artist": "中森明菜",
       "category": "album",
       "date": "2009-07-29",
+      "cover": "1b4bd2d93d3f244633fb441c.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/0f53452fb748bdf108f5e60ff6a8c9f55c2f4a5c4299dafc33157ac73d14e369/i-img1000x1000-178722476971951nisms109484.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-d19c43199551"],
       "tracks": [
@@ -1651,6 +1663,8 @@
       "artist": "工藤静香",
       "category": "single",
       "date": "2008-11-05",
+      "cover": "d628a45ea4601f9683850aa0.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/71/a5/e2/mzi.pzldbesa.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-6141e90da83e", "https://web.archive.org/web/20150327040937id_/http://miyuki-lab.jp/disco/soft/ofsg_61.shtml"],
       "tracks": [
         {"position": "01", "title": "NIGHT WING", "songId": "NIGHT_WING", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -1665,6 +1679,8 @@
       "artist": "藤田恵美",
       "category": "album",
       "date": "2008-09-17",
+      "cover": "6df4a96a79867089b5fc63e1.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0111/user/0a875b70c786511a3bb7f3b015e61560703d9552715c6ba9daa6471f4d3ceed1/i-img1000x906-17634528323666avi5hr200693.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-cc1222db0a3f"],
       "tracks": [
@@ -1771,6 +1787,8 @@
       "artist": "ヘイリー",
       "category": "album",
       "date": "2008-06-04",
+      "cover": "60992e0ca82a89572c13988e.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/6b00b6b74fd116ddfb8ac4a85cee64f49553e2b7b56c65ad7d06529c0bc77509/i-img1200x900-17810855213943ethqgu190171.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-e39be3f47c8a"],
       "tracks": [
@@ -1783,6 +1801,8 @@
       "artist": "早真花（SAmaka）",
       "category": "single",
       "date": "2008-05-21",
+      "cover": "b18dd369884e052797d4bf8d.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/5f/77/68/5f776872-f3e7-df5b-d8d5-3c4f345cd320/00044002886361.rgb.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-630911117633"],
       "tracks": [
@@ -1798,6 +1818,8 @@
       "artist": "加藤登紀子",
       "category": "album",
       "date": "2008-05-07",
+      "cover": "ca6317b9542420dbbc74ddad.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0505/users/daed0633e0a751166e9622e3d9f90c7793280c17/i-img1145x991-17157472507hsxmd570.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-ad843e4be17a"],
       "tracks": [
@@ -1810,6 +1832,8 @@
       "artist": "庄野真代",
       "category": "album",
       "date": "2008-04-30",
+      "cover": "c5c423aee013222bd46bc58d.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/f7815e2e48da54962ea28737350fffea4f6c04d87253532ff3c04dba1d221c91/i-img1198x1070-17944827217397akoz7g36.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-e916ec80a12a"],
       "tracks": [
@@ -1844,6 +1868,8 @@
       "artist": "ＹＯＫＯ",
       "category": "single",
       "date": "2008-04-23",
+      "cover": "40aca2f47c2f6ef2f880f1f4.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/c7/f7/75/mzi.qemxvhgl.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-c05452486067", "https://web.archive.org/web/20150327130858id_/http://miyuki-lab.jp/disco/soft/ofsg_58.shtml"],
       "tracks": [
         {"position": "01", "title": "闘りゃんせ", "songId": "闘りゃんせ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -1868,6 +1894,8 @@
       "artist": "秋川雅史",
       "category": "album",
       "date": "2008-04-02",
+      "cover": "ce4e7ff637fcbe44a085abd3.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f0/a9/f6/f0a9f698-8b78-0cd7-c55e-0ffaed855dc2/cover.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-1505731f0149"],
       "tracks": [
@@ -1892,6 +1920,8 @@
       "artist": "加藤いづみ",
       "category": "album",
       "date": "2008-02-06",
+      "cover": "c569209f65aec56da00b1620.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/fe/b3/9f/feb39f80-9e77-ecc4-c987-579e692fcad3/PCSP_05506.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-a2f5ebeb938e"],
       "tracks": [
@@ -1904,6 +1934,8 @@
       "artist": "夏川りみ",
       "category": "album",
       "date": "2007-11-21",
+      "cover": "8d67bbe66a9a6f115e82971b.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/4de85e37f2cc010ee64b5d765ea5758a79581da8e31f1e79dbb068181bd11d56/i-img1200x900-17877256812127leurkg833.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-a1b54e06a598"],
       "tracks": [
@@ -1916,6 +1948,8 @@
       "artist": "谷山浩子",
       "category": "album",
       "date": "2007-11-07",
+      "cover": "1c96932cf0e14f84ac878fce.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/57/24/db/mzi.zkxfgwgo.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-6b929e7b2a21", "https://web.archive.org/web/20150327021826id_/http://miyuki-lab.jp/disco/soft/ofal_54.shtml"],
       "tracks": [
         {"position": "01", "title": "フィンランド", "lyricist": "Michael Palin （訳）谷山浩子", "composer": "Michael Palin", "arranger": "小室等"},
@@ -1971,6 +2005,8 @@
       "artist": "北村ひとみ",
       "category": "single",
       "date": "2007-09-19",
+      "cover": "a925a8b575825607c57bbf3e.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/d1/44/06/mzi.fzjhugsq.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-28dd054342df"],
       "tracks": [
@@ -1984,6 +2020,8 @@
       "artist": "徳永英明",
       "category": "album",
       "date": "2007-08-15",
+      "cover": "abf0d81b1e59baebfe6f28b9.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0108/user/9fc3ee55c1ee49577bdab12544b5abae610db6def962f8cd80fd755036b3dff5/i-img1200x1054-17564393336549bvfo742181.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-a863fea45b5b"],
       "tracks": [
@@ -1996,6 +2034,8 @@
       "artist": "TOKIO",
       "category": "single",
       "date": "2007-08-15",
+      "cover": "66aaf53e25ade17db26b0313.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0108/user/2d92a3a046b7971f5a8283693488056982d5b060c61e2177699c7d7bdd063852/i-img1200x900-175405504966542yr1ot35.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-3f9f59c83369", "https://web.archive.org/web/20150329220638id_/http://miyuki-lab.jp/disco/soft/ofsg_56.shtml"],
       "tracks": [
         {"position": "01", "title": "本日、未熟者", "songId": "本日、未熟者", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
@@ -2012,6 +2052,8 @@
       "artist": "大橋純子",
       "category": "album",
       "date": "2007-07-19",
+      "cover": "44a1431f8b646195261b4c2f.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3f/c7/29/3fc729cc-1ed4-25df-718a-555b1919b0ce/4988021815680.png/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-175b082cbfec", "https://www.vap.co.jp/ohashi/disc.html"],
       "tracks": [
@@ -2025,6 +2067,8 @@
       "artist": "徳永英明",
       "category": "single",
       "date": "2007-07-11",
+      "cover": "eab9d877c2bd9fcc2411418b.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/8c/06/96/8c069638-d9fd-790f-3df6-7a8bce20de21/00028945088365.rgb.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-2fe9fb650923", "https://www.tokunagaandtonys.com/musics/20122"],
       "tracks": [
@@ -2054,6 +2098,8 @@
       "artist": "山本潤子",
       "category": "album",
       "date": "2007-06-06",
+      "cover": "178db5f96fc6df712f12b1a3.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/c0/ac/25/c0ac251e-a169-2877-093a-ed901c8c73c4/00028945081960.rgb.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-c5456c9993bb", "https://www.universal-music.co.jp/yamamoto-junko/products/upch-1544/"],
       "tracks": [
@@ -2066,6 +2112,8 @@
       "artist": "中山うり",
       "category": "album",
       "date": "2007-05-23",
+      "cover": "641c5863a307f31a9c742559.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/users/9403e0d7bcd092e969e021aa730a77992f2bd296/i-img1200x1200-17922593634952vjlnh.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-805d4cf4a88a"],
       "tracks": [
@@ -2078,6 +2126,8 @@
       "artist": "諫山実生",
       "category": "album",
       "date": "2007-03-07",
+      "cover": "d8df41de5c1e4722c548cbb9.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/60/e9/71/60e97179-c9aa-b426-6ab2-bf9cda1efc4b/00094638994459.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-e22f9c4b304f", "https://www.universal-music.co.jp/isayama-mio/products/toct-26220/"],
       "tracks": [
@@ -2090,6 +2140,8 @@
       "artist": "クミコ",
       "category": "album",
       "date": "2007-02-21",
+      "cover": "dcd3632cd28c5b8f16e4c807.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/d8/15/2f/mzi.eokyglqk.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-c076608a2107", "https://web.archive.org/web/20150329213735id_/http://miyuki-lab.jp/disco/soft/ofal_53.shtml"],
       "tracks": [
         {"position": "01", "title": "十年", "songId": "十年", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "坂本昌之"},
@@ -2113,6 +2165,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2006-12-13",
+      "cover": "a135a7fe1cf3e02729b52ebd.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0108/user/522492c497cc46b2555f853f909ca940477796eda8459ea1db65e3f46a1eb6e6/i-img1200x1200-17548198912009cswlwe93473.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-e10c4c3bfa96"],
       "tracks": [
@@ -2125,6 +2179,8 @@
       "artist": "上杉昇",
       "category": "album",
       "date": "2006-12-06",
+      "cover": "ab61b0110da533f347ca770c.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/e5/09/1a/mzi.iwxlogkt.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-bf3a9ef4eae7", "https://wesugi.net/discography/170"],
       "tracks": [
@@ -2161,6 +2217,8 @@
       "artist": "坂本冬美",
       "category": "single",
       "date": "2006-11-01",
+      "cover": "eec67bb88a0ecc35a897e874.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/45/4a/5b/454a5b56-95dd-3693-8225-12c038c5c522/00600406810076.rgb.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-3a8b9cf9bf98"],
       "tracks": [
@@ -2174,6 +2232,8 @@
       "artist": "TOKIO",
       "category": "album",
       "date": "2006-10-18",
+      "cover": "03d64d015b3db63e32a535cf.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/dae4c5e8f1aa0df308202cd55d41ca6e40bd951e31a79dc5f015f6ec1f65be3a/i-img600x535-17857242598392gteljw683.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-5d023691b51e"],
       "tracks": [
@@ -2211,6 +2271,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2006-09-20",
+      "cover": "1898a28caa912c3daf3606d6.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/users/ac90d4361f58af629c68f9ca5eba2570f947303d/i-img1200x1200-1792647950421usse1t.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-c51e72d22a0a"],
       "tracks": [
@@ -2223,6 +2285,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2006-09-20",
+      "cover": "07289cf6208d78e66f4010d8.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0203/user/4de85e37f2cc010ee64b5d765ea5758a79581da8e31f1e79dbb068181bd11d56/i-img1200x900-17748440943366kafwaz73257.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-907cbc0bb97f"],
       "tracks": [
@@ -2235,6 +2299,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2006-09-20",
+      "cover": "6847ee6fc64b02770a987a13.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/users/b1f433666c8e026909f3771bda84947330245684/i-img1088x943-1794210527491uyd8n8.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-6dfc39e2cd7e"],
       "tracks": [
@@ -2247,6 +2313,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2006-09-20",
+      "cover": "d0814f7882714c98bb9f71e1.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0507/users/aa05ea4d03938cdd115355210c8fbfe40d8d911b/i-img1200x1200-1721369876o7vziw29567.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-5d30bb937a6b"],
       "tracks": [
@@ -2259,6 +2327,8 @@
       "artist": "工藤静香",
       "category": "single",
       "date": "2006-09-06",
+      "cover": "25142f149e31e34101d96c5e.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/d2/c1/a8/mzi.hlfxdbex.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-fe00a835c6eb", "https://web.archive.org/web/20150327023431id_/http://miyuki-lab.jp/disco/soft/ofsg_55.shtml"],
       "tracks": [
         {"position": "01", "title": "Clavis─鍵─", "songId": "Clavis─鍵─", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -2272,6 +2342,8 @@
       "artist": "徳永英明",
       "category": "album",
       "date": "2006-08-30",
+      "cover": "5d443e7e916812ead6e6cd4b.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0107/user/d532606cff52b2e113a31cdd29e70977b70039ddb506c816839b7974f2742e47/i-img1200x1200-17522917831208rz00y819408.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-b2bf8c90fc07"],
       "tracks": [
@@ -2313,6 +2385,8 @@
       "artist": "華原朋美",
       "category": "single",
       "date": "2006-07-05",
+      "cover": "fcb88db9956b7c3ae10d6c7e.jpg",
+      "coverSource": "http://st.cdjapan.co.jp/pictures/l/02/31/UMCK-5149.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-f37fb7de0bea", "https://web.archive.org/web/20150328222902id_/http://miyuki-lab.jp/disco/soft/ofsg_53.shtml"],
       "tracks": [
         {"position": "01", "title": "あのさよならにさよならを", "songId": "あのさよならにさよならを", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -2327,6 +2401,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2006-06-14",
+      "cover": "a96ca1b5912b9c0c90ce69cc.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/users/805db8eccf5a49220b736e0c002820708f73ce27/i-img391x391-179702057103050kwf9.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-01abeb80bd45"],
       "tracks": [
@@ -2385,6 +2461,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2006-02-22",
+      "cover": "6f131ca15d976da79cc4b6d4.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/6c7c9986c6ea08977d57e32f166976a375894223de91a60f8a99af312987e41c/i-img192x190-179203380851166knny7158930.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-a678ff4f3ca4"],
       "tracks": [
@@ -2397,6 +2475,8 @@
       "artist": "岩崎宏美",
       "category": "album",
       "date": "2006-02-22",
+      "cover": "a823a4ba6d8576e77ea5b769.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f3/4c/31/f34c3107-1a6f-d125-6e6f-5ea52a63c407/cover.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-27afeef925e8"],
       "tracks": [
@@ -2423,6 +2503,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2005-12-21",
+      "cover": "96a5387a38782edd6ba117aa.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0108/user/522492c497cc46b2555f853f909ca940477796eda8459ea1db65e3f46a1eb6e6/i-img1200x1200-17548198912009cswlwe93473.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-74db22577f28"],
       "tracks": [
@@ -2435,6 +2517,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2005-11-23",
+      "cover": "abbf4d879397011b4e98d542.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0506/users/daed0633e0a751166e9622e3d9f90c7793280c17/i-img1125x976-171823275104eiqk7.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-f665c4e8504f"],
       "tracks": [
@@ -2484,6 +2568,8 @@
       "artist": "槙原敬之",
       "category": "album",
       "date": "2005-09-28",
+      "cover": "b0a213433ba858661dfe10fb.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/c82ba8ab300ed5076307493bda40ca673aaa4eea02f3b3193b3554cecdc17502/i-img500x500-17848740890267zapqei11128.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-1a32bf705990"],
       "tracks": [
@@ -2496,6 +2582,8 @@
       "artist": "徳永英明",
       "category": "album",
       "date": "2005-09-14",
+      "cover": "4b0115ca8a4657b97918c7ca.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/users/f94e33e8add1e6dc5487e1abec53e84b9b66fee8/i-img1200x1200-17969113406378etzra.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-c1259b3c6df3"],
       "tracks": [
@@ -2508,6 +2596,8 @@
       "artist": "山中千尋",
       "category": "album",
       "date": "2005-09-07",
+      "cover": "3a2d8333537306eb2b116453.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/70c2966423992e7d7fe374c8a0edcd0deb46a08729741d37a99c8066e37db9ae/i-img1200x1200-17971623630119k6cbjk35.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-698a4f078a55"],
       "tracks": [
@@ -2558,6 +2648,8 @@
       "artist": "岩崎宏美",
       "category": "single",
       "date": "2005-03-24",
+      "cover": "272740679844c75e59b1d986.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/08/9f/7d/089f7df0-ae51-d4b8-f61a-b03d3e9b7fb0/cover.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-49c417e7784d", "https://web.archive.org/web/20150328222629id_/http://miyuki-lab.jp/disco/soft/ofsg_52.shtml"],
       "tracks": [
         {"position": "01", "title": "ただ・愛のためにだけ", "songId": "ただ・愛のためにだけ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "西脇辰弥"},
@@ -2646,6 +2738,8 @@
       "artist": "清水ミチコ",
       "category": "album",
       "date": "2005-02-23",
+      "cover": "44b910a15c7095e3677764d5.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c5/0c/11/c50c119e-00d2-69d7-9dd8-f8c75622a084/jacket_MHCL00489B00Z_550.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-497faba2cf23"],
       "tracks": [
@@ -2686,6 +2780,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2004-12-15",
+      "cover": "ef023c799fec34992ea48c64.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0101/users/40055c2c9cf2555891f87ddf345d316cf2f02a5a/i-img589x589-1736685256302uhqpcj.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-a145f37fc188"],
       "tracks": [
@@ -2739,6 +2835,8 @@
       "artist": "岩代太郎",
       "category": "compilation",
       "date": "2004-11-24",
+      "cover": "1c2702af3929a57a2b9b4523.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0110/user/32df03944814c9def4310c814d7d24d11e5dbf727a30527cd6d3c949fe5b3047/i-img1200x900-17614229299447z2swv63659.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-8b35e99e6af0"],
       "tracks": [
@@ -2776,6 +2874,8 @@
       "artist": "Bank Band",
       "category": "album",
       "date": "2004-10-20",
+      "cover": "e0e6bb32e2804d6cade2f971.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0205/users/69c8939e83579eab052336726a9dade305407839/i-img1200x1200-1777881943130rgsln7.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-4f9d70cf8ecb"],
       "tracks": [
@@ -2825,6 +2925,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2004-06-23",
+      "cover": "58261bde443c127fbf70e4c2.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/users/b2baf7a6ed68d36e9ff265eff43de82a84755b94/i-img1200x1200-17976846766927exajf.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-6536dba1c645"],
       "tracks": [
@@ -2861,6 +2963,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2004-03-31",
+      "cover": "38d9dd72220d799e617397ac.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/872c1e33cad679a0d4fb540384887cc2c34b4fb01096157ca5ec312df1fe2d8c/i-img1200x1200-17862390701471qxwlfb4629.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-bf75385fba98"],
       "tracks": [
@@ -2873,6 +2977,8 @@
       "artist": "柴咲コウ",
       "category": "album",
       "date": "2004-02-11",
+      "cover": "77d888c3472b02bf592d324a.jpg",
+      "coverSource": "http://st.cdjapan.co.jp/pictures/l/07/44/UPCH-1327.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-6d5fbfcb8757", "https://web.archive.org/web/20051103124242id_/http://www.miyuki-lab.jp:80/disco/soft/ofal_50.shtml"],
       "tracks": [
         {"position": "01", "title": "Fantasista", "lyricist": "柴咲コウ", "composer": "Jin Nakamura", "arranger": "CHOKKAKU"},
@@ -2895,6 +3001,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2004-01-28",
+      "cover": "0fa3d49ca446c2fc8790624e.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/0c9a13735265e27674baa1c583bc9e972de00d0d8fbb7b291e690f0265273f6c/i-img1200x900-1796689047138128mwyybv29.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-9cf5715d1ff6"],
       "tracks": [
@@ -2907,6 +3015,8 @@
       "artist": "由紀さおり&安田祥子",
       "category": "single",
       "date": "2003-12-17",
+      "cover": "d7f27a0a09f2ed781a62d4e9.jpg",
+      "coverSource": "http://st.cdjapan.co.jp/pictures/l/08/37/TOCT-4657.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-dc1c9d176590", "https://web.archive.org/web/20150328223309id_/http://miyuki-lab.jp/disco/soft/ofsg_51.shtml"],
       "tracks": [
         {"position": "A-01", "title": "帰省", "songId": "帰省", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "坂田晃一・若草恵"},
@@ -2947,6 +3057,8 @@
       "artist": "岩崎宏美",
       "category": "album",
       "date": "2003-11-26",
+      "cover": "eac3c6ed1736ba91e437040e.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f5/60/c8/f560c8c5-a039-b402-2f64-d76aaa46c33f/cover.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-c5139977e685"],
       "tracks": [
@@ -2959,6 +3071,8 @@
       "artist": "小原孝",
       "category": "album",
       "date": "2003-11-19",
+      "cover": "47dcd59c54e84ae4102f755f.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d1/d6/e4/d1d6e492-8848-fc2d-360f-68e802e74fb7/00094633314955.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-24ad8d845e92"],
       "tracks": [
@@ -2993,6 +3107,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2003-10-22",
+      "cover": "9504dc74f7f79a635585fe06.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0201/user/6c7c9986c6ea08977d57e32f166976a375894223de91a60f8a99af312987e41c/i-img300x298-17678417028169d7rmub36.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-8fc8f308328f"],
       "tracks": [
@@ -3005,6 +3121,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2003-10-01",
+      "cover": "e0e99d2020bfe8cedd4b3ed8.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/c997d5e3f525aec620b0818ffe4789577db9c035635a4cc807c8405dc185c176/i-img200x200-17906487603746gdljm5210064.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-356f424c0d28"],
       "tracks": [
@@ -3017,6 +3135,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2003-10-01",
+      "cover": "80d7a4d68b30f3921ee95d09.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/c997d5e3f525aec620b0818ffe4789577db9c035635a4cc807c8405dc185c176/i-img200x200-17906481655524ufolkc269908.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-12cf833828dd"],
       "tracks": [
@@ -3053,6 +3173,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2003-09-18",
+      "cover": "ebcf66c2780dda0a0f0d68e5.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/users/ba63ec3607c7bc7c4487989eef80e8cc8197d8f3/i-img1200x1200-1787463743068pur88t.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-07045bb041b1", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba023.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba030.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba058.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba080.shtml"],
       "tracks": [
@@ -3080,6 +3202,8 @@
       "artist": "深町純",
       "category": "album",
       "date": "2003-09-10",
+      "cover": "da3856c6ae00531e5c3c4042.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/0f53452fb748bdf108f5e60ff6a8c9f55c2f4a5c4299dafc33157ac73d14e369/i-img1000x1000-17905934236140pxb2hj17597.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-77977921ba22"],
       "tracks": [
@@ -3105,6 +3229,8 @@
       "artist": "柴咲コウ",
       "category": "single",
       "date": "2003-09-03",
+      "cover": "565b44f40f5b215abf2e0428.jpg",
+      "coverSource": "http://st.cdjapan.co.jp/pictures/l/08/18/UPCH-5206.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-d6b2dd7f91f1", "https://web.archive.org/web/20150328221437id_/http://miyuki-lab.jp/disco/soft/ofsg_50.shtml"],
       "tracks": [
         {"position": "01", "title": "思い出だけではつらすぎる", "songId": "思い出だけではつらすぎる", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "千住明"},
@@ -3119,6 +3245,8 @@
       "artist": "TV Soundtrack",
       "category": "album",
       "date": "2003-08-20",
+      "cover": "70e1fe9132e0207136616a5e.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/users/810718a092d964513f5b8c9edee5eedf02cd08ce/i-img1200x1200-1796433695302ils8ki.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-6c12feec44de"],
       "tracks": [
@@ -3131,6 +3259,8 @@
       "artist": "女子十二楽坊",
       "category": "album",
       "date": "2003-07-24",
+      "cover": "d50c50b8a3cba5069804631b.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/efddc4b495061575cf834fbe79ac3a047c5d8fc359f63643b7916fd3ad74a41b/i-img1083x985-17953870828586ql4sjp36.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-aec2607afd72"],
       "tracks": [
@@ -3143,6 +3273,8 @@
       "artist": "リチャード・クレイダーマン",
       "category": "album",
       "date": "2003-07-23",
+      "cover": "2de387344ebb8d1daa9eb668.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/198cfc0a5cb6f32aa8349c20260ca94d1191c485e88069123a09a6e0dade4e01/i-img1200x1200-17821782143523mhfdvr32240.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-be8aed289afc"],
       "tracks": [
@@ -3172,6 +3304,8 @@
       "artist": "緒方恵美",
       "category": "album",
       "date": "2003-07-02",
+      "cover": "13a37eff6abd60ca2c89fcff.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/95/6c/76/956c76d7-6235-69ac-e81c-6e000047ffdc/LACA-5184.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-79185272d8d5"],
       "tracks": [
@@ -3184,6 +3318,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2003-03-26",
+      "cover": "283ebd8ca463fb528cfd352e.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/users/8dc5474744e6231c5c7844e0608c1438d5c58018/i-img1200x1200-1794733579868nhetjl.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-79bdd6478e79"],
       "tracks": [
@@ -3196,6 +3332,8 @@
       "artist": "岩崎宏美",
       "category": "album",
       "date": "2003-03-21",
+      "cover": "4669e909e2a281f05bb408d4.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7c/7c/d2/7c7cd24e-7eaf-d8e2-2bf3-569b9da0d34f/cover.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-59a4ab6db723"],
       "tracks": [
@@ -3208,6 +3346,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2003-03-19",
+      "cover": "6649384b6eb1cd80adbfb7b8.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/772a526f9d7544bce584f3e3cde20528573f2eb867a7a1e2cf5fe6cd14c22644/i-img1200x900-17903784451533hcci6433.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-f6e59ffdd9e2"],
       "tracks": [
@@ -3220,6 +3360,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2003-03-19",
+      "cover": "20a8eb1d1e3ef86c73afd30a.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/users/f09e31d3aba9295b9a755c0de62ce531d12861a0/i-img1200x1008-178532671364681ujhi.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-8a130dfe7125"],
       "tracks": [
@@ -3232,6 +3374,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2003-02-19",
+      "cover": "d13e6f100ba7793891eb4c33.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/6fad47c52bb1f60fbb300c33d30e709b280203a89545bbb8ab91deb81a8fa95a/i-img267x229-17851416568994qmbygr35.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-fcb496136a81"],
       "tracks": [
@@ -3244,6 +3388,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2003-02-19",
+      "cover": "b3bd7ce4911499c971acf839.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0112/user/4de85e37f2cc010ee64b5d765ea5758a79581da8e31f1e79dbb068181bd11d56/i-img1200x900-17656826381553pjfpzp98764.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-e797fff83955"],
       "tracks": [
@@ -3256,6 +3402,8 @@
       "artist": "Various Artists",
       "category": "album",
       "date": "2003-01-29",
+      "cover": "f52188999417cc1ac44ddd06.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0203/users/f0bd8a4cd0ae250310b3c98ab3aa65f6faef683d/i-img1200x1200-177435867436280owln.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-c84b62cd1b9b"],
       "tracks": [
@@ -3268,6 +3416,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2002-12-11",
+      "cover": "98a68646057fdebddaa54145.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/b4aa62627df514e814e5bc14ddd90a5a1d7bd2166778582d018de69c00b5c2bf/i-img231x230-178610438076726ml63935.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-7242cde9dfe5"],
       "tracks": [
@@ -3280,6 +3430,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2002-12-04",
+      "cover": "7b93dbd6184d6ea5dd254266.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/125df64b2f289df696a3f7ca7bc06b6f75fec587cb915e3f8f590bf07a81053f/i-img640x480-17837382242795qr7l6c35.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-6b4e3317a73a"],
       "tracks": [
@@ -3292,6 +3444,8 @@
       "artist": "HEAVY HITTER ♀",
       "category": "album",
       "date": "2002-11-20",
+      "cover": "d71ab585307f04d02e370b6d.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/c34ec6cb7be3a051bd57616782230cecac84a516ee789f8d2eb48934e2e2bdf6/i-img958x1200-178905042628504zprc6728.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-64c891a0bd64"],
       "tracks": [
@@ -3304,6 +3458,8 @@
       "artist": "桂銀淑",
       "category": "album",
       "date": "2002-11-16",
+      "cover": "65f5202c75baa1aaac076b36.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0108/user/4de85e37f2cc010ee64b5d765ea5758a79581da8e31f1e79dbb068181bd11d56/i-img1200x900-17547179578461gxzcny123193.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-95faf5ca692c"],
       "tracks": [
@@ -3316,6 +3472,8 @@
       "artist": "中西圭三",
       "category": "album",
       "date": "2002-11-13",
+      "cover": "9cefc998145010d59fcde792.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/c62456ea98852c18517b1e7536599c67dd1bd72335e8d1b46350a7a617b744d9/i-img1155x983-17886337374468w9lklo206.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-06d36f5ec26a"],
       "tracks": [
@@ -3328,6 +3486,8 @@
       "artist": "工藤静香",
       "category": "album",
       "date": "2002-10-30",
+      "cover": "5dd330bb5cbd7272957bf223.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0108/user/38aa4ea712d090a4288377dd3824f854fbf445dbfcc856f3ac8e9599b231c7eb/i-img413x363-17560538172215cfgft8524.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-eca6dab69156", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba058.shtml"],
       "tracks": [
@@ -3340,6 +3500,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2002-10-23",
+      "cover": "774090ec1519b0893dec6bd1.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/d7bc1fb31e5eda7424554728a38c15438c4056598f6f42b83d8696087cc050bc/i-img1200x1200-17837227654180wxymqg34609.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-351cdb8ca0f4"],
       "tracks": [
@@ -3415,6 +3577,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "2002-07-24",
+      "cover": "b36bceba03bff21de5361588.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/eb2bf44b605cdeca577f805138934e6ecd02e51e173486cff0b2bfc9bf684d51/i-img1200x1019-17900884148737kvqbnr38.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-8f0fac2d24f6"],
       "tracks": [
@@ -3427,6 +3591,8 @@
       "artist": "福山雅治／FUKUYAMA ENGINEERING GOLDEN OLDIES CLUB BAND",
       "category": "album",
       "date": "2002-06-26",
+      "cover": "a3d0ca996eabf64cbda17089.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/34491d980970acdaabd627010dffe02d360979b24feabd089bd38789b40da9f8/i-img200x178-17954025428476x9nm2r1738.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-2f950a9168ae"],
       "tracks": [
@@ -3439,6 +3605,8 @@
       "artist": "Various Artists",
       "category": "album",
       "date": "2002-05-29",
+      "cover": "92341c372741836e26b2853a.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/c82ba8ab300ed5076307493bda40ca673aaa4eea02f3b3193b3554cecdc17502/i-img450x392-178064334615947ovvst5334.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-c30c341097b5"],
       "tracks": [
@@ -3451,6 +3619,8 @@
       "artist": "シルヴィ・バルタン",
       "category": "album",
       "date": "2002-05-22",
+      "cover": "c6ae17cbcfd858b688cead6e.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/4c54793a1f9af0a80024fb14a48025a0ad6cec499239971f25d90faf003b084e/i-img1200x1200-17939442902869ha3vjf33177.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-1f54b3deb9da"],
       "tracks": [
@@ -3501,6 +3671,8 @@
       "artist": "市井紗耶香 with 中澤裕子",
       "category": "album",
       "date": "2001-11-29",
+      "cover": "b4e4a923a5c0d3826b8d98e2.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/users/6a8fd15ca3718ec317bf85a4a7b9b9ffd7f6e24c/i-img1200x1200-1783991419941lzli34.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-257ec46905bc", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba058.shtml"],
       "tracks": [
@@ -3513,6 +3685,8 @@
       "artist": "Chihiro Yamanaka Trio",
       "category": "album",
       "date": "2001-10-05",
+      "cover": "fd43666b06e8bc2d1fc406e0.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/users/292a5dd3aba4d6f1abf9917d291c875a9ec5a465/i-img1200x1200-1788515312036v68g0t.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-b22de42a2840"],
       "tracks": [
@@ -3561,6 +3735,8 @@
       "artist": "Ｎｏｎ",
       "category": "album",
       "date": "2001-07-25",
+      "cover": "c8b797dfe8fb33acd1b5cc6f.jpg",
+      "coverSource": "http://st.cdjapan.co.jp/pictures/l/07/21/TECN-30721.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-b617bc0e3aa3", "https://web.archive.org/web/20150327023545id_/http://miyuki-lab.jp/disco/soft/ofal_49.shtml"],
       "tracks": [
         {"position": "01", "title": "青い翼", "lyricist": "Ｎｏｎ", "composer": "Ｎｏｎ", "arranger": "澤近泰輔"},
@@ -3581,6 +3757,8 @@
       "artist": "小原孝",
       "category": "album",
       "date": "2001-07-18",
+      "cover": "d4c097e63fe19cc612e748ec.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/36/94/11/36941181-82ef-b12f-945b-890432f1ce08/00094631460654.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-1eae3cfe7564"],
       "tracks": [
@@ -3629,6 +3807,8 @@
       "artist": "由紀さおり・安田祥子",
       "category": "album",
       "date": "2000-09-27",
+      "cover": "5546aaada576aa3378f4a27a.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/46/1b/3b/461b3bef-c3b7-6e78-2c5e-14fd95ec28f9/26UMGIM19562.rgb.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-f0e0f02fb426", "https://web.archive.org/web/20150327105444id_/http://miyuki-lab.jp/disco/soft/ofal_48.shtml"],
       "tracks": [
         {"position": "01", "title": "Beautiful flower", "lyricist": "加藤登紀子", "composer": "加藤登紀子", "arranger": "坂田晃一"},
@@ -3651,6 +3831,8 @@
       "artist": "安田一葉",
       "category": "album",
       "date": "2000-08-23",
+      "cover": "08b91f0cb5d7b163928c9abb.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/users/060e70f8a26c4dba6d94bc3c9da4dc7b94e09948/i-img1200x900-17949219980857ejse5.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-12c5c87f4ccf"],
       "tracks": [
@@ -3702,6 +3884,8 @@
       "artist": "薬師丸ひろ子",
       "category": "single",
       "date": "2000-02-23",
+      "cover": "1a9576fcdb662c2cfd6a4a30.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/b4db544c89bd1b87f20af25af90286687e534a789bd21e9f748afa8631ed2c75/i-img1200x1200-17815884823551gve3kj397.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-f006f659e8c7", "https://web.archive.org/web/20150328223213id_/http://miyuki-lab.jp/disco/soft/ofsg_49.shtml"],
       "tracks": [
         {"position": "01", "title": "Love holic", "lyricist": "松本隆", "composer": "宇徳敬子", "arranger": "西平彰"},
@@ -3766,6 +3950,8 @@
       "artist": "アンディ・エズリン・トリオ",
       "category": "album",
       "date": "1999-11-17",
+      "cover": "3ae266dda3027aa4153342b2.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9f/3c/8b/9f3c8b95-e7c7-4317-ae6a-873a3bc4d8c2/mzi.pniacnlg.tif/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-0f0330e7ce00"],
       "tracks": [
@@ -3842,6 +4028,8 @@
       "artist": "工藤静香",
       "category": "album",
       "date": "1998-11-18",
+      "cover": "4baac88535339d10d779650c.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/16/f8/0d/mzi.iicjxwgs.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-bdcec1232893", "https://web.archive.org/web/20150327105235id_/http://miyuki-lab.jp/disco/soft/ofal_47.shtml"],
       "tracks": [
         {"position": "01", "title": "in the sky", "note": "（Text in English）", "lyricist": "ЯK・高尾直樹（訳詞）", "composer": "ЯK", "arranger": "澤近泰輔"},
@@ -3888,6 +4076,8 @@
       "artist": "槙原敬之",
       "category": "album",
       "date": "1998-10-28",
+      "cover": "1a259bd383f7ab202fdccbdc.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/e5/69/4f/e5694f82-d8fb-fe3a-eff8-03aca5ebe381/jacket_SRCL04387B00Z_550.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-8ad226214459"],
       "tracks": [
@@ -3930,6 +4120,8 @@
       "artist": "小原孝",
       "category": "album",
       "date": "1998-08-21",
+      "cover": "86ed31bf9949c9be148fb89b.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/7a/c2/5e/7ac25eb6-a806-1201-fbe7-336fee0cafe2/00094631410956.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-2754cee9cdb9"],
       "tracks": [
@@ -3976,6 +4168,8 @@
       "artist": "工藤静香",
       "category": "single",
       "date": "1998-02-18",
+      "cover": "c09f77c9206bccfd8ee8c76d.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/67/b7/98/mzi.pxarfvfv.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-8cb1f88197c1", "https://web.archive.org/web/20150328222153id_/http://miyuki-lab.jp/disco/soft/ofsg_47.shtml"],
       "tracks": [
         {"position": "01", "title": "雪・月・花", "songId": "雪・月・花", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -4004,6 +4198,8 @@
       "artist": "竹中直人",
       "category": "album",
       "date": "1997-11-25",
+      "cover": "286edaba02369f09fa0dc9f5.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0201/user/f2c10b87d9f607e825307d38179abaf56549089bfac9c42168410c09a154d11a/i-img1200x1200-17697282861561ocqf7l35.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-96eb0410a4bc", "https://web.archive.org/web/20150327105124id_/http://miyuki-lab.jp/disco/soft/ofal_46.shtml"],
       "tracks": [
         {"position": "01", "title": "STARDUST", "composer": "Hoagy Carmichael", "arranger": "瀬尾一三"},
@@ -4038,6 +4234,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "1997-11-19",
+      "cover": "0672de9629eb18f2879cd2a4.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/4de85e37f2cc010ee64b5d765ea5758a79581da8e31f1e79dbb068181bd11d56/i-img1200x900-17836670187070xg7f7w64853.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-ca5f22d6c886", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba041.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba053.shtml"],
       "tracks": [
@@ -4061,6 +4259,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "1997-11-19",
+      "cover": "e1662c584de4322413e48867.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/be1fadc1d7f4dc35c1f8c4fcddd295639c0eaded6d463faa6b3104c091d65555/i-img1200x900-17825327092161p03yes178568.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-c638df03af4c", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba027.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba080.shtml"],
       "tracks": [
@@ -4084,6 +4284,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "1997-11-19",
+      "cover": "ee8089d0a3296069769c77d7.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/be1fadc1d7f4dc35c1f8c4fcddd295639c0eaded6d463faa6b3104c091d65555/i-img1200x900-17821866754789sbeqix742.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-b38aacbea30f", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba023.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba051.shtml"],
       "tracks": [
@@ -4107,6 +4309,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "1997-11-19",
+      "cover": "4957ded977168d737234e3de.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/980807cc6e70ec686a170632dab162c757b44a67df205197141c34cd302cfac4/i-img1024x768-17857440268212hm3odo123693.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-75b162a5a86a", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba038.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba058.shtml"],
       "tracks": [
@@ -4130,6 +4334,8 @@
       "artist": "石嶺聡子",
       "category": "album",
       "date": "1997-11-19",
+      "cover": "6f6a41000fb34ca7a3bdc191.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/6a/06/ec/6a06ec10-8f33-789c-59ef-84dcf58706e4/00094631346958.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-4e9eed6891a3", "https://web.archive.org/web/20150401031349id_/http://miyuki-lab.jp/disco/soft/ofal_45.shtml"],
       "tracks": [
         {"position": "01", "title": "私らしく", "lyricist": "遠藤京子", "composer": "遠藤京子", "arranger": "小林信吾"},
@@ -4150,6 +4356,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "1997-11-19",
+      "cover": "79162024aa3ebe46cbb25a04.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/980807cc6e70ec686a170632dab162c757b44a67df205197141c34cd302cfac4/i-img1024x768-17857431284970kgnlqm15698.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-454ea91dd3e7", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba030.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba040.shtml"],
       "tracks": [
@@ -4207,6 +4415,8 @@
       "artist": "王菲",
       "category": "album",
       "date": "1997-11-07",
+      "cover": "9a76f356dd927aad576b6fe1.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/0f53452fb748bdf108f5e60ff6a8c9f55c2f4a5c4299dafc33157ac73d14e369/i-img1000x1000-179741925840783yq23414831.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-45de287a04dc", "https://web.archive.org/web/20150328221035id_/http://miyuki-lab.jp/disco/soft/ofal_44.shtml"],
       "tracks": [
         {"position": "01", "title": "いじっぱり", "note": "（麻酔/PERVERSITY）", "lyricist": "林夕", "composer": "周鳳嶺", "arranger": "Adrian Chan"},
@@ -4309,6 +4519,8 @@
       "artist": "三代目魚武濱田成夫",
       "category": "album",
       "date": "1997-05-26",
+      "cover": "803fd5b7a7b9a0f654adc325.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/a2/3d/a0/a23da084-daaa-8655-21c7-927a5522ea3a/PCCA_01111.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-6ed8dfada522"],
       "tracks": [
@@ -4322,6 +4534,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "1997-05-21",
+      "cover": "67cbff4684a41d897fa03524.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/c0/99/28/mzi.skebkumc.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-4ac7c5858941"],
       "tracks": [
@@ -4351,6 +4565,8 @@
       "artist": "工藤静香",
       "category": "album",
       "date": "1996-12-16",
+      "cover": "c56a2ad032af3006c405b5ca.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/e5ea957dc8e7375759b058e161a1ed49f7797f849dc26abb0b90f5ca122ce83a/i-img1200x1200-17838460960573lw9v6t16891.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-243f9c23e37b", "https://web.archive.org/web/20150329221003id_/http://miyuki-lab.jp/disco/soft/ofal_42.shtml"],
       "tracks": [
         {"position": "1-01", "title": "FU-JI-TSU", "songId": "FU-JI-TSU", "lyricist": "中島みゆき", "composer": "後藤次利", "arranger": "後藤次利"},
@@ -4401,6 +4617,8 @@
       "artist": "工藤静香",
       "category": "single",
       "date": "1996-11-07",
+      "cover": "86821b24f6a26baf76a0df57.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/b0/62/19/mzi.caclfoet.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-c0b4c8336517", "https://web.archive.org/web/20150327105448id_/http://miyuki-lab.jp/disco/soft/ofsg_44.shtml"],
       "tracks": [
         {"position": "01", "title": "激情", "songId": "激情", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -4452,6 +4670,8 @@
       "artist": "フジテレビ・アナウンサー",
       "category": "album",
       "date": "1996-10-21",
+      "cover": "2ee371803ea715bb3786be4b.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/eaa1d4d41f693b86da194c814a97554fc748345e39aa3af9a1dea94537f31403/i-img1143x1052-17891357902642gn5i4d18167.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-8bee2ce8f1da"],
       "tracks": [
@@ -4487,6 +4707,8 @@
       "artist": "三代目魚武濱田成夫",
       "category": "album",
       "date": "1996-03-21",
+      "cover": "6b79be0d6fce295ab893a1a2.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/89/42/07/mzi.qbjgnnuc.tif/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-ca0566c93779"],
       "tracks": [
@@ -4526,6 +4748,8 @@
       "artist": "坂本冬美",
       "category": "album",
       "date": "1995-12-13",
+      "cover": "2fd15b40ff659f984ae9c3bf.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/0e1af9954d78edd6a101d958acfe5b1692139bfdaa57cc6a1efd6bef7984a16c/i-img1200x1041-178125712490658cnuae165191.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-2eba1569a687"],
       "tracks": [
@@ -4650,6 +4874,8 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "1995-03-01",
+      "cover": "7c309acc72cc1facfbbda568.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0104/user/dc763ffc942e6d6a941aae8361e1c7e2368ab'",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-0194a1fc8c60", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba040.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba058.shtml"],
       "tracks": [
@@ -4748,6 +4974,8 @@
       "artist": "高倉健＆裕木奈江",
       "category": "single",
       "date": "1994-10-21",
+      "cover": "98a98184055a0d6296ee08da.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3b/56/27/3b5627e0-3704-943b-d910-5c4f8cd8b729/jacket_SRDL03943B00Z_550.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-789a55f98bb8", "https://web.archive.org/web/20150327033100id_/http://miyuki-lab.jp/disco/soft/ofsg_43.shtml"],
       "tracks": [
         {"position": "01", "title": "あの人に似ている", "songId": "あの人に似ている", "lyricist": "さだまさし 中島みゆき", "composer": "さだまさし 中島みゆき", "arranger": "渡辺俊幸"},
@@ -4762,6 +4990,8 @@
       "artist": "パトリック・ヌュジェ&ビストロ・テンポ",
       "category": "album",
       "date": "1994-10-21",
+      "cover": "903ce6acd5e2a77f9e626158.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0111/user/12022d285969f904a0407042501ccb3675d2bd7633d528dc655f2b90492a1f8c/i-img640x480-17625205966361rejv7i190396.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-320d95637900"],
       "tracks": [
@@ -4806,6 +5036,8 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "1994-08-10",
+      "cover": "29841db75e037273034ee882.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0302/users/775757806e18902b797791069dbc327f9a6439f3/i-img1200x1062-1644035812f3ngtr442484.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-74e0c12d2849", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba058.shtml"],
       "tracks": [
@@ -4830,6 +5062,8 @@
       "artist": "西田ひかる",
       "category": "album",
       "date": "1994-08-03",
+      "cover": "aa1a0dfa4a8bb20bb710491a.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/39/e1/72/mzi.mrcdihup.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-1d28564d438b", "https://web.archive.org/web/20150328223143id_/http://miyuki-lab.jp/disco/soft/ofal_40.shtml"],
       "tracks": [
         {"position": "01", "title": "恋のかたち", "lyricist": "来生えつこ", "composer": "Nieve", "arranger": "重実徹"},
@@ -4848,6 +5082,8 @@
       "artist": "西田ひかる",
       "category": "single",
       "date": "1994-05-20",
+      "cover": "503af3b84eae4430d4b76045.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/6b/26/65/dj.hjraccsn.tiff/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-601b5da0814b", "https://web.archive.org/web/20150329214924id_/http://miyuki-lab.jp/disco/soft/ofsg_42.shtml"],
       "tracks": [
         {"position": "01", "title": "きっと愛がある", "songId": "きっと愛がある", "lyricist": "中島みゆき", "composer": "朝倉紀幸", "arranger": "小林信吾・斉藤ノブ"},
@@ -4909,6 +5145,8 @@
       "artist": "雪村いづみ",
       "category": "album",
       "date": "1994-04-08",
+      "cover": "d3911913479d185915a95623.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0110/users/4be79ea92d639708b761bab0e2fa8dd3ee5b8a67/i-img1200x1200-176180949823527unzq.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-26acb16e6d8f", "https://web.archive.org/web/20150328221409id_/http://miyuki-lab.jp/disco/soft/ofal_39.shtml"],
       "tracks": [
         {"position": "01", "title": "可愛いい女", "lyricist": "松本一起", "composer": "南こうせつ", "arranger": "鷲巣詩郎"},
@@ -5008,6 +5246,8 @@
       "artist": "パトリシア・カース",
       "category": "album",
       "date": "1993-06-21",
+      "cover": "e704fa97211b9e47c6918d9e.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/3fa2355acd667c8f19081074644dd45318bb1c9e31720002dc39697d79c35d36/i-img1200x1045-17886516617834zccqvb6770.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-d09fa35915ec", "https://web.archive.org/web/20150327042300id_/http://miyuki-lab.jp/disco/soft/ofal_38.shtml"],
       "tracks": [
         {"position": "01", "title": "あなたのいない海", "note": "（Y'avait tant d'etoiles）", "lyricist": "Joelle Kopf", "composer": "Michel Amsellem", "arranger": "Robin Millar"},
@@ -5034,6 +5274,8 @@
       "artist": "中江有里",
       "category": "album",
       "date": "1993-05-21",
+      "cover": "cd90a3630d195b2c26c1a261.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0202/user/8253f7189e89a110507cfdae897d97534cea21e9fd7837783c69bc07b9f6a52f/i-img600x600-17718495152752ps0ajx430.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-45cadf3ad846", "https://web.archive.org/web/20150329220825id_/http://miyuki-lab.jp/disco/soft/ofal_37.shtml"],
       "tracks": [
         {"position": "01", "title": "週末の午後", "lyricist": "PROJECT MOONLIGHT CAFE", "composer": "PROJECT MOONLIGHT CAFE", "arranger": "PROJECT MOONLIGHT CAFE"},
@@ -5070,6 +5312,8 @@
       "artist": "工藤静香",
       "category": "album",
       "date": "1993-04-01",
+      "cover": "3140482520ad83ec8af04d3f.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/81/a1/60/mzi.euseasen.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-eaf218ec3a7c", "https://web.archive.org/web/20150329213848id_/http://miyuki-lab.jp/disco/soft/ofal_36.shtml"],
       "tracks": [
         {"position": "01", "title": "さよならLONELY これっきりLONELY", "lyricist": "松井五郎", "composer": "後藤次利", "arranger": "後藤次利"},
@@ -5090,6 +5334,8 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "1993-02-15",
+      "cover": "5ffd61230fb2d9b5b8c9949d.jpg",
+      "coverSource": "https://media.karousell.com/media/photos/products/2025/8/21/zzz_cd__1755783609_587e49a4_progressive.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-75399df40d63", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba040.shtml"],
       "tracks": [
@@ -5115,6 +5361,8 @@
       "artist": "工藤静香",
       "category": "single",
       "date": "1993-02-03",
+      "cover": "230fdd01dd5cbb4bf32c7782.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/dd/aa/44/mzi.hiipivtk.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-94fcdf165327", "https://web.archive.org/web/20150327042249id_/http://miyuki-lab.jp/disco/soft/ofsg_41.shtml"],
       "tracks": [
         {"position": "01", "title": "慟哭", "songId": "慟哭", "lyricist": "中島みゆき", "composer": "後藤次利", "arranger": "後藤次利・高尾直樹"},
@@ -5140,6 +5388,8 @@
       "artist": "中江有里",
       "category": "single",
       "date": "1992-11-21",
+      "cover": "24aad3ebf2595706111c6936.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/40cc46d87db9f0d95ff7621c746da88413a39474f522ff4d7b7951187dca2984/i-img1200x1200-17917050904085bgybmv8284.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-594245dd5c0d", "https://web.archive.org/web/20150327104801id_/http://miyuki-lab.jp/disco/soft/ofsg_40.shtml"],
       "tracks": [
         {"position": "01", "title": "風の姿", "songId": "風の姿", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "山川恵津子"},
@@ -5153,6 +5403,8 @@
       "artist": "森山良子",
       "category": "album",
       "date": "1992-10-21",
+      "cover": "671a83bac47c3b69f6a519fb.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/71/a7/fc/71a7fc39-7e23-647a-8a9c-6306630ed12c/4547366619546.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-4828ecd35291", "https://web.archive.org/web/20150327040524id_/http://miyuki-lab.jp/disco/soft/ofal_35.shtml"],
       "tracks": [
         {"position": "01", "title": "人待ち顔", "lyricist": "平野肇", "composer": "倉田信雄"},
@@ -5263,6 +5515,8 @@
       "artist": "Ｍｉ－Ｋｅ",
       "category": "album",
       "date": "1992-04-08",
+      "cover": "3e89d75f858cc37f2940c70c.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/2f2f8d7e501305b444248d517ca3ba516dcf4b5318cce0c1458c20eef69d9da0/i-img600x526-178314134663170o6naf35.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-b5371cbf352c"],
       "tracks": [
@@ -5371,6 +5625,8 @@
       "artist": "香坂みゆき",
       "category": "album",
       "date": "1991-06-21",
+      "cover": "6b6b4a3c44ad171ec8cb27fa.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/eaa1d4d41f693b86da194c814a97554fc748345e39aa3af9a1dea94537f31403/i-img1129x1038-17945825696912n9mp7m25760.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-0055893031a2"],
       "tracks": [
@@ -5415,6 +5671,8 @@
       "artist": "工藤静香",
       "category": "album",
       "date": "1991-05-21",
+      "cover": "8ace8e8473eb68088fb7d7cf.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/f2/a4/f0/mzi.vkbjzvlt.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-dc3fcd408fe7", "https://web.archive.org/web/20150328215119id_/http://miyuki-lab.jp/disco/soft/ofal_34.shtml"],
       "tracks": [
         {"position": "01", "title": "腕の中のUniverse", "lyricist": "安藤芳彦", "composer": "後藤次利", "arranger": "後藤次利"},
@@ -5434,6 +5692,8 @@
       "artist": "真璃子",
       "category": "single",
       "date": "1991-05-21",
+      "cover": "f8f892ec69f7dfaaa2874181.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/01/2b/d8/012bd818-7139-a32c-6bbd-c321a99ce5e0/PCDA_00187.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-dbd988bf406b"],
       "tracks": [
@@ -5447,6 +5707,8 @@
       "artist": "工藤静香",
       "category": "album",
       "date": "1990-11-14",
+      "cover": "96a80ebf2d520dcf35cf8396.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/a4/47/01/mzi.rztfosbz.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-1ba55b4e8157", "https://web.archive.org/web/20150327105135id_/http://miyuki-lab.jp/disco/soft/ofal_33.shtml"],
       "tracks": [
         {"position": "01", "title": "禁断のテレパシー", "note": "（Vocal New Version）", "lyricist": "秋元康", "composer": "後藤次利", "arranger": "後藤次利"},
@@ -5469,6 +5731,8 @@
       "artist": "工藤静香",
       "category": "single",
       "date": "1990-09-21",
+      "cover": "d875318c1b6a15106224624e.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/b9/05/bd/mzi.whgudzgq.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-c99dd97945e9", "https://web.archive.org/web/20150327104941id_/http://miyuki-lab.jp/disco/soft/ofsg_38.shtml"],
       "tracks": [
         {"position": "01", "title": "私について", "songId": "私について", "lyricist": "中島みゆき", "composer": "後藤次利", "arranger": "Draw 4"},
@@ -5481,6 +5745,8 @@
       "artist": "平山みき",
       "category": "single",
       "date": "1990-09-01",
+      "cover": "2f6c8b6520658aa99a461ea9.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/756298cc8e3a611f25c4376fa362f94ce0e3139b459c3709c94e3136c4b6853b/i-img1200x675-17914293282099uyvhps90114.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-f3208b22d227"],
       "tracks": [
@@ -5529,6 +5795,8 @@
       "artist": "坪倉唯子",
       "category": "album",
       "date": "1990-03-21",
+      "cover": "9c134c0d4a9538bd36c44b7e.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/38aa4ea712d090a4288377dd3824f854fbf445dbfcc856f3ac8e9599b231c7eb/i-img413x363-178050439829591zhscs19772.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-7d94c19d258f", "https://web.archive.org/web/20150329215612id_/http://miyuki-lab.jp/disco/soft/ofal_32.shtml"],
       "tracks": [
         {"position": "01", "title": "Sunshine Blue", "lyricist": "亜蘭知子", "composer": "織田哲郎", "arranger": "M-Project"},
@@ -5548,6 +5816,8 @@
       "artist": "工藤静香",
       "category": "album",
       "date": "1989-12-06",
+      "cover": "533318fac27a0efe2de385ef.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/77/10/ce/mzi.siewevjq.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-ad3100ad816d", "https://web.archive.org/web/20150327022026id_/http://miyuki-lab.jp/disco/soft/ofal_31.shtml"],
       "tracks": [
         {"position": "01", "title": "黄砂に吹かれて", "songId": "黄砂に吹かれて", "lyricist": "中島みゆき", "composer": "後藤次利", "arranger": "後藤次利"},
@@ -5569,6 +5839,8 @@
       "artist": "佐田玲子",
       "category": "album",
       "date": "1989-12-01",
+      "cover": "7eadfa6b30eaedff90d359cc.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1aac26cbc991861eaf2d16cbf7fd351436fb76a10227cbbc9d0074c43fe74dfd/i-img1200x1018-17873523732307nz4g7r35.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-6a5056e29f89", "https://web.archive.org/web/20150401025646id_/http://miyuki-lab.jp/disco/soft/ofal_30.shtml"],
       "tracks": [
         {"position": "01", "title": "くらやみ乙女", "songId": "くらやみ乙女", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "久石譲"},
@@ -5622,6 +5894,8 @@
       "artist": "工藤静香",
       "category": "single",
       "date": "1989-09-06",
+      "cover": "250a5120e90f2580f936081d.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/1f/c5/9b/mzi.rcvdrdkd.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-0332340c3946", "https://web.archive.org/web/20150327032916id_/http://miyuki-lab.jp/disco/soft/ofsg_36.shtml"],
       "tracks": [
         {"position": "A-01", "title": "黄砂に吹かれて", "songId": "黄砂に吹かれて", "lyricist": "中島みゆき", "composer": "後藤次利", "arranger": "後藤次利"},
@@ -5634,6 +5908,8 @@
       "artist": "長山洋子",
       "category": "single",
       "date": "1989-07-05",
+      "cover": "ee7b6629b6c3143f44e24f4e.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/107a4164f9feea60d53f576aa10faa4ceb3845c8ff1b7591b5495799547e5ad2/i-img1000x1000-17952276247716spldab28.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-4506a258b3b5", "https://web.archive.org/web/20150327104812id_/http://miyuki-lab.jp/disco/soft/ofsg_35.shtml"],
       "tracks": [
         {"position": "01", "title": "肩幅の未来", "songId": "肩幅の未来", "lyricist": "中島みゆき", "composer": "筒美京平", "arranger": "山川恵津子"},
@@ -5688,6 +5964,8 @@
       "artist": "工藤静香",
       "category": "album",
       "date": "1988-11-30",
+      "cover": "bb76807ef9f372df34c6908b.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/8f/5e/2c/mzi.sbtqbqkz.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-1cf4ecb74295", "https://web.archive.org/web/20150327130938id_/http://miyuki-lab.jp/disco/soft/ofal_29.shtml"],
       "tracks": [
         {"position": "01", "title": "MUGO・ん…色っぽい", "songId": "MUGO・ん…色っぽい", "lyricist": "中島みゆき", "composer": "後藤次利", "arranger": "後藤次利"},
@@ -5744,6 +6022,8 @@
       "artist": "工藤静香",
       "category": "single",
       "date": "1988-08-24",
+      "cover": "94ad7cdcadada4a912248d50.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/32/62/7a/mzi.qvcyepvx.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-5323150364c3", "https://web.archive.org/web/20150327042429id_/http://miyuki-lab.jp/disco/soft/ofsg_34.shtml"],
       "tracks": [
         {"position": "A-01", "title": "MUGO・ん…色っぽい", "songId": "MUGO・ん…色っぽい", "lyricist": "中島みゆき", "composer": "後藤次利", "arranger": "後藤次利"},
@@ -5756,6 +6036,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1988-08-21",
+      "cover": "a2b70f5e84cde50208083b78.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0310/users/25dcbab2cb4c7ebceaa9f82c9f9f0151c4f663df/i-img1200x1200-1666986963po09v7237775.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-2d4f9bcdfd48"],
       "tracks": [
         {"position": "6", "title": "はじめまして", "songId": "はじめまして"}
@@ -5767,6 +6049,8 @@
       "artist": "薬師丸ひろ子",
       "category": "single",
       "date": "1988-07-21",
+      "cover": "92b14ed430c1711881d2f0bb.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/4a21c1af98611846890ee40e8f2a5be5db03e5814ce50219728d92fcbad974b6/i-img580x620-17981601763771dztdtw367.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-b2c1c17f2626"],
       "tracks": [
@@ -5779,6 +6063,8 @@
       "artist": "工藤静香",
       "category": "album",
       "date": "1988-07-01",
+      "cover": "4081f754f8e2f56673270130.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/d3/32/0b/mzi.coendjzh.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-2b74e1e9acb5", "https://web.archive.org/web/20150327042616id_/http://miyuki-lab.jp/disco/soft/ofal_28.shtml"],
       "tracks": [
         {"position": "01", "title": "証拠をみせて", "songId": "証拠をみせて", "lyricist": "中島みゆき", "composer": "後藤次利", "arranger": "後藤次利"},
@@ -5794,6 +6080,8 @@
       "artist": "工藤静香",
       "category": "single",
       "date": "1988-06-01",
+      "cover": "59c1b5369c54ccda4c003f71.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music/67/7c/66/mzi.oazmtmhn.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-d9e01301ccea", "https://web.archive.org/web/20150327105327id_/http://miyuki-lab.jp/disco/soft/ofsg_33.shtml"],
       "tracks": [
         {"position": "A-01", "title": "FU-JI-TSU", "songId": "FU-JI-TSU", "lyricist": "中島みゆき", "composer": "後藤次利", "arranger": "後藤次利"},
@@ -5806,6 +6094,8 @@
       "artist": "田中一郎",
       "category": "album",
       "date": "1988-04-29",
+      "cover": "0a741aa2a76dd2a1047b11db.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2a/7f/91/2a7f9123-ac21-6035-c261-d277b236108b/00094631347450.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-32e7b63abe10", "https://web.archive.org/web/20150329221146id_/http://miyuki-lab.jp/disco/soft/ofal_27.shtml"],
       "tracks": [
         {"position": "01", "title": "ジャンク・TV・ボーイ", "lyricist": "サエキけんぞう", "composer": "田中一郎"},
@@ -5826,6 +6116,8 @@
       "artist": "薬師丸ひろ子",
       "category": "album",
       "date": "1988-04-29",
+      "cover": "b515922f426e4c1902ab42c1.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/6b551bd8253ef7a4945298fae569bc553621f9900f47757b955e15affdcfd7c2/i-img1000x1000-17861658871685jmeglk1802.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-015b6f1d06aa", "https://web.archive.org/web/20150204000429id_/http://miyuki-lab.jp:80/disco/soft/ofal_26.shtml"],
       "tracks": [
         {"position": "A-01", "title": "時代", "songId": "時代", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
@@ -5846,6 +6138,8 @@
       "artist": "前川清",
       "category": "album",
       "date": "1988-03-21",
+      "cover": "88e23747df8841a84cab2510.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0202/user/e5ea957dc8e7375759b058e161a1ed49f7797f849dc26abb0b90f5ca122ce83a/i-img1024x1024-17717684129569g8v5qh33.jpg",
       "partialTracklist": true,
       "sources": ["https://web.archive.org/web/20150328223130id_/http://miyuki-lab.jp/disco/soft/ofal_25.shtml", "https://www.yamahamusic.co.jp/files/34/ymc/seo_superdigest3/", "https://www.oricon.co.jp/prof/229807/products/61257/3/"],
       "tracks": [
@@ -5888,6 +6182,8 @@
       "artist": "田中一郎&甲斐よしひろ",
       "category": "single",
       "date": "1988-03-05",
+      "cover": "6e972cef62195670ba075609.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/6912436e9bbd73afb80803d20661b9a507a4ef05cac4d752ebd8b00421e77a9b/i-img1200x1200-17915512426234w8dame62537.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-889435182aae", "https://web.archive.org/web/20151101121243id_/http://miyuki-lab.jp:80/disco/soft/ofsg_32.shtml"],
       "tracks": [
         {"position": "A-01", "title": "あり、か", "songId": "あり、か", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "佐久間正英"},
@@ -5914,6 +6210,8 @@
       "artist": "前川清",
       "category": "single",
       "date": "1988-02-21",
+      "cover": "450154757875725941a6d1ee.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/41d24aa78c13dca634111c74c5b001ddab9179c2f32ea3c0b7f20aba9a63d969/i-img1200x1200-17970489940103kyaq3s36.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-82183f3224e8", "https://web.archive.org/web/20150329221308id_/http://miyuki-lab.jp/disco/soft/ofsg_31.shtml", "https://www.yamahamusic.co.jp/files/34/ymc/seo_superdigest3/"],
       "tracks": [
         {"position": "A-01", "title": "涙", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "若草恵", "songId": "涙─Made_in_tears─"},
@@ -5992,6 +6290,8 @@
       "artist": "薬師丸ひろ子",
       "category": "album",
       "date": "1987-07-06",
+      "cover": "c9462795a6bc638207055ccc.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/6b551bd8253ef7a4945298fae569bc553621f9900f47757b955e15affdcfd7c2/i-img1000x1000-17831427722885ulxveb4380.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-098322827b42", "https://web.archive.org/web/20150328221826id_/http://miyuki-lab.jp/disco/soft/ofal_24.shtml"],
       "tracks": [
         {"position": "A-01", "title": "星紀行～キャメルの伝説～", "lyricist": "伊集院静", "composer": "辻畑鉄也", "arranger": "武部聡志"},
@@ -6038,6 +6338,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1986-12-28",
+      "cover": "46a148f28d775f9d5c0c2131.jpg",
+      "coverSource": "https://static.mercdn.net/item/detail/orig/photos/m80523581466_1.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-7b694c445bf0"],
       "tracks": [
         {"position": "A-01", "title": "ひとり上手", "songId": "ひとり上手", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "萩田光雄"},
@@ -6068,6 +6370,8 @@
       "artist": "松本典子",
       "category": "album",
       "date": "1986-12-01",
+      "cover": "5ebe9af5ba6f12755e2e1b2f.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/e2bf7458e57f4de54f63756783e6ec6df466fafe42aef0551d7d707555fbdd34/i-img1200x1200-17826608689140y4qgza151256.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-dea1412c2ad8", "https://web.archive.org/web/20150327030237id_/http://miyuki-lab.jp/disco/soft/ofal_23.shtml"],
       "tracks": [
         {"position": "01", "title": "春色のエアメール", "note": "（INSTRUMENTAL VERSION）", "lyricist": "EPO", "composer": "EPO", "arranger": "戸塚修"},
@@ -6119,6 +6423,8 @@
       "artist": "松本典子",
       "category": "single",
       "date": "1986-10-01",
+      "cover": "c15b57bc22679144e64f246a.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0205/user/e2bf7458e57f4de54f63756783e6ec6df466fafe42aef0551d7d707555fbdd34/i-img1200x1200-17778196671355v2y5up682501.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-da2591db9acd", "https://web.archive.org/web/20150327104856id_/http://miyuki-lab.jp/disco/soft/ofsg_30.shtml"],
       "tracks": [
         {"position": "A-01", "title": "儀式（セレモニー）", "songId": "儀式（セレモニー）", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "戸塚修"},
@@ -6145,6 +6451,8 @@
       "artist": "三田寛子",
       "category": "album",
       "date": "1986-07-02",
+      "cover": "2aa3b77e017f37027ac689db.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/6b551bd8253ef7a4945298fae569bc553621f9900f47757b955e15affdcfd7c2/i-img1000x1000-17867638247932nb8vkq34.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-fc886f9b2bf2", "https://web.archive.org/web/20150329215217id_/http://miyuki-lab.jp/disco/soft/ofal_22.shtml"],
       "tracks": [
         {"position": "A-01", "title": "微笑みのエントランス", "lyricist": "内藤睦子", "composer": "小林明子", "arranger": "水谷公生"},
@@ -6179,6 +6487,8 @@
       "artist": "三田寛子",
       "category": "single",
       "date": "1986-04-10",
+      "cover": "b7597c1a0213b161a5d0d692.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/44eb55f2121c408394ab221dbda4c4594a786e8c0ad7af9a2ee486c7e931abf8/i-img1200x978-178670365352081vzzgb35.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-d07eb7c04dfa", "https://web.archive.org/web/20150328223148id_/http://miyuki-lab.jp/disco/soft/ofsg_29.shtml"],
       "tracks": [
         {"position": "A-01", "title": "少年たちのように", "songId": "少年たちのように", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "萩田光雄"},
@@ -6233,6 +6543,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1985-12-15",
+      "cover": "5abe3c5bfb876c568318caad.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0506/users/c632b37f61a578f73e9aeda6f62463875f6981ac/i-img409x636-1718098897bubb0y8986.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-f2cc0fef54b0"],
       "tracks": [
         {"position": "A-01", "title": "孤独の肖像", "songId": "孤独の肖像", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "後藤次利"},
@@ -6299,6 +6611,8 @@
       "artist": "柏原芳恵",
       "category": "album",
       "date": "1985-08-21",
+      "cover": "32008b6c79c7776e24f66c49.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/a739a89730d9f19f383711652c712adb922187e2465c56ceb9322f6c2adb6cf2/i-img1200x800-17809376997111lgewcz36.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-fa27de64645a", "https://web.archive.org/web/20150327104725id_/http://miyuki-lab.jp/disco/soft/ofal_21.shtml"],
       "tracks": [
         {"position": "01", "title": "ハロー・グッバイ", "lyricist": "喜多条忠", "composer": "小泉まさみ", "arranger": "竜崎孝路"},
@@ -6324,6 +6638,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1985-06-21",
+      "cover": "90a1e21883549d632b59a793.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0203/user/9f21b8ca60117c08d471bfab2c44df4ad2bbc9a3ec5a75e2e696d71d7db31431/i-img1200x1200-17729694587779ffdze966090.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-fac932dd45a5"],
       "tracks": [
         {"position": "A-01", "title": "ひとり上手", "songId": "ひとり上手", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "萩田光雄"},
@@ -6357,6 +6673,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1985-06-21",
+      "cover": "b186e467f8acd02d9d5745ae.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0503/users/cff0d967d2c4a25b62eda9b737c31da5d0ee5017/i-img600x600-1711178560zgyn2l546.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-4c91d0128cad"],
       "tracks": [
         {"position": "A-01", "title": "アザミ嬢のララバイ", "songId": "アザミ嬢のララバイ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
@@ -6398,6 +6716,8 @@
       "artist": "柏原芳恵",
       "category": "single",
       "date": "1985-01-09",
+      "cover": "73900a35ae512473be9a8d9b.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0204/user/91c43f1ee0d7d7489ac6b9f26e5eea1c6304e7747c9d59f9cd65259473d5e9c3/i-img1187x1200-17750668877339cqqfrk2814.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-d5493c4cd819", "https://web.archive.org/web/20150329215120id_/http://miyuki-lab.jp/disco/soft/ofsg_27.shtml"],
       "tracks": [
         {"position": "A-01", "title": "ロンリー・カナリア", "songId": "ロンリー_カナリア", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "梅垣達志"},
@@ -6410,6 +6730,8 @@
       "artist": "柏原芳恵",
       "category": "album",
       "date": "1984-10-25",
+      "cover": "03ce18746500e9c849739dff.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/4f4594856f75e36e970351434c7a387e761ba305e5450525aac5c09798e36464/i-img1080x1080-17951509519367py61qa56629.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-5f3ef9099419", "https://web.archive.org/web/20150204000356id_/http://miyuki-lab.jp:80/disco/soft/ofal_20.shtml"],
       "tracks": [
         {"position": "A-01", "title": "最愛", "songId": "最愛", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "倉田信雄"},
@@ -6452,6 +6774,8 @@
       "artist": "柏原芳恵",
       "category": "single",
       "date": "1984-09-05",
+      "cover": "ef0184399428f1a762f6973a.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/91c43f1ee0d7d7489ac6b9f26e5eea1c6304e7747c9d59f9cd65259473d5e9c3/i-img1188x1200-17949797523584yffykh121120.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-eb8e475c1178", "https://web.archive.org/web/20150329220154id_/http://miyuki-lab.jp/disco/soft/ofsg_26.shtml"],
       "tracks": [
         {"position": "A-01", "title": "最愛", "songId": "最愛", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "倉田信雄"},
@@ -6464,6 +6788,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1984-06-21",
+      "cover": "5cf79a4e3b93f10747f45471.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0101/user/5d5d49f3bfbb24182b448e78d07b29aee1a4e11ff24f5aea27a84c3c19723c50/i-img1080x1080-17356608422127guxlac456368.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-91ac79da83d9", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba027.shtml"],
       "tracks": [
         {"position": "A-01", "title": "ひとり", "songId": "ひとり", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
@@ -6498,6 +6824,8 @@
       "artist": "研ナオコ",
       "category": "album",
       "date": "1984-06-21",
+      "cover": "8ff2c6b4a7b8b4af2cc13096.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/30/c4/b2/30c4b2d8-484f-7dea-5eac-159e34ecacaa/PCSP_05397.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-381363c032e6", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba038.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba040.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba080.shtml", "https://web.archive.org/web/20150204003045id_/http://miyuki-lab.jp:80/disco/soft/ofal_19.shtml"],
       "tracks": [
         {"position": "A-01", "title": "りばいばる", "songId": "りばいばる", "lyricist": "中島みゆき", "composer": "中島みゆき"},
@@ -6532,6 +6860,8 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "1984-03-01",
+      "cover": "d8e91e31b4b2823b31e76aee.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0204/user/49d95213f01ae85d2b99038b099f0c6370d1117f944a37135e84996aa3542326/i-img1150x1200-1775547621520694vuuoxo8.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-2b56f7a76078", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba038.shtml"],
       "tracks": [
@@ -6571,6 +6901,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1984-02-21",
+      "cover": "3510a0e06b3864ef995e2c2c.jpg",
+      "coverSource": "https://static.mercdn.net/item/detail/orig/photos/m46988637889_1.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-a6931be40721"],
       "tracks": [
         {"position": "A-01", "title": "うらみ・ます", "songId": "うらみ・ます", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "後藤次利"},
@@ -6597,6 +6929,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1984-02-21",
+      "cover": "ec61d3bb88846798fe8392f9.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0305/users/8bad60679f1169150130ceb76e4f50e3e0a157b6/i-img900x1200-1653446541ijdecm421986.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-9a9410cdf877", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba027.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba030.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba040.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba080.shtml"],
       "tracks": [
         {"position": "A-01", "title": "裸足で走れ", "songId": "裸足で走れ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "石川鷹彦"},
@@ -6640,6 +6974,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1983-12-01",
+      "cover": "a579c9b84501691ff4819cd5.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0506/users/acae286c686fa7f62a8316193d42caaa971616a8/i-img1200x1200-1718356421etabdv334148.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-7168a29789cd", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba038.shtml"],
       "tracks": [
         {"position": "A-01", "title": "あの娘", "songId": "あの娘", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "井上堯之"},
@@ -6670,6 +7006,8 @@
       "artist": "柏原芳恵",
       "category": "single",
       "date": "1983-12-01",
+      "cover": "2b174d1ec1ae29a9432513ff.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0201/user/91c43f1ee0d7d7489ac6b9f26e5eea1c6304e7747c9d59f9cd65259473d5e9c3/i-img1200x1197-17694740163816agw4om344.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-10678d6d79d3", "https://web.archive.org/web/20150327104749id_/http://miyuki-lab.jp/disco/soft/ofsg_25.shtml"],
       "tracks": [
         {"position": "A-01", "title": "カム・フラージュ", "songId": "カム・フラージュ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "萩田光雄"},
@@ -6682,6 +7020,8 @@
       "artist": "松坂慶子",
       "category": "single",
       "date": "1983-11-01",
+      "cover": "a2c8db11bb2c0e1812d6a3d1.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/41d24aa78c13dca634111c74c5b001ddab9179c2f32ea3c0b7f20aba9a63d969/i-img1200x1200-17925384413514xfxjup34.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-ca0c52870ebb", "https://web.archive.org/web/20150327041944id_/http://miyuki-lab.jp/disco/soft/ofsg_24.shtml"],
       "tracks": [
         {"position": "A-01", "title": "海と宝石", "songId": "海と宝石", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "甲斐正人"},
@@ -6708,6 +7048,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1983-06-12",
+      "cover": "aac3736739b9d4306e97745c.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0507/users/240c8c045e5112f12cc595aa5c4d7a697337c2ed/i-img1200x1200-1719941382ta4r0j140206.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-92b98094614c"],
       "tracks": [
         {"position": "A-01", "title": "渚便り", "songId": "渚便り", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "西崎進"},
@@ -6737,6 +7079,8 @@
       "artist": "郷ひろみ",
       "category": "album",
       "date": "1983-04-01",
+      "cover": "be4713b5b5e95ac69e84eef7.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/37/ad/fa/37adfa87-3336-f917-67d2-e8d5cf70326d/4547366516159.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-266bcc341056", "https://web.archive.org/web/20150329220522id_/http://miyuki-lab.jp/disco/soft/ofal_17.shtml"],
       "tracks": [
         {"position": "A-01", "title": "比呂魅卿の犯罪", "songId": "比呂魅卿の犯罪", "lyricist": "中島みゆき", "composer": "坂本龍一", "arranger": "坂本龍一"},
@@ -6757,6 +7101,8 @@
       "artist": "郷ひろみ",
       "category": "single",
       "date": "1983-03-05",
+      "cover": "8063dae915e36b90c568b5ce.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/b96db989ccd9351fb79a8b337ccfd3a3adbe4dbde7f441c48fac3500a0646882/i-img1200x1200-17891070855437pe9t2z34.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-eb7aff84fda4", "https://web.archive.org/web/20150327105319id_/http://miyuki-lab.jp/disco/soft/ofsg_23.shtml"],
       "tracks": [
         {"position": "A-01", "title": "美貌の都", "songId": "美貌の都", "lyricist": "中島みゆき", "composer": "筒美京平", "arranger": "坂本龍一・筒美京平"},
@@ -6826,6 +7172,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1982-12-05",
+      "cover": "b6a22997b44fcf1ed3651f3b.jpg",
+      "coverSource": "https://auctions.afimg.jp/c1003363515/ya/image/c1003363515.1.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-dd6bc1bd5b49", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba048.shtml"],
       "tracks": [
         {"position": "A-01", "title": "遍路", "songId": "遍路", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "吉野金次"},
@@ -6854,6 +7202,8 @@
       "artist": "研ナオコ",
       "category": "single",
       "date": "1982-12-05",
+      "cover": "3c9cceae554193cec594141f.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/9cbacd934c8563bf7fb4f416c15449397dd804d9d9d3cb5bc011c53db80be35a/i-img1200x900-17959989977013b1fbmw36.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-b9e029faf236", "https://web.archive.org/web/20150327105507id_/http://miyuki-lab.jp/disco/soft/ofsg_21.shtml"],
       "tracks": [
         {"position": "A-01", "title": "ふられた気分", "songId": "ふられた気分", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "クニ河内"},
@@ -6866,6 +7216,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1982-12-05",
+      "cover": "4ee3bff92cc990c417f9a176.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0506/users/977233969fd7a622ae9b62731e32fb85088d5e26/i-img966x1200-1717454185rtsiin7.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-15617bce293c", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba024.shtml"],
       "tracks": [
         {"position": "A-01", "title": "あぶな坂", "songId": "あぶな坂", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "西崎進"},
@@ -6900,6 +7252,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1982-11-21",
+      "cover": "eb285ff0f66f81f8b5d76501.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0112/user/51fc4ea4eba667f45670cc00643189041f7a7d568775e1f79a88f2dfbbb9a7a2/i-img417x633-17654430002045cfedmn66567.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-5410be4f2d8a"],
       "tracks": [
         {"position": "A-01", "title": "わかれうた", "songId": "わかれうた", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "福井崚・吉野金次"},
@@ -6944,6 +7298,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1982-07-21",
+      "cover": "2592e326d8b0c480862ab783.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0404/users/d0069f994c1c108d43de45e571af4dec8269aa11/i-img1200x1200-1680444645ougkmb223431.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-694a6226a8d6"],
       "tracks": [
         {"position": "A-01", "title": "アザミ嬢のララバイ", "songId": "アザミ嬢のララバイ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
@@ -6966,6 +7322,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1982-07-21",
+      "cover": "89643dca4fdf071ba9c1e5d2.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0503/users/8934f8f2b0a8b9ba839d1e1569890ad390d21dca/i-img1200x1200-1709473385cgjmlk16689.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-3728cc8456cf", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba038.shtml"],
       "tracks": [
         {"position": "A-01", "title": "さよなら さよなら", "songId": "さよなら_さよなら", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
@@ -6988,6 +7346,8 @@
       "artist": "古手川祐子",
       "category": "single",
       "date": "1982-05-21",
+      "cover": "dfef50189792828e18a4978a.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/4cb994ca2dc8c4ded756249acec8a04e41089eafcb460f24e094011d6b567aaa/i-img1200x1200-17969667914440vw7rgz28.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-8abc0a868b6e", "https://web.archive.org/web/20150327104916id_/http://miyuki-lab.jp/disco/soft/ofsg_20.shtml"],
       "tracks": [
         {"position": "A-01", "title": "煙草", "songId": "煙草", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
@@ -7035,6 +7395,8 @@
       "artist": "増田けい子",
       "category": "album",
       "date": "1982-02-18",
+      "cover": "1d3e5965491f587eadefa7fd.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0108/user/efb993e2f25672da01f2ca61bb62e668d6fa4d8a868aa8ff912677e669733939/i-img900x900-17542212210539f51ruz4556.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-2c75cc406c3a", "https://web.archive.org/web/20150327105513id_/http://miyuki-lab.jp/disco/soft/ofal_15.shtml"],
       "tracks": [
         {"position": "A-01", "title": "すずめ", "songId": "すずめ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "青木望"},
@@ -7076,6 +7438,8 @@
       "artist": "増田けい子",
       "category": "single",
       "date": "1981-11-28",
+      "cover": "40866da0df1a04047c82a245.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0109/user/e47446cccc39d90ebfd12abec12048260c502f99a6c2d2629bfb9c7bf168b41b/i-img1200x1200-17590441439188mzf5ke89810.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-2bd29ec7a4ab", "https://web.archive.org/web/20150327035147id_/http://miyuki-lab.jp/disco/soft/ofsg_19.shtml"],
       "tracks": [
         {"position": "A-01", "title": "すずめ", "songId": "すずめ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "青木望"},
@@ -7088,6 +7452,8 @@
       "artist": "研ナオコ",
       "category": "album",
       "date": "1981-11-21",
+      "cover": "3001eba34f446c7edcc1a261.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ed/8e/a2/ed8ea244-6558-793e-edd1-6e933fe25268/PCCA_00500.jpg/600x600bb.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-561167e5dd54"],
       "tracks": [
@@ -7101,6 +7467,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1981-10-21",
+      "cover": "c9080cea77532ef18fc9aa49.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0105/user/ae9af7f5580785b7b6dab193183c2efa25a4ff66f8797e01dc731122fe3ba2a9/i-img900x1200-174834823241743l0lue4457.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-8ddbbb1379da", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba027.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba030.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba040.shtml"],
       "tracks": [
         {"position": "A-01", "title": "泣きたい夜に", "songId": "泣きたい夜に", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "後藤次利"},
@@ -7144,6 +7512,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1981-05-21",
+      "cover": "b0dd8792f93b14592d405d6b.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0201/user/1aeae52b66fae217ac5eaceff48b826549a1c2020a70e7fe035319f85b2c6516/i-img675x1200-176813521544670ivx0z27.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-365728d783e1", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba024.shtml"],
       "tracks": [
         {"position": "A-01", "title": "おもいで河", "songId": "おもいで河", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "若草恵"},
@@ -7200,6 +7570,8 @@
       "artist": "桜田淳子",
       "category": "single",
       "date": "1981-01-01",
+      "cover": "54463422c84ae4c96af99ddc.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/dbf1d24e116a4d9af73578092aa29a4560524321e00ec6e7381740fb4b5b43c7/i-img1195x1200-17922231993903hu4lnm103751.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-cc8296d3ce0f"],
       "tracks": [
@@ -7212,6 +7584,8 @@
       "artist": "Various Artists",
       "category": "compilation",
       "date": "1981-01-01",
+      "cover": "0040872cca9c0d89339ebc6a.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/4f4594856f75e36e970351434c7a387e761ba305e5450525aac5c09798e36464/i-img1200x1200-17872168361482zdaxy537.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-301e1d31975f"],
       "tracks": [
@@ -7238,6 +7612,8 @@
       "artist": "研ナオコ",
       "category": "album",
       "date": "1980-07-21",
+      "cover": "c9c6e13b2d006f253a827354.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/c8/c5/32/c8c5323a-c968-83b7-1650-5580757ceaea/PCCA_06241.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-87f94d5d622f", "https://web.archive.org/web/20150204000334id_/http://miyuki-lab.jp:80/disco/soft/ofal_14.shtml"],
       "tracks": [
         {"position": "A-01", "title": "プロローグ～あばよ～", "songId": "あばよ", "lyricist": "中島みゆき", "composer": "中島みゆき"},
@@ -7315,6 +7691,8 @@
       "artist": "根津甚八",
       "category": "album",
       "date": "1979-11-01",
+      "cover": "46eb39c25a097743c5baf695.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0509/user/47e151aa35dedb33a86328a64a5a94816bf9f70203f76d3d73594795d3271562/i-img1200x1200-17264682842058dhh7fv792047.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-eb03e9d7cb99", "https://web.archive.org/web/20150204000319id_/http://miyuki-lab.jp:80/disco/soft/ofal_13.shtml"],
       "tracks": [
         {"position": "A-01", "title": "問わず語り", "lyricist": "永井龍雲", "composer": "永井龍雲", "arranger": "大村雅朗"},
@@ -7335,6 +7713,8 @@
       "artist": "根津甚八",
       "category": "single",
       "date": "1979-09-21",
+      "cover": "593a106b4ecdb4cfb053f8b1.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0101/user/b718cf69864fa442c3793671e475273453fbcefd0d3463e51805d44b8d7f9f68/i-img800x800-17374386563870l12t0t3307.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-c6309a60014d", "https://web.archive.org/web/20150328221602id_/http://miyuki-lab.jp/disco/soft/ofsg_18.shtml"],
       "tracks": [
         {"position": "A-01", "title": "ピエロ", "songId": "ピエロ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "大村雅朗"},
@@ -7361,6 +7741,8 @@
       "artist": "研ナオコ",
       "category": "single",
       "date": "1979-08-21",
+      "cover": "e1d0f813185af71cf72c5774.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0203/user/dc19936487a3ae07e9a1fc92c4f0065da99ee78061b5456564983084525a381b/i-img1200x1175-17733198029528nffsyb401708.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-6c277448eecc", "https://web.archive.org/web/20150329214251id_/http://miyuki-lab.jp/disco/soft/ofsg_17.shtml"],
       "tracks": [
         {"position": "A-01", "title": "ひとりぽっちで踊らせて", "songId": "ひとりぽっちで踊らせて", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "石川鷹彦"},
@@ -7373,6 +7755,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1979-07-21",
+      "cover": "a50caba48d10aaa4525a6115.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0509/user/0cb6da603edbbee6e2b5efc43ee00c80eeb82ca684b6a833d0794c1a67437759/i-img1200x1200-17258736956498cutivg627699.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-d97f93569209", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba024.shtml"],
       "tracks": [
         {"position": "A-01", "title": "わかれうた", "songId": "わかれうた", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "福井崚・吉野金次"},
@@ -7403,6 +7787,8 @@
       "artist": "夏木マリ",
       "category": "single",
       "date": "1979-03-21",
+      "cover": "24b7d7f5c6c98cf51c974b9a.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/e2bf7458e57f4de54f63756783e6ec6df466fafe42aef0551d7d707555fbdd34/i-img1200x1200-17844717464435giehtg34.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-d657874b5049", "https://web.archive.org/web/20041112213347id_/http://www.miyuki-lab.jp:80/disco/soft/ofsg_16.shtml"],
       "tracks": [
         {"position": "A-01", "title": "さよならの鐘", "songId": "さよならの鐘", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
@@ -7437,6 +7823,8 @@
       "artist": "小柳ルミ子",
       "category": "single",
       "date": "1978-11-25",
+      "cover": "a7583544f30ae55d08202487.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/58/9e/c4/589ec485-36be-d566-0cea-02ac730a530b/Ame.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-c580c2a62f47", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba080.shtml", "https://web.archive.org/web/20041112212852id_/http://www.miyuki-lab.jp:80/disco/soft/ofsg_15.shtml"],
       "tracks": [
         {"position": "A-01", "title": "雨…", "songId": "雨…", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "萩田光雄"},
@@ -7449,6 +7837,8 @@
       "artist": "研ナオコ",
       "category": "album",
       "date": "1978-11-21",
+      "cover": "d6d50d10b705f771f9da4759.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0201/user/511a954495c247b523941ff2373a3dad3f428d633386d8e9ce6b7cfc71468689/i-img1200x1200-17687265133730mimdux27.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-96aa076ed027", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba023.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba030.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba058.shtml", "https://web.archive.org/web/20150329220122id_/http://miyuki-lab.jp/disco/soft/ofal_12.shtml"],
       "tracks": [
         {"position": "A-01", "title": "窓ガラス", "songId": "窓ガラス", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "クニ河内"},
@@ -7471,6 +7861,8 @@
       "artist": "小柳ルミ子",
       "category": "album",
       "date": "1978-11-01",
+      "cover": "e18bff29635e891d712132ef.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fc/86/db/fc86dba2-0db5-feb9-dc9c-ca77908b4842/4544170256363.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-71d0f53673c2", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba080.shtml", "https://web.archive.org/web/20150327022728id_/http://miyuki-lab.jp/disco/soft/ofal_11.shtml"],
       "tracks": [
         {"position": "A-01", "title": "雨…", "songId": "雨…", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "萩田光雄"},
@@ -7491,6 +7883,8 @@
       "artist": "桜田淳子",
       "category": "album",
       "date": "1978-10-25",
+      "cover": "e2e8320534dd320174f3e38d.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0204/user/b718cf69864fa442c3793671e475273453fbcefd0d3463e51805d44b8d7f9f68/i-img800x800-17775448216021sppz4e28185.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-f83794eba0e8", "https://web.archive.org/web/20150204003011id_/http://miyuki-lab.jp:80/disco/soft/ofal_10.shtml"],
       "tracks": [
         {"position": "A-01", "title": "20才になれば", "songId": "20才になれば", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
@@ -7511,6 +7905,8 @@
       "artist": "加藤登紀子",
       "category": "album",
       "date": "1978-10-10",
+      "cover": "3e43481a2f35a7ae8a5a02b2.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/6b551bd8253ef7a4945298fae569bc553621f9900f47757b955e15affdcfd7c2/i-img1000x1000-17826245754332lrwhl9103706.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-cb422db6dda3", "https://web.archive.org/web/20150327104702id_/http://miyuki-lab.jp/disco/soft/ofal_09.shtml"],
       "tracks": [
         {"position": "A-01", "title": "愛する人があるのなら", "lyricist": "加藤登紀子", "composer": "加藤登紀子", "arranger": "告井延隆・星勝"},
@@ -7531,6 +7927,8 @@
       "artist": "日吉ミミ",
       "category": "single",
       "date": "1978-10-05",
+      "cover": "87f10f2520aaffd1d5341d41.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0204/user/b718cf69864fa442c3793671e475273453fbcefd0d3463e51805d44b8d7f9f68/i-img800x800-17768526386247ob8tqe440322.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-c098aa96a427", "https://web.archive.org/web/20041112212734id_/http://www.miyuki-lab.jp:80/disco/soft/ofsg_13.shtml"],
       "tracks": [
         {"position": "A-01", "title": "世迷い言", "songId": "世迷い言", "lyricist": "阿久悠", "composer": "中島みゆき", "arranger": "あかのたちお"},
@@ -7543,6 +7941,8 @@
       "artist": "研ナオコ",
       "category": "single",
       "date": "1978-10-05",
+      "cover": "cb0879e5112b715de572fdd8.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0110/user/73c5f22954529ec35031448f0262ffe5e6a4a9185e769e0dd1d3c4b954a802f7/i-img1200x1200-17616274083924hlpnyf40104.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-6c9b43f6ddc0", "https://web.archive.org/web/20041112213223id_/http://www.miyuki-lab.jp:80/disco/soft/ofsg_14.shtml"],
       "tracks": [
         {"position": "A-01", "title": "みにくいあひるの子", "songId": "みにくいあひるの子", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "クニ河内"},
@@ -7555,6 +7955,8 @@
       "artist": "桜田淳子",
       "category": "single",
       "date": "1978-09-05",
+      "cover": "b25d81d10fc46850b1bfe58c.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0106/user/0f7c617a2fd88868d8f45dbf293b4facb8ca498e68ff4900333afca882093f30/i-img1200x889-17488152309353mskqeu81482.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-0ddf6e477581", "https://web.archive.org/web/20041112213434id_/http://www.miyuki-lab.jp:80/disco/soft/ofsg_12.shtml"],
       "tracks": [
         {"position": "A-01", "title": "20才になれば", "songId": "20才になれば", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
@@ -7605,6 +8007,8 @@
       "artist": "研ナオコ",
       "category": "single",
       "date": "1978-07-10",
+      "cover": "30e8bdca56db0c6e7af71ab4.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/6dd4560d596814f2d5fd38cec357ec9c26518e1b03454aaf852ff548f1a2f865/i-img1200x900-1780448136630185by1vgb8.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-e26a4bbae702", "https://web.archive.org/web/20041112213105id_/http://www.miyuki-lab.jp:80/disco/soft/ofsg_11.shtml"],
       "tracks": [
         {"position": "A-01", "title": "窓ガラス", "songId": "窓ガラス", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "クニ河内"},
@@ -7651,6 +8055,8 @@
       "artist": "桜田淳子",
       "category": "album",
       "date": "1978-04-25",
+      "cover": "fbf474965ab177f010c58455.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0110/user/304488cf59500bcf2f89960be98467b2ddc9b0e53b6344c5298576ff4a1c1801/i-img1200x1200-17599108456695neddir128611.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-d4f8f7f53fa5", "https://web.archive.org/web/20150328222210id_/http://miyuki-lab.jp/disco/soft/ofal_06.shtml"],
       "tracks": [
         {"position": "A-01", "title": "ゴールデン・イヤリング", "lyricist": "竜真知子", "composer": "馬飼野康二", "arranger": "馬飼野康二"},
@@ -7708,6 +8114,8 @@
       "artist": "加藤登紀子",
       "category": "single",
       "date": "1978-03-10",
+      "cover": "6e82f72130c6679b7aeed2fb.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/6098c14df3e9211c0432f043e9e9511657592c16c2ef039355c846afb4b7c8c1/i-img1200x1200-17822904424066a73sjv34.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-533c260ace0d", "https://web.archive.org/web/20041112213242id_/http://www.miyuki-lab.jp:80/disco/soft/ofsg_08.shtml"],
       "tracks": [
         {"position": "A-01", "title": "この空を飛べたら", "songId": "この空を飛べたら", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "福井崚"},
@@ -7720,6 +8128,8 @@
       "artist": "桜田淳子",
       "category": "single",
       "date": "1978-02-25",
+      "cover": "dc444b92e1ac85a0f40e0185.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/f902cfc089a15fa231bc30f24cbb45d08c271de458280ba29ab4b46a16b2a343/i-img1200x1200-17979333453888hcizcq35.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-4415c50a8777", "https://web.archive.org/web/20041112212918id_/http://www.miyuki-lab.jp:80/disco/soft/ofsg_07.shtml"],
       "tracks": [
         {"position": "A-01", "title": "追いかけてヨコハマ", "songId": "追いかけてヨコハマ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
@@ -7732,6 +8142,8 @@
       "artist": "桜田淳子",
       "category": "album",
       "date": "1977-12-20",
+      "cover": "71caf4bb3de3ac6abaf2868b.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/eaa1d4d41f693b86da194c814a97554fc748345e39aa3af9a1dea94537f31403/i-img1131x1171-17831162746755fovuys35.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-01bdbc6c36d5", "https://web.archive.org/web/20150327035441id_/http://miyuki-lab.jp/disco/soft/ofal_05.shtml"],
       "tracks": [
         {"position": "A-01", "title": "しあわせ芝居", "songId": "しあわせ芝居", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
@@ -7753,6 +8165,8 @@
       "artist": "桜木健一",
       "category": "single",
       "date": "1977-11-25",
+      "cover": "c99fdcc4a7fb195a5bcc9e02.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/18bc56970bbf49b58a62d78eaf9ef74a06238ca2100e2c26aace141bfd86d865/i-img640x480-1784797267092694am6q33706.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-59a964a3407d", "https://web.archive.org/web/20041112213450id_/http://www.miyuki-lab.jp:80/disco/soft/ofsg_06.shtml"],
       "tracks": [
         {"position": "A-01", "title": "別れのための子守歌", "songId": "別れのための子守歌", "lyricist": "及川恒平", "composer": "中島みゆき", "arranger": "武川雅寛 小六禮次郎(弦)"},
@@ -7765,6 +8179,8 @@
       "artist": "桜田淳子",
       "category": "single",
       "date": "1977-11-05",
+      "cover": "5e1833f7cf9a5a9b800a752a.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/91c43f1ee0d7d7489ac6b9f26e5eea1c6304e7747c9d59f9cd65259473d5e9c3/i-img1200x1194-17846095220972tcf5ou1846.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-e6c214c54b5c", "https://web.archive.org/web/20041112212742id_/http://www.miyuki-lab.jp:80/disco/soft/ofsg_05.shtml"],
       "tracks": [
         {"position": "A-01", "title": "しあわせ芝居", "songId": "しあわせ芝居", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
@@ -7777,6 +8193,8 @@
       "artist": "研ナオコ",
       "category": "album",
       "date": "1977-10-25",
+      "cover": "a2ac91c89cb87082bb562e1a.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d2/71/e8/d271e8bc-c5a2-d8f2-6247-0aac92d751f8/PCCA_06240.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-c7d2a4984ffa", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba058.shtml", "https://web.archive.org/web/20150328222654id_/http://miyuki-lab.jp/disco/soft/ofal_03.shtml"],
       "tracks": [
         {"position": "A-01", "title": "はぐれ鳥", "songId": "はぐれ鳥", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "若草恵"},
@@ -7799,6 +8217,8 @@
       "artist": "日吉ミミ",
       "category": "album",
       "date": "1977-10-25",
+      "cover": "494e8f226d52e6938180f520.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/6b551bd8253ef7a4945298fae569bc553621f9900f47757b955e15affdcfd7c2/i-img1000x1000-17837434658638btmbfd2565.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-6b4209064188", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba053.shtml", "https://web.archive.org/web/20150327104852id_/http://miyuki-lab.jp/disco/soft/ofal_04.shtml"],
       "tracks": [
         {"position": "A-01", "title": "螢心中", "lyricist": "東海林良", "composer": "徳久広司", "arranger": "竹村次郎"},
@@ -7819,6 +8239,8 @@
       "artist": "日吉ミミ",
       "category": "single",
       "date": "1977-09-25",
+      "cover": "b914ae0b4b9d9e328b1c1946.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/0f53452fb748bdf108f5e60ff6a8c9f55c2f4a5c4299dafc33157ac73d14e369/i-img1200x1200-17942870896094o5b8au36.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-afa35fc4a741"],
       "tracks": [
@@ -7845,6 +8267,8 @@
       "artist": "中島みゆき",
       "category": "cassette",
       "date": "1977-08-25",
+      "cover": "a4ca8ac3c6ebe335aa78aa22.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0103/user/03a68595811d22dd8cc5c41daeb6614c0b73ee02e7415469a48e0277365aa674/i-img900x1200-17428877374383m9gyes35381.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-691ca607333b", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba024.shtml"],
       "tracks": [
         {"position": "A-01", "title": "時代", "songId": "時代", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "西崎進"},
@@ -7871,6 +8295,8 @@
       "artist": "ちあきなおみ",
       "category": "single",
       "date": "1977-07-25",
+      "cover": "f8a3a2681f81c7d45ccb08ae.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/63655f53c78454caf4d924e5b4b3819f7b900d3658d4b16a6577fad1782d47f9/i-img692x700-17871624774485msqo1u51181.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-ec3fce6d2aaf", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba040.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba041.shtml", "https://web.archive.org/web/20041112213146id_/http://www.miyuki-lab.jp:80/disco/soft/ofsg_04.shtml"],
       "tracks": [
         {"position": "A-01", "title": "ルージュ", "songId": "ルージュ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "チト河内"},
@@ -7883,6 +8309,8 @@
       "artist": "ちあきなおみ",
       "category": "album",
       "date": "1977-07-25",
+      "cover": "56e8990fe22de8869b85a9aa.jpg",
+      "coverSource": "http://st.cdjapan.co.jp/pictures/l/03/17/COCP-31130.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-a9f063062890", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba024.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba030.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba040.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba041.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba051.shtml", "https://web.archive.org/web/20150205070240id_/http://miyuki-lab.jp:80/disco/soft/ofal_02.shtml"],
       "tracks": [
         {"position": "A-01", "title": "ルージュ", "songId": "ルージュ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "チト河内"},
@@ -7926,6 +8354,8 @@
       "artist": "山内恵美子",
       "category": "single",
       "date": "1977-03-21",
+      "cover": "9905db523b47966e32cdc2cf.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/107a4164f9feea60d53f576aa10faa4ceb3845c8ff1b7591b5495799547e5ad2/i-img1000x1000-179584338142841h80st34.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-06dac5ef590b", "https://web.archive.org/web/20041112213041id_/http://www.miyuki-lab.jp:80/disco/soft/ofsg_03.shtml"],
       "tracks": [
         {"position": "A-01", "title": "笑わせるじゃないか", "songId": "笑わせるじゃないか", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "クニ河内"},
@@ -7962,6 +8392,8 @@
       "artist": "研ナオコ",
       "category": "single",
       "date": "1976-10-10",
+      "cover": "79a1182b1d785587b253be9b.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0206/user/6098c14df3e9211c0432f043e9e9511657592c16c2ef039355c846afb4b7c8c1/i-img1200x1200-17813433785736wxtb23819.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-10d1b160cbdf", "https://web.archive.org/web/20041112213354id_/http://www.miyuki-lab.jp:80/disco/soft/ofsg_02.shtml"],
       "tracks": [
         {"position": "A-01", "title": "あばよ", "songId": "あばよ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "クニ河内"},
@@ -7974,6 +8406,8 @@
       "artist": "研ナオコ",
       "category": "album",
       "date": "1976-08-25",
+      "cover": "3a9638e70bb3477843740821.jpg",
+      "coverSource": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/56/ae/bf/56aebf3b-da7d-3ceb-bc3d-2e43f3259fd4/PCCA_06239.jpg/600x600bb.jpg",
       "sources": ["https://miyukimeguri.jp/works/work-16f677fc5dfd", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba023.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba024.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba027.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba028.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba029.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba030.shtml", "https://web.archive.org/web/20041113083206id_/http://www.miyuki-lab.jp:80/disco/soft/ofal_01.shtml"],
       "tracks": [
         {"position": "A-01", "title": "強がりはよせよ", "songId": "強がりはよせヨ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "クニ河内"},
@@ -8090,6 +8524,8 @@
       "artist": "Various Artists",
       "category": "live",
       "date": "1975-11-25",
+      "cover": "f2b904c8e92f12ca75e451b7.jpg",
+      "coverSource": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/4f4594856f75e36e970351434c7a387e761ba305e5450525aac5c09798e36464/i-img1200x1200-17910760494133edf6xx35.jpg",
       "partialTracklist": true,
       "sources": ["https://miyukimeguri.jp/works/work-bdc9c40e148a"],
       "tracks": [

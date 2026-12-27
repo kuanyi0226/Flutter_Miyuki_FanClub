@@ -9,6 +9,8 @@ import '../materials/InitData.dart';
 import '../materials/MyText.dart';
 import '../screens/MyHomePage.dart';
 import '../screens/Yuki_Sekai/yuki_world_entry.dart';
+import '../screens/archive/archive_item_page.dart';
+import '../screens/archive/archive_page.dart';
 import '../screens/auth_system/login_or_register_page.dart';
 import '../screens/concert/concert_page.dart';
 import '../screens/concert/songlist_page.dart';
@@ -36,11 +38,11 @@ GoRouter createWebRouter(
     onException: (_, __, router) => router.go(WebPaths.home),
     redirect: (context, state) {
       final isLogin = state.uri.path == WebPaths.login;
-      final isPublicConcert =
-          publicConcertsEnabled && WebPaths.isConcert(state.uri.path);
+      final isPublic =
+          publicConcertsEnabled && WebPaths.isPublic(state.uri.path);
       if (session.status == WebSessionStatus.signedOut &&
           !isLogin &&
-          !isPublicConcert) {
+          !isPublic) {
         return WebPaths.loginFor(state.uri);
       }
       if (session.status == WebSessionStatus.ready && isLogin) {
@@ -57,10 +59,10 @@ GoRouter createWebRouter(
           child: child,
           builder: (context, protectedNavigator) {
             final path = state.uri.path;
-            final concertPath = WebPaths.isConcert(path) ? path : null;
-            onWebSession?.call(concertPath, session.status.name);
+            final publicPath = WebPaths.isPublic(path) ? path : null;
+            onWebSession?.call(publicPath, session.status.name);
             if (publicConcertsEnabled &&
-                concertPath != null &&
+                publicPath != null &&
                 session.status == WebSessionStatus.signedOut) {
               return protectedNavigator!;
             }
@@ -108,6 +110,32 @@ GoRouter createWebRouter(
                 builder: (context, state) {
                   final liveId = state.pathParameters['liveId']!;
                   return OtherLivePage(key: ValueKey(liveId), liveId: liveId);
+                },
+              ),
+              GoRoute(
+                path: WebPaths.archive,
+                builder: (context, state) => ListenableBuilder(
+                  listenable: session,
+                  builder: (context, _) => ArchivePage(
+                    type: state.uri.queryParameters['type'],
+                    guestMode: session.status == WebSessionStatus.signedOut,
+                  ),
+                ),
+              ),
+              GoRoute(
+                path: WebPaths.archiveItemPattern,
+                builder: (context, state) {
+                  final type = state.pathParameters['type']!;
+                  final itemId = state.pathParameters['itemId']!;
+                  return ListenableBuilder(
+                    listenable: session,
+                    builder: (context, _) => ArchiveItemPage(
+                      key: ValueKey('$type/$itemId'),
+                      type: type,
+                      itemId: itemId,
+                      guestMode: session.status == WebSessionStatus.signedOut,
+                    ),
+                  );
                 },
               ),
               GoRoute(

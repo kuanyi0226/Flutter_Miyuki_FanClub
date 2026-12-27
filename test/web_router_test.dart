@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:project5_miyuki/class/ArchiveItem.dart';
 import 'package:project5_miyuki/class/Concert.dart';
 import 'package:project5_miyuki/class/ReleaseCatalog.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
@@ -59,6 +60,9 @@ void main() {
       WebPaths.live,
       WebPaths.lives('other'),
       WebPaths.otherLive('o2002_1'),
+      WebPaths.archive,
+      WebPaths.archives('tv'),
+      WebPaths.archiveItem('radio', 'ann'),
       WebPaths.concerts,
       WebPaths.concert('2007_0'),
       WebPaths.yakais,
@@ -80,8 +84,8 @@ void main() {
 
   testWidgets('登入後的目標不存在時回到首頁', (tester) async {
     final session = _TestSession()..setStatus(WebSessionStatus.signedOut);
-    final router = createWebRouter(session,
-        homeBuilder: (_) => const Text('home'));
+    final router =
+        createWebRouter(session, homeBuilder: (_) => const Text('home'));
     addTearDown(session.dispose);
     addTearDown(router.dispose);
     await tester.pumpWidget(MaterialApp.router(
@@ -95,6 +99,55 @@ void main() {
     await tester.pumpAndSettle();
     expect(router.routerDelegate.currentConfiguration.uri.path, WebPaths.home);
     expect(find.text('home'), findsOneWidget);
+  });
+
+  test('資料室：每筆資料都讀得到，小標籤、封面與歌曲連結都存在', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final songs = File('songs.json').readAsStringSync();
+    for (final type in ArchiveType.values) {
+      final items = await ArchiveItem.load(type);
+      expect(items, isNotEmpty);
+      final ids = [
+        for (final item in items)
+          if (item.id != null) item.id
+      ];
+      expect(ids.toSet().length, ids.length, reason: '$type id 重複');
+      for (final item in items) {
+        // 有「全部」的分類（活動）可以不填 group
+        expect(
+            type.groups.contains(item.group) ||
+                item.group == null &&
+                    (type.groups.isEmpty || type.groups.contains('all')),
+            isTrue,
+            reason: item.title);
+        final entries =
+            item.id == null ? <ArchiveEntry>[] : await item.loadEntries();
+        final keys = [
+          for (final entry in entries)
+            '${entry.date} ${entry.label} ${entry.place}'
+        ];
+        expect(keys.toSet().length, keys.length, reason: '${item.title} 重複');
+        if (type == ArchiveType.releases || type == ArchiveType.movies) {
+          expect(item.cover, isNotNull, reason: '${item.title} 沒有封面');
+        }
+        for (final cover in [
+          item.cover,
+          for (final entry in entries) entry.cover
+        ].nonNulls) {
+          expect(
+              File('assets/images/archive_covers/$cover').existsSync(), isTrue,
+              reason: cover);
+        }
+        for (final song in [
+          ...item.songs,
+          for (final entry in entries) ...entry.songs
+        ]) {
+          if (song.id != null) {
+            expect(songs.contains('"${song.id}"'), isTrue, reason: song.id);
+          }
+        }
+      }
+    }
   });
 
   test('公開頁用到的網址，App 都有對應的頁面', () {
@@ -112,6 +165,9 @@ void main() {
       WebPaths.yakai('y1989'),
       WebPaths.song('時代'),
       WebPaths.release('miyuki-10421'),
+      WebPaths.archive,
+      WebPaths.archives('radio'),
+      WebPaths.archiveItem('radio', 'ann'),
     ]) {
       expect(found(path), isTrue, reason: path);
     }
@@ -207,6 +263,60 @@ void main() {
     expect(login.path, WebPaths.login);
     expect(login.queryParameters['next'], song);
     expect(find.byType(LoginOrRegisterPage), findsOneWidget);
+  });
+
+  testWidgets('資料室不登入也能看但沒有圖片，登入後停在同一頁並顯示圖片', (tester) async {
+    final session = _TestSession()..setStatus(WebSessionStatus.signedOut);
+    final router = createWebRouter(session, publicConcertsEnabled: true);
+    addTearDown(session.dispose);
+    addTearDown(router.dispose);
+    await tester.pumpWidget(MaterialApp.router(
+      routerConfig: webRouterConfig(router),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+    ));
+    // 讀檔要在真實時間完成，分幾輪等待
+    Future<void> settle() async {
+      for (var i = 0; i < 10; i++) {
+        await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 40)));
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    String location() =>
+        router.routerDelegate.currentConfiguration.uri.toString();
+    final login = find.byKey(const ValueKey('concert-guest-login'));
+    for (final (target, title) in [
+      (WebPaths.archives('movies'), '中島みゆきLIVE 歌旅劇場版'),
+      (WebPaths.archiveItem('movies', 'utatabi'), '中島みゆきLIVE 歌旅劇場版'),
+      (WebPaths.archives('releases'), null),
+    ]) {
+      session.setStatus(WebSessionStatus.signedOut);
+      router.go(target);
+      await settle();
+      expect(location(), target);
+      if (title != null) {
+        await tester.scrollUntilVisible(find.text(title), 300,
+            scrollable: find
+                .descendant(
+                    of: find.byType(CustomScrollView),
+                    matching: find.byType(Scrollable))
+                .first);
+      }
+      expect(find.byType(Image), findsNothing);
+
+      await tester.tap(login.hitTestable());
+      await settle();
+      expect(find.byType(LoginOrRegisterPage), findsOneWidget);
+      session.setStatus(WebSessionStatus.loading);
+      await tester.pump();
+      session.setStatus(WebSessionStatus.ready);
+      await settle();
+      expect(location(), target);
+      expect(login, findsNothing);
+      expect(find.byType(Image), findsWidgets);
+    }
   });
 
   testWidgets('演唱會網址能還原瀏覽紀錄並保留站內返回', (tester) async {
@@ -324,6 +434,92 @@ void main() {
     await settle();
     expect(find.text('home'), findsOneWidget);
     expect(find.byType(LivePage), findsNothing);
+  });
+
+  testWidgets('資料室：換分類、看完詳細頁回到同一標籤，再返回首頁', (tester) async {
+    final session = _TestSession()..setStatus(WebSessionStatus.ready);
+    final router = createWebRouter(session,
+        homeBuilder: (_) => const Scaffold(body: Text('home')));
+    addTearDown(session.dispose);
+    addTearDown(router.dispose);
+    addTearDown(tester.view.reset);
+    tester.view.devicePixelRatio = 1;
+    await tester.pumpWidget(MaterialApp.router(
+      routerConfig: webRouterConfig(router),
+      locale: const Locale('zh'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+    ));
+    // 讀檔要在真實時間完成，分幾輪等待
+    Future<void> settle() async {
+      for (var i = 0; i < 10; i++) {
+        await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 40)));
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    String location() => router.routeInformationParser
+        .restoreRouteInformation(router.routerDelegate.currentConfiguration)!
+        .uri
+        .toString();
+    await settle();
+    router.push(WebPaths.archives('radio'));
+    await settle();
+    // 每一類在電腦與手機寬度都不能溢出
+    for (final size in [const Size(1200, 800), const Size(375, 812)]) {
+      tester.view.physicalSize = size;
+      for (final name in ['電視', '電影', '活動', '廣播']) {
+        await tester.tap(find.text(name).first);
+        await settle();
+        expect(tester.takeException(), isNull);
+      }
+    }
+    // 書籍在「作品」的最後一個小標籤
+    await tester.tap(find.text('作品').first);
+    await settle();
+    // 封面要在卡片正中，不能頂到邊
+    for (final card in tester.widgetList<Card>(find.byType(Card))) {
+      final box = tester.getRect(find.byWidget(card));
+      final cover = tester.getRect(find
+          .descendant(of: find.byWidget(card), matching: find.byType(ClipRRect))
+          .first);
+      expect(cover.top - box.top, greaterThanOrEqualTo(8));
+      expect(cover.center.dy, moreOrLessEquals(box.center.dy, epsilon: 1));
+      expect(cover.width, cover.height);
+    }
+    await tester.tap(find.text('書籍'));
+    await settle();
+    expect(find.text('にほんの詩集 中島みゆき詩集'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    // 活動：全部、歌緣、展覽
+    await tester.tap(find.text('活動').first);
+    await settle();
+    expect(find.textContaining('Yamaha Guitar'), findsOneWidget);
+    await tester.tap(find.text('歌緣'));
+    await settle();
+    expect(find.textContaining('RESPECT LIVE 2027'), findsOneWidget);
+    expect(find.textContaining('Yamaha Guitar'), findsNothing);
+    await tester.tap(find.text('展覽').first);
+    await settle();
+    expect(find.textContaining('Yamaha Guitar'), findsOneWidget);
+    expect(find.textContaining('RESPECT LIVE'), findsNothing);
+    await tester.tap(find.text('廣播').first);
+    await settle();
+    expect(location(), '/archive?type=radio');
+
+    await tester.tap(find.text('中島みゆきのオールナイトニッポン 月イチ'));
+    await settle();
+    expect(location(), '/archive/radio/ann_tsukiichi');
+    expect(find.text('第1回'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    router.pop();
+    await settle();
+    expect(location(), '/archive?type=radio');
+    router.pop();
+    await settle();
+    expect(find.text('home'), findsOneWidget);
   });
 
   testWidgets('直開曲目頁可用共用返回鍵回首頁', (tester) async {

@@ -285,6 +285,7 @@ class _MyHomePageState extends State<MyHomePage>
             showSearch(context: context, delegate: CustomSearchDelegate()),
         openChat: () => context.push(WebPaths.chat),
         openLive: () => context.push(WebPaths.live),
+        openArchive: () => context.push(WebPaths.archive),
         openWorld: () => context.push(WebPaths.world),
         messages: _messageStream,
         messageController: controller1,

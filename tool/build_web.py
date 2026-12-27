@@ -150,6 +150,7 @@ HOME_HERO = """<div class="hero"><div>
 <a class="card" href="/yakais"><strong>夜会</strong><span>{yakais}公演の曲目（1989〜2019年）</span></a>
 <a class="card" href="/#songs"><strong>楽曲</strong><span>{songs}曲の収録作品と、歌われた公演</span></a>
 <a class="card" href="/#releases"><strong>作品</strong><span>{releases}作品の発売日・曲目・作詞作曲</span></a>
+<a class="card" href="/archive"><strong>資料室</strong><span>ラジオ・テレビ・映画・イベント・書籍の記録</span></a>
 </div>"""
 HOME_ABOUT = """<section><h2>雪クラブについて</h2>
 <p class="lead">会員登録（無料）をすると、歌詞やファンのコメント、掲示板、チャットルーム、ミニゲーム「雪の世界」も利用できます。日本語・中国語・英語に対応しており、日本・台湾をはじめ、どなたでも参加できます。</p>
@@ -275,7 +276,7 @@ class PublicSite:
             head_script=HEAD_SCRIPT, app=self.app,
         )
         file = WEB / ("index.html" if path == "/" else unquote(path).lstrip("/") + ".html")
-        file.parent.mkdir(exist_ok=True)
+        file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(page, encoding="utf-8")
         self.paths.append(path)
 
@@ -661,6 +662,156 @@ def write_songs(site, songs, included, performed, staged, concerts, yakais, rele
         )
 
 
+# 「資料室」的分類與標示，文字與 App 的 app_ja.arb 相同；分類代號就是網址的 ?type=。
+ARCHIVE_TYPES = {"releases": "作品", "radio": "ラジオ", "tv": "テレビ", "movies": "映画", "events": "イベント"}
+ARCHIVE_GROUPS = {
+    "radio": {"host": "司会", "guest": "ゲスト"},
+    "tv": {"appear": "出演", "voice": "声のみ", "feature": "特集"},
+}
+ARCHIVE_TAGS = {
+    "host": "司会", "message": "メッセージ", "tribute": "トリビュート", "exhibition": "展示", "fanclub": "ファンクラブ",
+    "bonus": "劇場限定映像", "novel": "小説", "essay": "エッセイ", "lyrics": "歌詞集", "poetry": "詩集",
+    "script": "シナリオ", "photobook": "写真集", "picture_book": "絵本", "talk": "対談集",
+}
+# 網址的 ?type= 是哪一類就只顯示那一類，不帶則為作品，與 App 相同；沒有 JavaScript 時全部列出。
+ARCHIVE_SCRIPT = """<script>(() => {
+  const type = new URLSearchParams(location.search).get('type');
+  const shown = document.getElementById('archive-' + type) || document.getElementById('archive-releases');
+  for (const part of document.querySelectorAll('[id^="archive-"]')) part.hidden = part !== shown;
+  document.querySelector(`.tabs a[href$="=${shown.id.slice(8)}"]`).setAttribute('aria-current', 'page');
+})();</script>"""
+
+
+def load_archive(name):
+    items = json.loads((ROOT / f"assets/archive/{name}.json").read_text(encoding="utf-8"))
+    return sorted(items, key=lambda item: item["date"], reverse=True)
+
+
+def archive_entries(item):
+    """與 ArchiveItem.loadEntries 相同：次數多的節目另外存成一個檔。"""
+    if item.get("entries") or item.get("songs"):
+        return item.get("entries") or []
+    return json.loads((ROOT / f'assets/archive/entries/{item["id"]}.json').read_text(encoding="utf-8"))
+
+
+def archive_period(item):
+    start, end = item["date"], item.get("end")
+    if end and end[:4] == start[:4]:
+        end = end[5:]
+    return "〜".join(filter(None, (start, end))).replace("-", ".")
+
+
+def archive_facts(item):
+    count = f'全{item["count"]}回' if item.get("count") else ""
+    return [archive_period(item), *filter(None, (item.get("place"), item.get("time"), count))]
+
+
+def archive_songs(items, songs):
+    names = [
+        song_link(song, songs) if isinstance(song, str)
+        else escape(song["title"] + (f'（{song["artist"]}）' if song.get("artist") else ""))
+        for song in items or []
+    ]
+    return f'<p class="muted">♪ {" / ".join(names)}</p>' if names else ""
+
+
+def archive_list(kind, items):
+    rows, year = [], ""
+    for item in items:
+        if item["date"][:4] != year:
+            year = item["date"][:4]
+            rows.append(f'<li class="part">{year}年</li>')
+        title = escape(item["title"])
+        if item.get("id"):
+            title = f'<a href="/archive/{kind}/{item["id"]}">{title}</a>'
+        tags = "・".join(ARCHIVE_TAGS[tag] for tag in item.get("tags") or [])
+        note = f'<p>{escape(item["note"])}</p>' if item.get("note") else ""
+        facts = escape("　".join(filter(None, (*archive_facts(item), tags))))
+        rows.append(f'<li><strong>{title}</strong><small>{facts}</small>{note}</li>')
+    return f'<ul class="records">{"".join(rows)}</ul>'
+
+
+def write_archive(site, releases, songs):
+    """「資料室」不顯示圖片，登入後才看得到。"""
+    data = {kind: load_archive(kind) for kind in ARCHIVE_TYPES if kind != "releases"}
+    books = load_archive("books")
+    works = [item for item in releases if item["artist"] == "中島みゆき"]
+    tabs = "".join(f'<a href="/archive?type={kind}">{name}</a>' for kind, name in ARCHIVE_TYPES.items())
+    work_rows = "".join(
+        f'<li><small>{item["date"][:4]}</small><span><a href="/releases/{item["id"]}">{escape(item["title"])}</a> '
+        f'<small>{CATEGORIES.get(item["category"], "")}</small></span></li>'
+        for item in works
+    )
+    parts = {"releases": f'<h3>アルバム・シングル・映像作品</h3><ul class="rows">{work_rows}</ul>'
+                         f'<h3>書籍</h3>{archive_list("releases", books)}'}
+    for kind, items in data.items():
+        groups = ARCHIVE_GROUPS.get(kind)
+        parts[kind] = "".join(
+            f'<h3>{name}</h3>{archive_list(kind, [item for item in items if item["group"] == group])}'
+            for group, name in groups.items()
+        ) if groups else archive_list(kind, items)
+    title = "中島みゆき 資料室：ラジオ・テレビ・映画・イベント・書籍"
+    note = MEMBER_NOTE.format("ログインすると、ジャケットや番組の写真、ポスターも見られます。", escape(login_url("/archive")))
+    site.write(
+        "/archive", f"{title}｜雪クラブ Yuki Club",
+        f"中島みゆきの資料室。オールナイトニッポンなどのラジオ出演{len(data['radio'])}件、テレビ{len(data['tv'])}件、"
+        f"劇場版などの映画{len(data['movies'])}件、展覧会や「歌縁」などのイベント{len(data['events'])}件、著書{len(books)}冊を年代順に掲載。",
+        f'{breadcrumb()}<h1>中島みゆき 資料室</h1>'
+        '<p class="lead">作品と書籍、ラジオ・テレビの出演、劇場版、展覧会などのイベントを、新しい順に掲載しています。</p>'
+        f'<nav class="tabs" aria-label="資料室の分類">{tabs}</nav>'
+        + "".join(f'<section id="archive-{kind}"><h2>{ARCHIVE_TYPES[kind]}</h2>{body}</section>' for kind, body in parts.items())
+        + ARCHIVE_SCRIPT + note,
+        [breadcrumb_ld(("資料室", "/archive"))],
+    )
+    for kind, items in {"releases": books, **data}.items():
+        for item in items:
+            if item.get("id"):
+                write_archive_item(site, kind, item, songs)
+
+
+def write_archive_item(site, kind, item, songs):
+    path = f'/archive/{kind}/{item["id"]}'
+    label = "書籍" if kind == "releases" else ARCHIVE_TYPES[kind]
+    count = f'全{item["count"]}回' if item.get("count") else ""
+    facts = "".join(
+        f"<dt>{name}</dt><dd>{escape(value)}</dd>"
+        for name, value in (
+            ("日付", archive_period(item)), ("出版社" if kind == "releases" else "放送局・会場", item.get("place")),
+            ("時間", item.get("time")), ("回数", count),
+        ) if value
+    )
+    people = "ゲスト" if kind == "radio" else "出演"
+    rows, year = [], ""
+    entries = archive_entries(item)
+    for entry in entries:
+        if len(entries) > 40 and entry["date"][:4] != year:
+            year = entry["date"][:4]
+            rows.append(f'<li class="part">{year}年</li>')
+        head = "　".join(filter(None, (entry.get("label"), entry.get("place"), "再放送・再上映" if entry.get("rerun") else "")))
+        lines = filter(None, (f'{people}：{entry["people"]}' if entry.get("people") else "", entry.get("note")))
+        body = "\n".join(lines)
+        rows.append(
+            f"<li><strong>{archive_period(entry)}</strong>{f'<small>{escape(head)}</small>' if head else ''}"
+            + (f'<p>{escape(body)}</p>' if body else "") + archive_songs(entry.get("songs"), songs) + "</li>"
+        )
+    note, about = item.get("note") or "", item.get("about") or ""
+    name = item["title"] if re.search("中島みゆき|夜会", item["title"]) else f'{item["title"]}｜中島みゆき'
+    member = MEMBER_NOTE.format("ログインすると、写真や曲の歌詞、ファンのコメントも見られます。", escape(login_url(path)))
+    site.write(
+        path, f"{name} {label}",
+        "。".join(filter(None, (f'{item["title"]}（{"、".join(archive_facts(item))}）', note.rstrip("。"),
+                               f"放送・公演など{len(entries)}件の記録を掲載" if kind != "releases" and len(entries) > 1 else ""))) + "。",
+        f'{breadcrumb(("資料室", "/archive"), (ARCHIVE_TYPES[kind], f"/archive?type={kind}"))}<h1>{escape(item["title"])}</h1>'
+        + (f'<p class="lead">{escape(note)}</p>' if note else "")
+        + f'<dl class="facts">{facts}</dl>'
+        + section("紹介", f'<p class="intro">{escape(about)}</p>' if about else "")
+        + section("曲目", archive_songs(item.get("songs"), songs))
+        + section("記録", f'<ul class="records">{"".join(rows)}</ul>' if rows else "")
+        + member,
+        [breadcrumb_ld(("資料室", "/archive"), (item["title"], path))],
+    )
+
+
 def generate_pages():
     shell = (WEB / "index.html").read_text(encoding="utf-8")
     if "APP_TITLE_START" not in shell:
@@ -707,6 +858,7 @@ def generate_pages():
     write_yakais(site, yakais, songs)
     write_songs(site, songs, included, performed, staged, concerts, yakais, released)
     write_releases(site, releases, songs)
+    write_archive(site, releases, songs)
 
     locations = "\n".join(f"  <url><loc>{escape(ORIGIN + path)}</loc></url>" for path in site.paths)
     (WEB / "sitemap.xml").write_text(
@@ -716,7 +868,8 @@ def generate_pages():
         encoding="utf-8",
     )
     (WEB / "robots.txt").write_text(f"User-agent: *\nSitemap: {ORIGIN}/sitemap.xml\n", encoding="utf-8")
-    print(f"已產生 {len(site.paths)} 個公開頁：演唱會 {len(concerts)}、夜会 {len(yakais)}、歌曲 {len(songs)}、作品 {len(releases)}", flush=True)
+    print(f"已產生 {len(site.paths)} 個公開頁：演唱會 {len(concerts)}、夜会 {len(yakais)}、歌曲 {len(songs)}、作品 {len(releases)}、"
+          f"資料室 {sum(path.startswith('/archive') for path in site.paths)}", flush=True)
 
 
 def generate_concert_index():

@@ -103,6 +103,110 @@ class AppLocalizationsEn extends AppLocalizations {
   String get live_event => 'Event';
 
   @override
+  String get archive => 'Archive';
+
+  @override
+  String get archive_releases => 'Releases';
+
+  @override
+  String get archive_not_found => 'Not found';
+
+  @override
+  String get archive_radio => 'Radio';
+
+  @override
+  String get archive_tv => 'TV';
+
+  @override
+  String get archive_movies => 'Films';
+
+  @override
+  String get archive_events => 'Events';
+
+  @override
+  String get archive_host => 'Host';
+
+  @override
+  String get archive_guest => 'Guest';
+
+  @override
+  String get archive_appear => 'Appearances';
+
+  @override
+  String get archive_voice => 'Voice only';
+
+  @override
+  String get archive_feature => 'Features';
+
+  @override
+  String get archive_message => 'Message';
+
+  @override
+  String get archive_tribute => 'Tribute concert';
+
+  @override
+  String get archive_utaenishi => 'Utaenishi';
+
+  @override
+  String get archive_exhibition => 'Exhibition';
+
+  @override
+  String get archive_bonus => 'Cinema-only footage';
+
+  @override
+  String get archive_books => 'Books';
+
+  @override
+  String get archive_publisher => 'Publisher';
+
+  @override
+  String get archive_fanclub => 'Fan club';
+
+  @override
+  String get archive_novel => 'Fiction';
+
+  @override
+  String get archive_essay => 'Essays';
+
+  @override
+  String get archive_lyrics => 'Lyrics';
+
+  @override
+  String get archive_poetry => 'Poetry';
+
+  @override
+  String get archive_script => 'Script';
+
+  @override
+  String get archive_photobook => 'Photo book';
+
+  @override
+  String get archive_picture_book => 'Picture book';
+
+  @override
+  String get archive_talk => 'Conversations';
+
+  @override
+  String get archive_place => 'Station / Venue';
+
+  @override
+  String get archive_time => 'Time';
+
+  @override
+  String get archive_date => 'Date';
+
+  @override
+  String get archive_count => 'Times';
+
+  @override
+  String archive_songs(int count) {
+    return 'Songs ($count)';
+  }
+
+  @override
+  String get archive_rerun => 'Repeat';
+
+  @override
   String get lyrics => 'Lyrics';
 
   @override

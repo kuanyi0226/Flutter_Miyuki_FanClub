@@ -102,6 +102,110 @@ class AppLocalizationsJa extends AppLocalizations {
   String get live_event => 'イベント';
 
   @override
+  String get archive => '資料室';
+
+  @override
+  String get archive_releases => '作品';
+
+  @override
+  String get archive_not_found => '資料が見つかりません';
+
+  @override
+  String get archive_radio => 'ラジオ';
+
+  @override
+  String get archive_tv => 'テレビ';
+
+  @override
+  String get archive_movies => '映画';
+
+  @override
+  String get archive_events => 'イベント';
+
+  @override
+  String get archive_host => '司会';
+
+  @override
+  String get archive_guest => 'ゲスト';
+
+  @override
+  String get archive_appear => '出演';
+
+  @override
+  String get archive_voice => '声のみ';
+
+  @override
+  String get archive_feature => '特集';
+
+  @override
+  String get archive_message => 'メッセージ';
+
+  @override
+  String get archive_tribute => 'トリビュート';
+
+  @override
+  String get archive_utaenishi => '歌縁';
+
+  @override
+  String get archive_exhibition => '展示';
+
+  @override
+  String get archive_bonus => '劇場限定映像';
+
+  @override
+  String get archive_books => '書籍';
+
+  @override
+  String get archive_publisher => '出版社';
+
+  @override
+  String get archive_fanclub => 'ファンクラブ';
+
+  @override
+  String get archive_novel => '小説';
+
+  @override
+  String get archive_essay => 'エッセイ';
+
+  @override
+  String get archive_lyrics => '歌詞集';
+
+  @override
+  String get archive_poetry => '詩集';
+
+  @override
+  String get archive_script => 'シナリオ';
+
+  @override
+  String get archive_photobook => '写真集';
+
+  @override
+  String get archive_picture_book => '絵本';
+
+  @override
+  String get archive_talk => '対談集';
+
+  @override
+  String get archive_place => '放送局・会場';
+
+  @override
+  String get archive_time => '時間';
+
+  @override
+  String get archive_date => '日付';
+
+  @override
+  String get archive_count => '回数';
+
+  @override
+  String archive_songs(int count) {
+    return '曲目（$count）';
+  }
+
+  @override
+  String get archive_rerun => '再放送・再上映';
+
+  @override
   String get lyrics => '歌詞';
 
   @override

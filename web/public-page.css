@@ -67,7 +67,7 @@ small, .muted { color: #aeb4c5; }
 .languages { display: flex; gap: 1.3rem; margin: 1.2rem 0 0; font-size: .92rem; }
 .languages b { color: #aeb4c5; font-weight: 500; }
 
-.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
 .card {
   display: block;
   padding: 1.2rem 1.3rem;
@@ -89,6 +89,17 @@ a.card:hover { border-color: #e4b7df80; text-decoration: none; }
 .chips a { display: block; padding: .4rem .9rem; border: 1px solid #343949; border-radius: 2rem; background: #1a1d28; }
 .name-list { margin: 0; padding: 0; list-style: none; columns: 3 15rem; column-gap: 2rem; }
 .name-list li { padding: .3rem 0; break-inside: avoid; }
+
+/* 資料室：分類標籤與逐筆紀錄 */
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tabs a { padding: .4rem 1.1rem; border: 1px solid #343949; border-radius: 2rem; background: #1a1d28; }
+.tabs a[aria-current] { color: #241822; background: #e4b7df; font-weight: 700; }
+.records { margin: 0; padding: 0; list-style: none; }
+.records li { padding: .7rem .1rem; border-bottom: 1px solid #292d3a; }
+.records .part { padding-top: 1.6rem; color: #e4b7df; font-weight: 700; }
+.records strong { margin-right: .9rem; }
+.records small { display: inline-block; }
+.records p { margin: .2rem 0 0; white-space: pre-line; }
 
 details { border-top: 1px solid #292d3a; scroll-margin-top: 1rem; }
 details:last-of-type { border-bottom: 1px solid #292d3a; }
@@ -139,6 +150,7 @@ time { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .hero { grid-template-columns: 1fr; gap: 1.6rem; padding-top: .8rem; }
   .hero img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 25%; }
   .cards { grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .card { padding: 1rem; }
   .columns, .rows.two, #public-page > footer { grid-template-columns: 1fr; }
   thead { display: none; }
