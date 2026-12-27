@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 
 import '../../class/ConcertInfo.dart';
+import '../../materials/colors.dart';
 import '../../materials/web_theme.dart';
 import '../../widgets/ClubCachedImage.dart';
 import '../../widgets/site_footer.dart';
@@ -657,7 +658,10 @@ class _SongRow extends StatelessWidget {
             children: [
               SizedBox(
                 width: _numberWidth,
-                child: Text(number.toString().padLeft(2, '0'),
+                child: Text(
+                    song.no.isEmpty
+                        ? number.toString().padLeft(2, '0')
+                        : song.no,
                     style: const TextStyle(
                         color: _Palette.faint,
                         fontSize: 13,
@@ -669,8 +673,11 @@ class _SongRow extends StatelessWidget {
                 child: Text.rich(
                     TextSpan(children: [
                       TextSpan(
-                          text: _songTitle(song.song),
-                          style: const TextStyle(fontSize: 15)),
+                          text: _songTitle(
+                              song.label.isEmpty ? song.song : song.label),
+                          style: TextStyle(
+                              fontSize: 15,
+                              color: song.poem ? theme_light_blue : null)),
                       if (song.note.isNotEmpty)
                         TextSpan(
                             text: '  ${song.note}',
@@ -1166,20 +1173,18 @@ class _GoodsGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
         final columns = (c.maxWidth / 180).floor().clamp(2, 6);
-        final width = c.maxWidth / columns;
-        return Wrap(children: [
+        // 整場商品都沒有圖片時（例如早期的夜会），不留空白方塊
+        final showGoodsImages =
+            showImages && info.goods.any((g) => g.image.isNotEmpty);
+        // 用表格讓同一列等高，格線才會對齊
+        final cells = [
           for (final g in info.goods)
-            Container(
-              width: width,
+            Padding(
               padding: const EdgeInsets.all(14),
-              decoration: const BoxDecoration(
-                  border: Border(
-                      right: BorderSide(color: _Palette.line),
-                      bottom: BorderSide(color: _Palette.line))),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (showImages) ...[
+                  if (showGoodsImages) ...[
                     AspectRatio(
                       aspectRatio: 1,
                       child: ClipRRect(
@@ -1211,6 +1216,19 @@ class _GoodsGrid extends StatelessWidget {
                 ],
               ),
             ),
-        ]);
+        ];
+        while (cells.length % columns != 0) {
+          cells.add(const Padding(padding: EdgeInsets.zero));
+        }
+        return Table(
+          border: const TableBorder(
+            horizontalInside: BorderSide(color: _Palette.line),
+            verticalInside: BorderSide(color: _Palette.line),
+          ),
+          children: [
+            for (var i = 0; i < cells.length; i += columns)
+              TableRow(children: cells.sublist(i, i + columns)),
+          ],
+        );
       });
 }

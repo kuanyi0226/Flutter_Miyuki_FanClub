@@ -682,6 +682,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get release_album => 'Album';
 
   @override
+  String get release_original => 'Original';
+
+  @override
+  String get release_best => 'Best of';
+
+  @override
   String get release_compilation => 'Compilation';
 
   @override

@@ -1342,6 +1342,18 @@ abstract class AppLocalizations {
   /// **'Album'**
   String get release_album;
 
+  /// No description provided for @release_original.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get release_original;
+
+  /// No description provided for @release_best.
+  ///
+  /// In en, this message translates to:
+  /// **'Best of'**
+  String get release_best;
+
   /// No description provided for @release_compilation.
   ///
   /// In en, this message translates to:

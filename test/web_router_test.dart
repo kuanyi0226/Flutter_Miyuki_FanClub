@@ -534,10 +534,11 @@ void main() {
     );
     addTearDown(session.dispose);
     addTearDown(router.dispose);
-    router.go(WebPaths.concert('2007_0'));
+    router.go('${WebPaths.concert('2007_0')}?type=x');
+    final config = webRouterConfig(router);
 
     await tester.pumpWidget(MaterialApp.router(
-      routerConfig: webRouterConfig(router),
+      routerConfig: config,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
     ));
@@ -549,7 +550,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 700));
     expect(find.text('測試首頁'), findsOneWidget);
-    expect(router.routerDelegate.currentConfiguration.uri.path, WebPaths.home);
+    // 網址列不留下前一頁的參數
+    expect(config.routeInformationProvider!.value.uri.toString(), WebPaths.home);
   });
 
   testWidgets('直開頁面能替換目前路由', (tester) async {

@@ -23,7 +23,7 @@ samples, guidance on mobile development, and a full API reference.
 `web/public-page.css`，首頁文案在 `tool/build_web.py` 的 `HOME_HERO`、`HOME_ABOUT`。
 
 - 演唱會：`assets/concerts/*.json`，檔名 `YYYY_index.json` 決定網址，`title` 決定標題。
-- 夜会：`lib/class/MyDecoder.dart` 的名稱與歌單（與 App 相同）。
+- 夜会：`lib/class/MyDecoder.dart` 的名稱與歌單，日程與公演資訊在 `assets/yakais/*.json`（與 App 相同）。
 - 作品與歌曲：`assets/releases.json`，只公開有官方來源的條目；只有粉絲網站來源的不公開。
 - 資料室：`assets/archive/`，公開頁不放圖片（登入後才顯示）。
 - `miyuki_kb/` 是 Yuki 專用的知識庫，不可放進公開頁。

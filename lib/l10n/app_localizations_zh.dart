@@ -653,6 +653,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get release_album => '專輯';
 
   @override
+  String get release_original => '原創';
+
+  @override
+  String get release_best => '精選集';
+
+  @override
   String get release_compilation => '精選／合輯';
 
   @override

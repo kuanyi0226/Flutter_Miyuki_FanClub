@@ -229,6 +229,30 @@ class MyDecoder {
     }
   }
 
+  /// 夜会歌單（[getYakaiSongList]）轉成演唱會 JSON 的 items 格式，給曲目頁用。
+  static List<Map<String, dynamic>> yakaiSetlistItems(String yakai) => [
+        for (final entry in getYakaiSongList(yakai: yakai))
+          if (entry.startsWith('[text]MC'))
+            {'mc': entry.substring(8).replaceFirst('：', '').trim()}
+          else if (entry.startsWith('[text]'))
+            {'section': entry.substring(6).replaceAll(RegExp(r'\s+'), ' ').trim()}
+          else
+            _yakaiSong(entry)
+      ];
+
+  /// '//01 詩名 (朗讀者)'、'01 顯示曲名 (備註) [song]songs 的歌名'
+  static Map<String, dynamic> _yakaiSong(String entry) {
+    final match = RegExp(r'^(//)?(\S+)\s+(\S+)\s*(.*)$')
+        .firstMatch(entry.split('[song]').first.trim())!;
+    return {
+      'song': songNameToPure(entry),
+      'no': match[2],
+      'label': match[3],
+      'note': match[4],
+      'poem': match[1] != null,
+    };
+  }
+
   //Return song list
   static List<String> getYakaiSongList({required String yakai}) {
     switch (yakai) {

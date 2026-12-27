@@ -191,8 +191,10 @@ class _HomeDrawerPageState extends State<HomeDrawerPage> {
           ListTile(
             leading: Icon(Icons.disc_full),
             title: Text('作品 Discography'),
-            onTap: () => _launchURL(
-                'https', 'www.miyuki.jp', 's/y10/search/discography'),
+            onTap: () {
+              context.push(WebPaths.archive); // 資料室預設就是「作品」
+              scaffoldKey.currentState!.openEndDrawer(); //close drawer
+            },
           ),
           ListTile(
               leading: Icon(Icons.music_note_outlined),
@@ -239,11 +241,6 @@ class _HomeDrawerPageState extends State<HomeDrawerPage> {
             leading: Icon(Icons.assignment),
             title: Text('中島みゆき公式 Official'),
             onTap: () => _launchURL('https', 'www.miyuki.jp', ''),
-          ),
-          ListTile(
-            leading: Icon(Icons.school),
-            title: Text('中島みゆき研究所 Miyuki Lab'),
-            onTap: () => _launchURL('http', 'miyuki-lab.jp', ''),
           ),
           ListTile(
             leading: Icon(Icons.lyrics),

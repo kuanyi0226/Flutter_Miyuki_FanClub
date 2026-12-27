@@ -213,6 +213,8 @@
   "release_credit_arranger": "編曲　{value}",
   "release_single": "シングル",
   "release_album": "アルバム",
+  "release_original": "オリジナル",
+  "release_best": "ベスト",
   "release_compilation": "ベスト・コンピレーション",
   "release_live": "ライブアルバム",
   "release_video": "映像作品",

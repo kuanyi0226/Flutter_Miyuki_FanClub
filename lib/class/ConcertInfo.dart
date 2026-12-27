@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 import 'package:http/http.dart' as http;
 
 import 'Concert.dart';
+import 'MyDecoder.dart';
 
 /// 單一演唱會的完整資料，一場一個 JSON：assets/concerts/{year}_{year_index}.json
 ///
@@ -28,6 +29,9 @@ import 'Concert.dart';
 ///
 /// 演唱會列表會自動列出 assets/concerts/ 裡的所有 JSON，新增一場只要放一個檔案。
 /// 期間、場數、總覽、部分場次、同場同曲的「第幾次」、影片檔名都由程式計算，不寫在 JSON。
+///
+/// 夜会（id 為 y1989 等）格式相同，放在 assets/yakais/{id}.json，
+/// 但不寫 title 和 setlists：名稱與曲目一律用 MyDecoder 的夜会歌單。
 class ConcertInfo {
   ConcertInfo({
     required this.id,
@@ -70,6 +74,7 @@ class ConcertInfo {
       );
 
   static const folder = 'assets/concerts/';
+  static const yakaiFolder = 'assets/yakais/';
   static final _cache = <String, Future<ConcertInfo?>>{};
 
   /// 本機預覽模式（scripts/concert_preview.py）：直接讀磁碟上的 JSON 且不快取，
@@ -103,10 +108,18 @@ class ConcertInfo {
 
   static Future<ConcertInfo?> _read(String id) async {
     try {
-      final text = isPreview
+      final yakai = id.startsWith('y');
+      final text = isPreview && !yakai
           ? await _fetch('$id.json')
-          : await rootBundle.loadString('$folder$id.json');
+          : await rootBundle
+              .loadString('${yakai ? yakaiFolder : folder}$id.json');
       final json = jsonDecode(text) as Map<String, dynamic>;
+      if (yakai) {
+        json['title'] = MyDecoder.yearToConcertName(id);
+        json['setlists'] = [
+          {'items': MyDecoder.yakaiSetlistItems(id)}
+        ];
+      }
       // 網址與列表一律跟隨檔名，重新命名 JSON 後仍連到同一份資料。
       return ConcertInfo.fromJson(json..['id'] = id);
     } catch (e) {
@@ -162,14 +175,17 @@ class ConcertInfo {
       'Video/Concert/$id/${song.song}_${song.occurrence}.mp4';
 
   static const _imageBase =
-      'https://raw.githubusercontent.com/kuanyi0226/Yuki_DataBase/main/Image/Concert';
+      'https://raw.githubusercontent.com/kuanyi0226/Yuki_DataBase/main/Image';
 
-  /// 商品圖片：JSON 只寫檔名時放在 Image/Concert/{id}/goods/ 底下；也可寫完整網址
+  /// 商品圖片：JSON 只寫檔名時放在 Image/Concert/{id}/goods/ 底下
+  /// （夜会是 Image/Yakai/{年份}_0/goods/，與海報同一個資料夾）；也可寫完整網址
   String goodsImageUrl(ConcertGoods goods) {
     if (goods.image.isEmpty || goods.image.startsWith('http')) {
       return goods.image;
     }
-    return '$_imageBase/$id/goods/${goods.image}';
+    final folder =
+        id.startsWith('y') ? 'Yakai/${id.substring(1)}_0' : 'Concert/$id';
+    return '$_imageBase/$folder/goods/${goods.image}';
   }
 
   /// 只在部分場次演唱的歌要顯示的場次提示，每場都有唱時回傳 null。
@@ -366,7 +382,8 @@ class Setlist {
         part = SetlistPart(item.text, nth);
       } else if (item.type == SetlistItemType.song) {
         final occurrence = seen[item.text] = (seen[item.text] ?? 0) + 1;
-        result.add(SetlistSong(item.text, item.note, occurrence, header, part));
+        result.add(SetlistSong(item.text, item.note, occurrence, header, part,
+            no: item.no, label: item.label, poem: item.poem));
         header = null;
       }
     }
@@ -377,11 +394,17 @@ class Setlist {
 enum SetlistItemType { song, mc, section }
 
 class SetlistItem {
-  SetlistItem(this.type, this.text, [this.note = '']);
+  SetlistItem(this.type, this.text,
+      {this.note = '', this.no = '', this.label = '', this.poem = false});
 
   final SetlistItemType type;
   final String text;
   final String note;
+
+  /// 以下只有夜会用到，見 [SetlistSong]
+  final String no;
+  final String label;
+  final bool poem;
 
   /// 字串 → 歌；{song, note}、{mc}、{section}
   factory SetlistItem.fromJson(dynamic json) {
@@ -392,7 +415,11 @@ class SetlistItem {
     if (map.containsKey('section')) {
       return SetlistItem(SetlistItemType.section, map['section']);
     }
-    return SetlistItem(SetlistItemType.song, map['song'], map['note'] ?? '');
+    return SetlistItem(SetlistItemType.song, map['song'],
+        note: map['note'] ?? '',
+        no: map['no'] ?? '',
+        label: map['label'] ?? '',
+        poem: map['poem'] == true);
   }
 }
 
@@ -407,7 +434,8 @@ class SetlistPart {
 }
 
 class SetlistSong {
-  SetlistSong(this.song, this.note, this.occurrence, this.section, this.part);
+  SetlistSong(this.song, this.note, this.occurrence, this.section, this.part,
+      {this.no = '', this.label = '', this.poem = false});
 
   /// Firestore songs 文件 ID
   final String song;
@@ -422,8 +450,18 @@ class SetlistSong {
   /// 這首歌所屬的段落，本編為 null
   final SetlistPart? part;
 
+  /// 夜会歌單自己的曲號（詩詞另外編號），空字串則依順序編號
+  final String no;
+
+  /// 顯示的曲名與 songs 文件不同時才有（例如「二雙の舟」）
+  final String label;
+
+  /// 夜会的詩詞，曲名用藍色標示
+  final bool poem;
+
   SetlistSong withOccurrence(int value) =>
-      SetlistSong(song, note, value, section, part);
+      SetlistSong(song, note, value, section, part,
+          no: no, label: label, poem: poem);
 
   String get key => '$song#$occurrence';
 }

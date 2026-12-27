@@ -78,7 +78,11 @@ def show_table(shows, path):
             f'<time datetime="{when}">{when}</time>' if when else "", escape(show.get("venue") or ""),
             escape(show.get("area") or ""), timing, setlist_link, escape(show.get("note") or ""),
         ))
-    return table(("日程", "会場", "地域", "時間", "セットリスト", "備考"), rows, "dated")
+    headings = ("日程", "会場", "地域", "時間", "セットリスト", "備考")
+    if not any(row[4] for row in rows):
+        # 夜会每場曲目相同，不需要這一欄。
+        headings, rows = headings[:4] + headings[5:], [row[:4] + row[5:] for row in rows]
+    return table(headings, rows, "dated")
 
 
 def setlist_sections(setlists, songs):
@@ -419,22 +423,30 @@ def write_yakais(site, yakais, songs):
     for yakai_id, name, items in yakais:
         path = f"/yakais/{yakai_id}"
         year = yakai_id[1:]
-        rows, number = [], 0
+        info = json.loads((ROOT / f"assets/yakais/{yakai_id}.json").read_text(encoding="utf-8"))
+        shows = [{**show, "setlist": None} for show in info["shows"]]
+        rows, numbers = [], {"song": 0, "poem": 0}  # 詩詞另外編號，與 App 相同
         for kind, text, note, song in items:
             if kind == "section":
                 rows.append(f'<li class="part">{escape(text)}</li>')
                 continue
-            number += 1
+            numbers[kind] += 1
             label = song_link(song, songs, song_name(text))
-            rows.append(f"<li><small>{number}.</small> {label}{f' <small>{escape(song_name(note))}</small>' if note else ''}</li>")
+            rows.append(f'<li class="{kind}"><small>{numbers[kind]}.</small> {label}{f" <small>{escape(song_name(note))}</small>" if note else ""}</li>')
+        number = numbers["song"]
         first = "、".join(list(dict.fromkeys(song_name(text) for kind, text, _, _ in items if kind == "song"))[:6])
         member = MEMBER_NOTE.format("ログインすると、曲のページで歌詞やファンのコメントを見られます。", escape(login_url(path)))
         site.write(
-            path, f"{name}（{year}年）曲目・セットリスト｜中島みゆき",
-            f"中島みゆき {name}（{year}年）の曲目一覧。{first}など全{number}曲を、上演順に掲載。",
+            path, f"{name}（{year}年）曲目・公演日程｜中島みゆき",
+            f"中島みゆき {name}（{year}年）の曲目と公演日程。{first}など全{number}曲を上演順に、全{len(shows)}公演の日程・会場とともに掲載。",
             f'{breadcrumb(("夜会", "/yakais"))}<h1>中島みゆき {escape(name)}</h1>'
             f'<p class="lead">{year}年に上演された{"夜会工場" if "夜会工場" in name else "夜会"}の曲目です（全{number}曲）。</p>'
-            + section("曲目", f'<ul class="setlist">{"".join(rows)}</ul>') + member,
+            f'<p class="intro">{escape(info["intro"])}</p>'
+            + (f'<p class="muted">公演時間 {escape(info["duration"])}</p>' if info["duration"] else "")
+            + section("曲目", f'<ul class="setlist">{"".join(rows)}</ul>')
+            + section(f"公演日程・会場（全{len(shows)}公演）", show_table(shows, path))
+            + section("制作", f'<p class="intro">{escape(info["production"])}</p>' if info["production"] else "")
+            + member,
             [breadcrumb_ld(("夜会", "/yakais"), (name, path))],
         )
 

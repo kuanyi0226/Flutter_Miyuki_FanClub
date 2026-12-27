@@ -654,6 +654,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get release_album => 'アルバム';
 
   @override
+  String get release_original => 'オリジナル';
+
+  @override
+  String get release_best => 'ベスト';
+
+  @override
   String get release_compilation => 'ベスト・コンピレーション';
 
   @override

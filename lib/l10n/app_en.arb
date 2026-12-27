@@ -257,6 +257,8 @@
   "release_credit_arranger": "Arrangement: {value}",
   "release_single": "Single",
   "release_album": "Album",
+  "release_original": "Original",
+  "release_best": "Best of",
   "release_compilation": "Compilation",
   "release_live": "Live album",
   "release_video": "Video",

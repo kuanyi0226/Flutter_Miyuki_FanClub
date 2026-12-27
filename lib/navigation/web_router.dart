@@ -274,8 +274,14 @@ class _WebRouteInformationProvider extends RouteInformationProvider {
     // 登入往返只更新目前紀錄，避免按返回又碰到登入轉址。
     final isLoginRedirect = value.uri.path == WebPaths.login ||
         routeInformation.uri.path == WebPaths.login;
+    // 返回主頁時 go_router 會留下前一頁的參數（例如 /?type=yakai），在這裡去掉。
+    final isHomeWithQuery = routeInformation.uri.path == WebPaths.home &&
+        routeInformation.uri.hasQuery;
     _provider.routerReportsNewRouteInformation(
-      routeInformation,
+      isHomeWithQuery
+          ? RouteInformation(
+              uri: Uri(path: WebPaths.home), state: routeInformation.state)
+          : routeInformation,
       type: isLoginRedirect ? RouteInformationReportingType.neglect : type,
     );
   }

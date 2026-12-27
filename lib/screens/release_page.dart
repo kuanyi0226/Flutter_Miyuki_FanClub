@@ -55,15 +55,38 @@ enum ReleaseGroup {
           };
 }
 
+/// 「專輯」底下的小分類；卡帶與黑膠版本都放在 others，原創只留 CD 版
+enum AlbumGroup {
+  all,
+  originals,
+  best,
+  live,
+  others;
+
+  bool contains(MusicRelease release) =>
+      this == all ||
+      this ==
+          switch (release.category) {
+            'album' when !release.title.contains('アナログ') => originals,
+            'compilation' => best,
+            'live' => live,
+            _ => others,
+          };
+}
+
 /// 「資料室」的作品列表，新的在前
 class ReleaseArchiveList extends StatelessWidget {
   const ReleaseArchiveList(
       {super.key,
       required this.group,
       required this.controller,
+      this.albumGroup = AlbumGroup.all,
       this.showImages = true});
 
   final ReleaseGroup group;
+
+  /// 只在 [group] 是專輯時使用
+  final AlbumGroup albumGroup;
   final ScrollController controller;
   final bool showImages;
 
@@ -72,7 +95,10 @@ class ReleaseArchiveList extends StatelessWidget {
         builder: (catalog) {
           final releases = catalog.all
               .where((release) =>
-                  release.artist == '中島みゆき' && group.contains(release))
+                  release.artist == '中島みゆき' &&
+                  group.contains(release) &&
+                  (group != ReleaseGroup.albums ||
+                      albumGroup.contains(release)))
               .toList();
           return CustomScrollView(
             controller: controller,

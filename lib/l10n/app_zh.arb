@@ -213,6 +213,8 @@
   "release_credit_arranger": "編曲　{value}",
   "release_single": "單曲",
   "release_album": "專輯",
+  "release_original": "原創",
+  "release_best": "精選集",
   "release_compilation": "精選／合輯",
   "release_live": "現場專輯",
   "release_video": "影像作品",
