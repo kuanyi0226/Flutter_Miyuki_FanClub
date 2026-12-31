@@ -22,6 +22,9 @@ class OtherLive {
 
   String get id => info.id;
 
+  String get posterUrl =>
+      'https://raw.githubusercontent.com/kuanyi0226/Yuki_DataBase/main/Image/Other/${id.substring(1)}/poster.png';
+
   static Future<List<OtherLive>>? _cache;
 
   static Future<List<OtherLive>> loadAll() => _cache ??= _read();

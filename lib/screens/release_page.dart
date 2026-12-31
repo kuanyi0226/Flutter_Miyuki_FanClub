@@ -357,7 +357,7 @@ class _ReleasePageState extends State<ReleasePage> {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: Text(strings.releases)),
+      appBar: AppBar(),
       body: SafeArea(
         top: false,
         child: WebPageShell(

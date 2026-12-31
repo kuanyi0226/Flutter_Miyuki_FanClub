@@ -63,7 +63,6 @@ class _PageState extends State<SonglistPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(
-          title: const Text('コンサート Concert'),
           actions: [if (widget.guestMode) const ConcertGuestLogin()],
         ),
         body: FutureBuilder<ConcertInfo?>(

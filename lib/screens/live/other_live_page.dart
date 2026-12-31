@@ -8,6 +8,14 @@ import '../../navigation/web_paths.dart';
 import '../../widgets/web_page_shell.dart';
 import '../concert/concert_info_view.dart';
 
+/// 「其他」現場的類型名稱與圖示
+(String, IconData) otherLiveKind(AppLocalizations strings, String type) =>
+    switch (type) {
+      'tv' => (strings.live_tv, Icons.live_tv),
+      'guest' => (strings.live_guest, Icons.people_outline),
+      _ => (strings.live_event, Icons.festival_outlined),
+    };
+
 /// 「其他」現場的曲目頁：與演唱會共用 [ConcertInfoView]，但資訊和曲目在同一頁
 class OtherLivePage extends StatefulWidget {
   const OtherLivePage({super.key, required this.liveId});
@@ -25,7 +33,8 @@ class _OtherLivePageState extends State<OtherLivePage> {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: Text('${strings.lives}・${strings.live_other}')),
+      // 詳細頁會從不同頁面進來，標題列不寫分類名稱，以免看起來像上一頁
+      appBar: AppBar(),
       body: FutureBuilder<OtherLive?>(
         future: _live,
         builder: (context, snapshot) {
@@ -41,9 +50,9 @@ class _OtherLivePageState extends State<OtherLivePage> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: ConcertInfoView(
               info: live.info,
-              posterUrl: '',
-              showImages: false,
+              posterUrl: live.posterUrl,
               singlePage: true,
+              kind: otherLiveKind(strings, live.type),
               onSongTap: _openSong,
             ),
           );

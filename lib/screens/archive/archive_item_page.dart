@@ -55,7 +55,6 @@ class _ArchiveItemPageState extends State<ArchiveItemPage> {
     final strings = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text(archiveLabel(strings, widget.type)),
         actions: [if (widget.guestMode) const ConcertGuestLogin()],
       ),
       body: WebPageShell(

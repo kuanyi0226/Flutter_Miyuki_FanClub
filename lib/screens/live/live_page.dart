@@ -12,6 +12,7 @@ import '../../widgets/ClubCachedImage.dart';
 import '../../widgets/site_footer.dart';
 import '../../widgets/web_page_shell.dart';
 import '../concert/concert_page.dart' show readConcerts, yearDisplayCheck;
+import 'other_live_page.dart' show otherLiveKind;
 
 /// 篩選標籤；name 就是網址的 ?type=
 enum LiveType { all, concert, yakai, other }
@@ -93,7 +94,7 @@ class _LivePageState extends State<LivePage> with TickerProviderStateMixin {
           type: LiveType.other,
           title: live.info.title,
           date: live.toConcert().firstDate!,
-          posterUrl: '$_imageRoot/Other/${live.id.substring(1)}/poster.png',
+          posterUrl: live.posterUrl,
           kind: live.type,
           path: WebPaths.otherLive(live.id),
         ),
@@ -240,9 +241,7 @@ class _LiveCard extends StatelessWidget {
     final strings = AppLocalizations.of(context)!;
     final theme = Theme.of(context).textTheme;
     final (label, icon) = switch (item.kind) {
-      'tv' => (strings.live_tv, Icons.live_tv),
-      'guest' => (strings.live_guest, Icons.people_outline),
-      'event' => (strings.live_event, Icons.festival_outlined),
+      final kind? => otherLiveKind(strings, kind),
       _ => (
           item.type == LiveType.yakai ? strings.yakai : strings.concert,
           Icons.music_note_outlined

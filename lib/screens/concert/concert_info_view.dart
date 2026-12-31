@@ -10,7 +10,7 @@ import '../../widgets/site_footer.dart';
 
 /// 單一演唱會資訊頁：頁首＋「曲目／公演日程／公演資訊」三個分頁。
 /// 所有內容來自 [ConcertInfo]（assets/concerts/{id}.json）。
-/// [singlePage]（「其他」現場）沒有分頁：基本資訊和曲目放在同一頁。
+/// [singlePage]（「其他」現場）沒有分頁：封面頁首、介紹和曲目放在同一頁。
 class ConcertInfoView extends StatefulWidget {
   const ConcertInfoView({
     super.key,
@@ -19,6 +19,7 @@ class ConcertInfoView extends StatefulWidget {
     required this.onSongTap,
     this.showImages = true,
     this.singlePage = false,
+    this.kind,
   });
 
   final ConcertInfo info;
@@ -26,6 +27,9 @@ class ConcertInfoView extends StatefulWidget {
   final void Function(SetlistSong song) onSongTap;
   final bool showImages;
   final bool singlePage;
+
+  /// 單頁版標題上方的類型與圖示
+  final (String, IconData)? kind;
 
   @override
   State<ConcertInfoView> createState() => _ConcertInfoViewState();
@@ -65,16 +69,22 @@ class _ConcertInfoViewState extends State<ConcertInfoView> {
           SliverPadding(
             padding: EdgeInsets.fromLTRB(0, compact ? 4 : 8, 0, 16),
             sliver: SliverList.list(children: [
-              _Header(
-                info: info,
-                posterUrl: widget.posterUrl,
-                compact: compact,
-                showImages: widget.showImages,
-                showFacts: !widget.singlePage,
-              ),
-              if (widget.singlePage)
-                _BasicInfoCard(info: info, compact: compact)
-              else ...[
+              if (widget.singlePage) ...[
+                _CoverHeader(
+                  info: info,
+                  posterUrl: widget.posterUrl,
+                  kind: widget.kind,
+                  compact: compact,
+                ),
+                if (info.intro.isNotEmpty)
+                  _Card(child: _ConcertIntro(text: info.intro)),
+              ] else ...[
+                _Header(
+                  info: info,
+                  posterUrl: widget.posterUrl,
+                  compact: compact,
+                  showImages: widget.showImages,
+                ),
                 _PageTabs(
                   current: _page,
                   onChanged: (p) => setState(() => _page = p),
@@ -245,16 +255,12 @@ class _Header extends StatelessWidget {
       {required this.info,
       required this.posterUrl,
       required this.compact,
-      required this.showImages,
-      required this.showFacts});
+      required this.showImages});
 
   final ConcertInfo info;
   final String posterUrl;
   final bool compact;
   final bool showImages;
-
-  /// 標題下方的期間、場數、演出時間
-  final bool showFacts;
 
   static const _factStyle = TextStyle(color: _Palette.muted, fontSize: 13);
   static const _strong =
@@ -295,25 +301,23 @@ class _Header extends StatelessWidget {
                         fontSize: compact ? 26 : 38,
                         fontWeight: FontWeight.w700,
                         height: 1.2)),
-                if (showFacts) ...[
-                  const SizedBox(height: 6),
-                  Wrap(
-                    spacing: 18,
-                    runSpacing: 2,
-                    children: [
-                      Text(_Dates(context).period(info), style: _factStyle),
-                      Text(l.concert_shows(info.shows.length),
-                          style: _factStyle.merge(_strong)),
-                      if (info.duration.isNotEmpty)
-                        Text.rich(
-                            TextSpan(children: [
-                              TextSpan(text: '${l.concert_duration} '),
-                              TextSpan(text: info.duration, style: _strong),
-                            ]),
-                            style: _factStyle),
-                    ],
-                  ),
-                ],
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 18,
+                  runSpacing: 2,
+                  children: [
+                    Text(_Dates(context).period(info), style: _factStyle),
+                    Text(l.concert_shows(info.shows.length),
+                        style: _factStyle.merge(_strong)),
+                    if (info.duration.isNotEmpty)
+                      Text.rich(
+                          TextSpan(children: [
+                            TextSpan(text: '${l.concert_duration} '),
+                            TextSpan(text: info.duration, style: _strong),
+                          ]),
+                          style: _factStyle),
+                  ],
+                ),
               ],
             ),
           ),
@@ -1070,11 +1074,18 @@ class _InfoSection extends StatelessWidget {
   }
 }
 
-/// 單頁版的基本資訊：日期、會場、地點、主辦與說明，沒有資料的列不顯示
-class _BasicInfoCard extends StatelessWidget {
-  const _BasicInfoCard({required this.info, required this.compact});
+/// 單頁版的頁首：左邊封面，右邊類型、標題，以及日期、會場、地點、主辦（沒有資料就不顯示）
+class _CoverHeader extends StatelessWidget {
+  const _CoverHeader({
+    required this.info,
+    required this.posterUrl,
+    required this.kind,
+    required this.compact,
+  });
 
   final ConcertInfo info;
+  final String posterUrl;
+  final (String, IconData)? kind;
   final bool compact;
 
   /// 連續幾天在同一個會場時只列一次
@@ -1084,24 +1095,88 @@ class _BasicInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final rows = [
-      (l.concert_date, _Dates(context).period(info)),
-      (l.concert_venue, _unique((s) => s.venue)),
-      (l.concert_city, _unique((s) => s.area)),
-      (l.concert_promoter, _unique((s) => s.org)),
+    final size = compact ? 116.0 : 200.0;
+    final facts = [
+      (Icons.event_outlined, l.concert_date, _Dates(context).period(info)),
+      (Icons.location_on_outlined, l.concert_venue, _unique((s) => s.venue)),
+      (Icons.map_outlined, l.concert_city, _unique((s) => s.area)),
+      (Icons.campaign_outlined, l.concert_promoter, _unique((s) => s.org)),
     ];
-    return _Card(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Padding(
+      padding: EdgeInsets.only(top: compact ? 8 : 16, bottom: compact ? 18 : 24),
+      child: Row(
+        crossAxisAlignment:
+            compact ? CrossAxisAlignment.start : CrossAxisAlignment.center,
         children: [
-          _KeyValues(compact: compact, rows: [
-            for (final row in rows)
-              if (row.$2.isNotEmpty) row
-          ]),
-          if (info.intro.isNotEmpty) ...[
-            const Divider(height: 1, color: _Palette.line),
-            _ConcertIntro(text: info.intro),
-          ],
+          Container(
+            width: size,
+            height: size,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              color: yukiWebSurface,
+              borderRadius: BorderRadius.circular(compact ? 12 : 16),
+            ),
+            foregroundDecoration: BoxDecoration(
+              border: Border.all(color: _Palette.line),
+              borderRadius: BorderRadius.circular(compact ? 12 : 16),
+            ),
+            child: ClubCachedImage(
+              url: posterUrl,
+              fit: BoxFit.cover,
+              cacheWidth: 512,
+              // 還沒有封面時顯示類型圖示，與「現場」列表相同
+              errorWidget: Center(
+                  child: Icon(kind?.$2 ?? Icons.music_note_outlined,
+                      size: 40, color: _Palette.accent)),
+            ),
+          ),
+          SizedBox(width: compact ? 16 : 28),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (kind case (final label, _)) ...[
+                  Text(label,
+                      style: const TextStyle(
+                          color: _Palette.accent,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 4),
+                ],
+                Text(info.title,
+                    style: TextStyle(
+                        fontSize: compact ? 21 : 34,
+                        fontWeight: FontWeight.w700,
+                        height: 1.3)),
+                SizedBox(height: compact ? 8 : 14),
+                for (final (icon, label, value) in facts)
+                  if (value.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Icon(icon,
+                                size: 16,
+                                color: _Palette.faint,
+                                semanticLabel: label),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(value,
+                                style: TextStyle(
+                                    color: _Palette.muted,
+                                    fontSize: compact ? 13 : 14,
+                                    height: 1.45)),
+                          ),
+                        ],
+                      ),
+                    ),
+              ],
+            ),
+          ),
         ],
       ),
     );

@@ -27,7 +27,7 @@ class _YakaiSonglistPageState extends State<YakaiSonglistPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('夜会 Yakai')),
+        appBar: AppBar(),
         body: FutureBuilder<ConcertInfo?>(
           future: _info,
           builder: (context, snapshot) {
