@@ -496,6 +496,36 @@ abstract class AppLocalizations {
   /// **'Lyrics'**
   String get lyrics;
 
+  /// No description provided for @lyrics_japanese.
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese'**
+  String get lyrics_japanese;
+
+  /// No description provided for @lyrics_chinese.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese'**
+  String get lyrics_chinese;
+
+  /// No description provided for @lyrics_both.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get lyrics_both;
+
+  /// No description provided for @lyrics_furigana.
+  ///
+  /// In en, this message translates to:
+  /// **'Furigana'**
+  String get lyrics_furigana;
+
+  /// No description provided for @lyrics_translator.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation: {name}'**
+  String lyrics_translator(String name);
+
   /// No description provided for @comment.
   ///
   /// In en, this message translates to:

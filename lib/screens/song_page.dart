@@ -26,6 +26,7 @@ import 'release_page.dart';
 import 'web_song_entry.dart';
 import '../class/Song.dart';
 import '../widgets/NetworkVideoPlayer.dart';
+import '../widgets/RubyText.dart';
 import '../widgets/VideoPlayerWidget.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
 import '../class/MyDecoder.dart';
@@ -34,6 +35,9 @@ import '../materials/colors.dart';
 import '../materials/web_theme.dart';
 import '../services/translate_service.dart';
 import '../widgets/web_page_shell.dart';
+
+/// 歌詞的顯示方式
+enum LyricsMode { japanese, chinese, both }
 
 class SongPage extends StatefulWidget {
   Song? song;
@@ -61,8 +65,12 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
   Song? song;
   Concert? concert;
   int? song_index;
-  List<String> lyricsList = [' '];
-  List<Widget> lyricsTexts = [];
+  // 日中對照的各段；沒有中文、或兩邊段落數不同時是 null
+  List<({String label, List<LyricsGroup> groups})>? _alignedLyrics;
+  // 使用者選過的歌詞顯示方式，換歌時沿用
+  static LyricsMode? _chosenLyricsMode;
+  static bool? _chosenFurigana;
+  List<(String, String)> _readings = [];
   final FirebaseAnalytics _analytics = FirebaseAnalytics.instance;
 
   _SongPageState({
@@ -123,29 +131,26 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
   }
 
   void _loadLyrics() {
-    lyricsTexts = [];
-    lyricsList = (song!.lyrics_jp ?? '').split('%');
-    if (lyricsList.elementAt(0) == '') {
-      lyricsTexts.add(Text(
-        '歌詞無し No Lyrics',
-        style: TextStyle(fontSize: 18),
-      ));
-    } else {
-      for (int i = 0; i < lyricsList.length; i++) {
-        lyricsTexts.add(Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Align(
-            alignment: Alignment.topLeft,
-            child: Container(
-              child: Text(
-                lyricsList.elementAt(i),
-                style: TextStyle(fontSize: 15),
-              ),
-            ),
-          ),
-        ));
-      }
-    }
+    _alignedLyrics = Song.alignLyrics(song!.lyrics_jp, song!.lyrics_cn);
+    _readings = Song.readings(song!.furigana);
+  }
+
+  /// 有假名表，或歌詞裡有 女(ひと) 這種讀音
+  bool get _hasFurigana =>
+      _readings.isNotEmpty || Song.hasInlineReading(song!.lyrics_jp);
+
+  /// 漢字上方標假名：預設開
+  bool get _showFurigana => _hasFurigana && (_chosenFurigana ?? true);
+
+  bool get _hasChineseLyrics => (song!.lyrics_cn ?? '').trim() != '';
+
+  /// 沒選過時先開日文；沒有中文歌詞的歌一律日文
+  LyricsMode get _lyricsMode {
+    if (!_hasChineseLyrics) return LyricsMode.japanese;
+    final mode = _chosenLyricsMode ?? LyricsMode.japanese;
+    return mode == LyricsMode.both && _alignedLyrics == null
+        ? LyricsMode.japanese
+        : mode;
   }
 
   Future<void> _editLyrics() async {
@@ -542,55 +547,218 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
         ),
       ]);
 
-  // 橫向面板裡的歌詞：面板寬度固定，一句一定一行。整首用同一個字級，縮到最長的句子放得下；
-  // 縮到 _lyricsMinSize 還放不下的句子才單獨再縮，不讓少數長句拖小整首
-  static const _lyricsSize = 15.0;
-  static const _lyricsMinSize = 11.0;
-  Widget _panelLyrics() => LayoutBuilder(builder: (context, constraints) {
-        final width = constraints.maxWidth - 8;
-        final painter = TextPainter(
-          textDirection: TextDirection.ltr,
-          textScaler: MediaQuery.textScalerOf(context),
-          maxLines: 1,
-        );
-        final style = DefaultTextStyle.of(context)
-            .style
-            .copyWith(fontSize: _lyricsSize, letterSpacing: 0);
-        final widths = <double>[];
-        for (final line in lyricsList) {
-          if (line.trim().isEmpty) continue;
-          painter.text = TextSpan(text: line, style: style);
-          painter.layout();
-          widths.add(painter.width + 2);
-        }
-        painter.dispose();
-        final limit = width * _lyricsSize / _lyricsMinSize;
-        final fitting = widths.where((w) => w <= limit);
-        // 超長句超過一成時整首都用最小字級，大小才不會差太多
-        final longest = widths.length - fitting.length > widths.length * 0.1
-            ? limit
-            : fitting.fold(width, math.max);
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (final line in lyricsList)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    line,
-                    maxLines: 1,
-                    softWrap: false,
-                    style: style.copyWith(
-                        fontSize: _lyricsSize * width / longest),
+  // 日文／中文／對照的切換、假名開關與譯者；有中文歌詞或假名的歌才顯示
+  Widget _lyricsSwitch(LyricsMode mode) {
+    final l10n = AppLocalizations.of(context)!;
+    final translator = song!.translator ?? '';
+    return Wrap(
+      spacing: 12,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        if (_hasChineseLyrics) SegmentedButton<LyricsMode>(
+          showSelectedIcon: false,
+          style: const ButtonStyle(
+            visualDensity: VisualDensity(horizontal: -2, vertical: -2),
+            padding: WidgetStatePropertyAll(
+                EdgeInsets.symmetric(horizontal: 12)),
+            textStyle: WidgetStatePropertyAll(
+                TextStyle(fontSize: 13, fontFamilyFallback: yukiWebFonts)),
+          ),
+          segments: [
+            ButtonSegment(
+                value: LyricsMode.japanese, label: Text(l10n.lyrics_japanese)),
+            ButtonSegment(
+                value: LyricsMode.chinese, label: Text(l10n.lyrics_chinese)),
+            if (_alignedLyrics != null)
+              ButtonSegment(
+                  value: LyricsMode.both, label: Text(l10n.lyrics_both)),
+          ],
+          selected: {mode},
+          onSelectionChanged: (value) =>
+              setState(() => _chosenLyricsMode = value.first),
+        ),
+        if (_hasFurigana && mode != LyricsMode.chinese)
+          FilterChip(
+            showCheckmark: false,
+            shape: const StadiumBorder(),
+            visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
+            label: Text(l10n.lyrics_furigana),
+            labelStyle: const TextStyle(
+                fontSize: 13, fontFamilyFallback: yukiWebFonts),
+            selected: _showFurigana,
+            onSelected: (value) => setState(() => _chosenFurigana = value),
+          ),
+        if (translator != '' && mode != LyricsMode.japanese)
+          Text(l10n.lyrics_translator(translator),
+              style: const TextStyle(fontSize: 12, color: yukiWebMuted)),
+      ],
+    );
+  }
+
+  Widget _lyricsView(LyricsMode mode, {required bool panel}) {
+    if (mode == LyricsMode.both) return _bilingualLyrics(panel: panel);
+    final lines = ((mode == LyricsMode.chinese
+                ? song!.lyrics_cn
+                : song!.lyrics_jp) ??
+            '')
+        .split('%');
+    if (lines.first == '') {
+      return const Center(
+        child: Text('歌詞無し No Lyrics', style: TextStyle(fontSize: 18)),
+      );
+    }
+    // 文字樣式要從 Scaffold 裡面取，不能用整頁的 context
+    return LayoutBuilder(builder: (context, constraints) {
+      final style = _lyricsStyle(DefaultTextStyle.of(context).style,
+          constraints.maxWidth, panel: panel);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final line in lines)
+            Padding(
+              padding:
+                  EdgeInsets.symmetric(horizontal: panel ? 4 : 8, vertical: 8),
+              child: _lyricsLine(line, style,
+                  japanese: mode == LyricsMode.japanese, oneLine: panel),
+            ),
+        ],
+      );
+    });
+  }
+
+  // 日中對照：一句日文（主）配一句中文（同樣大小、灰色）。兩句之間緊湊、每組與段落間留白；
+  // 夠寬時左日右中，否則上下排
+  static const _lyricsTwoColumnWidth = 660.0;
+  bool _lyricsTwoColumns(double width, {required bool panel}) =>
+      !panel && _alignedLyrics != null && width >= _lyricsTwoColumnWidth;
+
+  Widget _bilingualLyrics({required bool panel}) =>
+      LayoutBuilder(builder: (context, constraints) {
+        final paragraphs = _alignedLyrics!;
+        final twoColumns =
+            _lyricsTwoColumns(constraints.maxWidth, panel: panel);
+        final jpStyle = _lyricsStyle(
+            DefaultTextStyle.of(context).style, constraints.maxWidth,
+            panel: panel);
+        // 左右兩欄時中文行高與日文（含假名）相同，兩邊才對齊
+        final cnStyle = jpStyle.copyWith(
+            height: twoColumns && _showFurigana ? 1.5 + RubyText.scale : null,
+            color: yukiWebMuted);
+        Widget lines(List<String> texts, TextStyle style,
+                {bool japanese = false}) =>
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final text in texts)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 1),
+                    child: _lyricsLine(text, style,
+                        japanese: japanese, oneLine: panel),
                   ),
+              ],
+            );
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, p) in paragraphs.indexed) ...[
+              if (i > 0) const SizedBox(height: 18),
+              if (p.label != '')
+                Padding(
+                  padding: EdgeInsets.fromLTRB(panel ? 4 : 8, 6, 8, 0),
+                  child: Text(p.label, style: cnStyle),
                 ),
-              ),
+              for (final g in p.groups)
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                      horizontal: panel ? 4 : 8, vertical: 7),
+                  child: twoColumns
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                                child: lines(g.jp, jpStyle, japanese: true)),
+                            const SizedBox(width: 20),
+                            Expanded(child: lines(g.cn, cnStyle)),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            lines(g.jp, jpStyle, japanese: true),
+                            const SizedBox(height: 2),
+                            lines(g.cn, cnStyle),
+                          ],
+                        ),
+                ),
+            ],
           ],
         );
       });
+
+  // 整首用同一個字級，縮到最長的句子放得下一行；縮到 _lyricsMinSize 還放不下的句子才單獨處理
+  // （橫向面板再縮、直向折行），不讓少數長句拖小整首。日文、中文、對照、開關假名都是同一個大小。
+  // 直向時，沒有中文也沒有假名的歌固定用 _lyricsSize。
+  static const _lyricsSize = 15.0;
+  static const _lyricsMinSize = 11.0;
+  TextStyle _lyricsStyle(TextStyle base, double maxWidth,
+      {required bool panel}) {
+    final style =
+        base.copyWith(fontSize: _lyricsSize, letterSpacing: 0, height: 1.5);
+    if (!panel && !_hasChineseLyrics && !_hasFurigana) {
+      return base.copyWith(fontSize: _lyricsSize);
+    }
+    final width = _lyricsTwoColumns(maxWidth, panel: panel)
+        ? (maxWidth - 36) / 2
+        : maxWidth - (panel ? 8 : 16);
+    final painter = TextPainter(
+      textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    );
+    final widths = <double>[];
+    void measure(String line, [double extra = 0]) {
+      if (line.trim().isEmpty) return;
+      painter.text = TextSpan(text: line, style: style);
+      painter.layout();
+      widths.add(painter.width + extra + 2);
+    }
+
+    for (final line in (song!.lyrics_jp ?? '').split('%')) {
+      final (:text, :ruby) = Song.rubyLine(line, _readings);
+      // 假名比漢字寬時會把漢字撐開（見 RubyText），一起算進去
+      measure(text, [
+        for (var i = 0; i < ruby.length; i++)
+          if (RubyText.gaps(text, ruby, i) case (final left, final right))
+            _lyricsSize * (left + right),
+      ].fold(0, (sum, extra) => sum + extra));
+    }
+    (song!.lyrics_cn ?? '').split('%').forEach(measure);
+    painter.dispose();
+    final limit = width * _lyricsSize / _lyricsMinSize;
+    final fitting = widths.where((w) => w <= limit);
+    // 超長句超過一成時整首都用最小字級，大小才不會差太多
+    final longest = widths.length - fitting.length > widths.length * 0.1
+        ? limit
+        : fitting.fold(width, math.max);
+    return style.copyWith(fontSize: _lyricsSize * width / longest);
+  }
+
+  Widget _lyricsLine(String line, TextStyle style,
+      {required bool japanese, bool oneLine = false}) {
+    final maxLines = oneLine ? 1 : null;
+    final (text: plain, :ruby) = Song.rubyLine(line, _readings);
+    final text = japanese && _showFurigana
+        ? RubyText(plain, ruby: ruby, style: style, maxLines: maxLines)
+        : Text(line, maxLines: maxLines, softWrap: !oneLine, style: style);
+    return oneLine
+        ? FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: text,
+          )
+        : text;
+  }
 
   Widget _videoFrame(double height) => ClipRRect(
         borderRadius: BorderRadius.circular(12),
@@ -890,6 +1058,7 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
             ),
       SliverToBoxAdapter(child: SizedBox(height: 30)),
     ];
+    final lyricsMode = _lyricsMode;
     // 目前顯示的分頁：橫向依分頁列
     final pane = landscape ? _tabController.index + 1 : _curr_index;
     final content = Column(children: [
@@ -1034,12 +1203,16 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                       Expanded(
                           child: SingleChildScrollView(
                             child: Padding(
-                              // 橫向：每行歌詞上方本來就留 8，外框頂端不再加距離（沒歌詞時補上）
+                              // 橫向：每行歌詞上方本來就留 8，外框頂端不再加距離（沒歌詞、有切換列時補上）
                               padding: landscape
                                   ? EdgeInsets.fromLTRB(videoLandscape ? 4 : 15,
-                                      lyricsList.first == '' ? _contentTop : 0,
+                                      _hasChineseLyrics ||
+                                              _hasFurigana ||
+                                              (song!.lyrics_jp ?? '') == ''
+                                          ? _contentTop
+                                          : 0,
                                       videoLandscape ? 4 : 15, 15)
-                                  : const EdgeInsets.all(15),
+                                  : const EdgeInsets.symmetric(vertical: 15),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
@@ -1057,9 +1230,14 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
                                         label: const Text('編輯歌詞'),
                                       ),
                                     ),
-                                  videoLandscape && lyricsList.first != ''
-                                      ? _panelLyrics()
-                                      : Column(children: lyricsTexts),
+                                  if (_hasChineseLyrics || _hasFurigana)
+                                    Padding(
+                                      padding: EdgeInsets.fromLTRB(
+                                          videoLandscape ? 4 : 8, 0, 0, 8),
+                                      child: _lyricsSwitch(lyricsMode),
+                                    ),
+                                  _lyricsView(lyricsMode,
+                                      panel: videoLandscape),
                                 ],
                               ),
                             ),

@@ -210,6 +210,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lyrics => 'Lyrics';
 
   @override
+  String get lyrics_japanese => 'Japanese';
+
+  @override
+  String get lyrics_chinese => 'Chinese';
+
+  @override
+  String get lyrics_both => 'Both';
+
+  @override
+  String get lyrics_furigana => 'Furigana';
+
+  @override
+  String lyrics_translator(String name) {
+    return 'Translation: $name';
+  }
+
+  @override
   String get comment => 'Comment';
 
   @override

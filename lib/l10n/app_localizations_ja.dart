@@ -209,6 +209,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lyrics => '歌詞';
 
   @override
+  String get lyrics_japanese => '日本語';
+
+  @override
+  String get lyrics_chinese => '中国語';
+
+  @override
+  String get lyrics_both => '対訳';
+
+  @override
+  String get lyrics_furigana => 'ふりがな';
+
+  @override
+  String lyrics_translator(String name) {
+    return '訳：$name';
+  }
+
+  @override
   String get comment => 'コメント';
 
   @override

@@ -48,6 +48,7 @@ app.*.map.json
 
 .venv-kb/
 .claude/
+.github/
 miyuki_kb/
 CLAUDE.md
 yuki_worker/

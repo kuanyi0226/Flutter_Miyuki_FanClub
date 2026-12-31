@@ -72,6 +72,18 @@
     }
   },
   "lyrics": "歌詞",
+  "lyrics_japanese": "日本語",
+  "lyrics_chinese": "中国語",
+  "lyrics_both": "対訳",
+  "lyrics_furigana": "ふりがな",
+  "lyrics_translator": "訳：{name}",
+  "@lyrics_translator": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "comment": "コメント",
   "message_board_confirm": "メッセージを残しますか？\nチャネル：",
   "money_not_enough": "すみません。ユキコイン(Yuki Coin)の残高が不足しています",

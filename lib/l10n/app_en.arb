@@ -75,6 +75,18 @@
     }
   },
   "lyrics": "Lyrics",
+  "lyrics_japanese": "Japanese",
+  "lyrics_chinese": "Chinese",
+  "lyrics_both": "Both",
+  "lyrics_furigana": "Furigana",
+  "lyrics_translator": "Translation: {name}",
+  "@lyrics_translator": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "comment": "Comment",
   "message_board_confirm": "Sure To Send Message\nto channel",
   "money_not_enough": "Your Yuki Coin is not enough",

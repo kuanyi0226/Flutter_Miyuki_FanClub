@@ -133,6 +133,8 @@ class _PageState extends State<SonglistPage> {
         live: song.live,
         lyrics_jp: song.lyrics_jp,
         lyrics_cn: song.lyrics_cn,
+        translator: song.translator,
+        furigana: song.furigana,
         lyrics_en: song.lyrics_en,
         comment: song.comment,
         review_cn: song.review_cn,

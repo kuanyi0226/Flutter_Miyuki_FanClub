@@ -72,6 +72,18 @@
     }
   },
   "lyrics": "歌詞",
+  "lyrics_japanese": "日文",
+  "lyrics_chinese": "中文",
+  "lyrics_both": "對照",
+  "lyrics_furigana": "假名",
+  "lyrics_translator": "譯：{name}",
+  "@lyrics_translator": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "comment": "留言",
   "message_board_confirm": "是否留下一則訊息\n至頻道",
   "money_not_enough": "您的Yuki幣(Yuki Coin)餘額不足",

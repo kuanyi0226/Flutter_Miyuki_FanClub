@@ -209,6 +209,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lyrics => '歌詞';
 
   @override
+  String get lyrics_japanese => '日文';
+
+  @override
+  String get lyrics_chinese => '中文';
+
+  @override
+  String get lyrics_both => '對照';
+
+  @override
+  String get lyrics_furigana => '假名';
+
+  @override
+  String lyrics_translator(String name) {
+    return '譯：$name';
+  }
+
+  @override
   String get comment => '留言';
 
   @override
