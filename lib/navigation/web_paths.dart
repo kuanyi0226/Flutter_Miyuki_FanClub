@@ -23,9 +23,16 @@ class WebPaths {
       (path.startsWith('$concerts/') &&
           concertIdPattern.hasMatch(path.substring(concerts.length + 1)));
 
-  /// 不登入也能看的頁面：演唱會與資料室（訪客看不到圖片）
+  static bool isOtherLive(String path) =>
+      path.startsWith('$live/') &&
+      otherLiveIdPattern.hasMatch(path.substring(live.length + 1));
+
+  /// 不登入也能看的頁面：演唱會、「其他」現場與資料室（訪客看不到圖片）
   static bool isPublic(String path) =>
-      isConcert(path) || path == archive || path.startsWith('$archive/');
+      isConcert(path) ||
+      isOtherLive(path) ||
+      path == archive ||
+      path.startsWith('$archive/');
 
   /// 「現場」列表；type 是篩選標籤（concert、yakai、other），不帶則為全部
   static String lives([String? type]) =>

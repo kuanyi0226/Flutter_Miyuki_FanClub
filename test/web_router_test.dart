@@ -162,6 +162,7 @@ void main() {
       WebPaths.concerts,
       WebPaths.concert('2007_0'),
       WebPaths.yakais,
+      WebPaths.otherLive('o2026_0'),
       WebPaths.yakai('y1989'),
       WebPaths.song('時代'),
       WebPaths.release('miyuki-10421'),

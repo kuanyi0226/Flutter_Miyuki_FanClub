@@ -71,6 +71,7 @@ class _ConcertInfoViewState extends State<ConcertInfoView> {
             sliver: SliverList.list(children: [
               if (widget.singlePage) ...[
                 _CoverHeader(
+                  showImages: widget.showImages,
                   info: info,
                   posterUrl: widget.posterUrl,
                   kind: widget.kind,
@@ -1081,12 +1082,14 @@ class _CoverHeader extends StatelessWidget {
     required this.posterUrl,
     required this.kind,
     required this.compact,
+    required this.showImages,
   });
 
   final ConcertInfo info;
   final String posterUrl;
   final (String, IconData)? kind;
   final bool compact;
+  final bool showImages;
 
   /// 連續幾天在同一個會場時只列一次
   String _unique(String Function(ConcertShow show) value) =>
@@ -1102,6 +1105,10 @@ class _CoverHeader extends StatelessWidget {
       (Icons.map_outlined, l.concert_city, _unique((s) => s.area)),
       (Icons.campaign_outlined, l.concert_promoter, _unique((s) => s.org)),
     ];
+    // 還沒有封面或未登入時顯示類型圖示，與「現場」列表相同
+    final placeholder = Center(
+        child: Icon(kind?.$2 ?? Icons.music_note_outlined,
+            size: 40, color: _Palette.accent));
     return Padding(
       padding: EdgeInsets.only(top: compact ? 8 : 16, bottom: compact ? 18 : 24),
       child: Row(
@@ -1120,15 +1127,14 @@ class _CoverHeader extends StatelessWidget {
               border: Border.all(color: _Palette.line),
               borderRadius: BorderRadius.circular(compact ? 12 : 16),
             ),
-            child: ClubCachedImage(
-              url: posterUrl,
-              fit: BoxFit.cover,
-              cacheWidth: 512,
-              // 還沒有封面時顯示類型圖示，與「現場」列表相同
-              errorWidget: Center(
-                  child: Icon(kind?.$2 ?? Icons.music_note_outlined,
-                      size: 40, color: _Palette.accent)),
-            ),
+            child: showImages
+                ? ClubCachedImage(
+                    url: posterUrl,
+                    fit: BoxFit.cover,
+                    cacheWidth: 512,
+                    errorWidget: placeholder,
+                  )
+                : placeholder,
           ),
           SizedBox(width: compact ? 16 : 28),
           Expanded(

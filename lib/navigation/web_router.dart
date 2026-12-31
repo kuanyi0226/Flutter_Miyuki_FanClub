@@ -109,7 +109,14 @@ GoRouter createWebRouter(
                 path: WebPaths.otherLivePattern,
                 builder: (context, state) {
                   final liveId = state.pathParameters['liveId']!;
-                  return OtherLivePage(key: ValueKey(liveId), liveId: liveId);
+                  return ListenableBuilder(
+                    listenable: session,
+                    builder: (context, _) => OtherLivePage(
+                      key: ValueKey(liveId),
+                      liveId: liveId,
+                      guestMode: session.status == WebSessionStatus.signedOut,
+                    ),
+                  );
                 },
               ),
               GoRoute(

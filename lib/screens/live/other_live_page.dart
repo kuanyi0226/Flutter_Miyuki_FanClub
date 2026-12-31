@@ -6,6 +6,7 @@ import '../../class/OtherLive.dart';
 import '../../l10n/app_localizations.dart';
 import '../../navigation/web_paths.dart';
 import '../../widgets/web_page_shell.dart';
+import '../concert/concert_guest_login.dart';
 import '../concert/concert_info_view.dart';
 
 /// 「其他」現場的類型名稱與圖示
@@ -18,9 +19,11 @@ import '../concert/concert_info_view.dart';
 
 /// 「其他」現場的曲目頁：與演唱會共用 [ConcertInfoView]，但資訊和曲目在同一頁
 class OtherLivePage extends StatefulWidget {
-  const OtherLivePage({super.key, required this.liveId});
+  const OtherLivePage(
+      {super.key, required this.liveId, this.guestMode = false});
 
   final String liveId;
+  final bool guestMode;
 
   @override
   State<OtherLivePage> createState() => _OtherLivePageState();
@@ -34,7 +37,9 @@ class _OtherLivePageState extends State<OtherLivePage> {
     final strings = AppLocalizations.of(context)!;
     return Scaffold(
       // 詳細頁會從不同頁面進來，標題列不寫分類名稱，以免看起來像上一頁
-      appBar: AppBar(),
+      appBar: AppBar(
+        actions: [if (widget.guestMode) const ConcertGuestLogin()],
+      ),
       body: FutureBuilder<OtherLive?>(
         future: _live,
         builder: (context, snapshot) {
@@ -52,6 +57,7 @@ class _OtherLivePageState extends State<OtherLivePage> {
               info: live.info,
               posterUrl: live.posterUrl,
               singlePage: true,
+              showImages: !widget.guestMode,
               kind: otherLiveKind(strings, live.type),
               onSongTap: _openSong,
             ),
@@ -63,6 +69,10 @@ class _OtherLivePageState extends State<OtherLivePage> {
 
   /// 開啟歌曲頁並播放這個版本；songs/ 沒有的歌由歌曲頁顯示找不到
   void _openSong(SetlistSong item) {
+    if (widget.guestMode) {
+      context.go(WebPaths.loginFor(Uri.parse(WebPaths.song(item.song))));
+      return;
+    }
     // 已經開了歌曲頁就不重複開。不能等 push 結束再解除：
     // 按瀏覽器返回鍵時 push 不會完成，之後就點不動了
     if (ModalRoute.of(context)?.isCurrent == false) return;

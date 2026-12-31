@@ -382,17 +382,68 @@ def write_home(site, concerts, yakais, songs, releases, performed):
     ])
 
 
-def write_concerts(site, concerts, songs):
+OTHER_LIVE_TYPES = {"tv": "テレビ", "guest": "ゲスト出演", "event": "イベント"}
+
+
+def load_other_lives():
+    """「其他」現場（客串、電視、活動），新的在前。"""
+    lives = json.loads((ROOT / "assets/other_lives.json").read_text(encoding="utf-8"))
+    return sorted(lives, key=lambda live: live["shows"][0]["date"], reverse=True)
+
+
+def live_songs(live):
+    return [
+        (item, "") if isinstance(item, str) else (item["song"], item.get("note") or "")
+        for setlist in live["setlists"] for item in setlist["items"] if isinstance(item, str) or item.get("song")
+    ]
+
+
+def write_other_lives(site, lives, songs):
+    for live in lives:
+        path = f'/live/{live["id"]}'
+        shows = live["shows"]
+        kind = OTHER_LIVE_TYPES[live["type"]]
+        names = "、".join(f"「{song_name(song)}」" for song, _ in live_songs(live))
+        dates = [show["date"] for show in shows]
+        period = "〜".join(dict.fromkeys((min(dates), max(dates)))).replace("-", ".")
+        facts = "".join(
+            f"<dt>{label}</dt><dd>{escape(value)}</dd>"
+            for label, value in (
+                ("種類", kind), ("日付", period),
+                *((label, "、".join(dict.fromkeys(show[key] for show in shows if show[key])))
+                  for label, key in (("会場", "venue"), ("地域", "area"), ("主催・放送局", "org"))),
+            ) if value
+        )
+        intro = live["intro"]
+        note = MEMBER_NOTE.format("ログインすると、写真や曲の歌詞、ファンのコメントも見られます。", escape(login_url(path)))
+        site.write(
+            path, f'中島みゆき {live["title"]}（{dates[0][:4]}年）曲目',
+            f'中島みゆき {live["title"]}（{period}）で歌った曲：{names}。{intro}',
+            f'{breadcrumb(("コンサート", LIST_PATH), ("テレビ・ゲスト出演など", LIST_PATH + "#others"))}'
+            f'<h1>中島みゆき {escape(live["title"])}</h1><dl class="facts">{facts}</dl>'
+            + (f'<p class="intro">{escape(intro)}</p>' if intro else "")
+            + section("曲目", setlist_sections(live["setlists"], songs).replace('<h3 id="setlist-1">Setlist 1</h3>', "", 1))
+            + note,
+            [breadcrumb_ld(("コンサート", LIST_PATH), (live["title"], path))],
+        )
+
+
+def write_concerts(site, concerts, lives, songs):
     title = f"{TITLE_PREFIX}一覧・セットリスト"
     rows = "".join(
         f'<li><small>{cid[:4]}</small><a href="/concerts/{cid}">{escape(concert["title"])}</a></li>'
         for cid, concert in concerts
     )
+    other_rows = "".join(
+        f'<li><small>{live["shows"][0]["date"][:4]}</small><a href="/live/{live["id"]}">{escape(live["title"])}</a></li>'
+        for live in lives
+    )
     site.write(
         LIST_PATH, f"{title}｜雪クラブ Yuki Club",
         f"中島みゆきのコンサート{len(concerts)}公演の一覧（{concerts[-1][0][:4]}〜{concerts[0][0][:4]}年）。公演日程、会場、セットリストを掲載。",
         f'{breadcrumb()}<h1>{title}</h1><p class="lead">{len(concerts)}公演のセットリスト、日程、会場を掲載しています。</p>'
-        f'<ul class="rows">{rows}</ul>',
+        f'<ul class="rows">{rows}</ul>'
+        f'<section id="others"><h2>テレビ・ゲスト出演など</h2><ul class="rows">{other_rows}</ul></section>',
         [breadcrumb_ld(("コンサート", LIST_PATH))],
     )
     for cid, concert in concerts:
@@ -607,7 +658,7 @@ def same_release(entries, song, songs):
     return ""
 
 
-def write_songs(site, songs, included, performed, staged, concerts, yakais, released):
+def write_songs(site, songs, included, performed, staged, concerts, yakais, lives, released):
     """released：每首歌在全部資料（含不公開條目）中最早的發售日。"""
     concert_info = dict(concerts)
     yakai_info = {yakai_id: (name, items) for yakai_id, name, items in yakais}
@@ -649,6 +700,11 @@ def write_songs(site, songs, included, performed, staged, concerts, yakais, rele
             story.append(f"当サイトに掲載しているセットリストでは、{oldest}が最も古く、{newest}が最も新しい演奏です。")
         concert_rows = [concert_row(cid, concert_info[cid], song, songs) for cid in shows]
         yakai_rows = [yakai_row(yakai_id, *yakai_info[yakai_id], song, songs) for yakai_id in stages]
+        live_rows = [
+            (f'{live["shows"][0]["date"][:4]}年', f'<a href="/live/{live["id"]}">{escape(live["title"])}</a>',
+             OTHER_LIVE_TYPES[live["type"]], escape(remark))
+            for live in lives for sung, remark in live_songs(live) if sung == song
+        ]
         note = MEMBER_NOTE.format("ログインすると、この曲の歌詞やファンのコメントを見られます。", escape(login_url(path)))
         json_ld = {"@type": "MusicComposition", "name": name, "url": ORIGIN + path}
         for key in ("lyricist", "composer"):
@@ -667,6 +723,7 @@ def write_songs(site, songs, included, performed, staged, concerts, yakais, rele
             + section("収録作品", table(("発売日", "作品", "種類", "編曲", "備考"), song_release_rows(entries), "dated"))
             + section("歌われたコンサート", table(("年", "公演", "曲順", "前の曲", "次の曲", "備考"), concert_rows, "stages"))
             + section("歌われた夜会", table(("年", "公演", "曲順", "前の曲", "次の曲", "場面", "歌"), yakai_rows, "stages"))
+            + section("テレビ・ゲスト出演などでの歌唱", table(("年", "番組・公演", "種類", "備考"), live_rows, "stages"))
             + (same_release(entries, song, songs)
                or (same_scene(*yakai_info[stages[0]], song, songs) if stages else ""))
             + note,
@@ -736,6 +793,8 @@ def archive_list(kind, items):
         title = escape(item["title"])
         if item.get("id"):
             title = f'<a href="/archive/{kind}/{item["id"]}">{title}</a>'
+        elif item.get("live"):
+            title = f'<a href="/live/{item["live"]}">{title}</a>'
         tags = "・".join(ARCHIVE_TAGS[tag] for tag in item.get("tags") or [])
         note = f'<p>{escape(item["note"])}</p>' if item.get("note") else ""
         facts = escape("　".join(filter(None, (*archive_facts(item), tags))))
@@ -835,6 +894,7 @@ def generate_pages():
 
     concerts = load_concerts()
     yakais = load_yakais()
+    lives = load_other_lives()
     releases = load_releases()
     released = {}
     for item in sorted(
@@ -866,9 +926,10 @@ def generate_pages():
             previous.unlink()
     site = PublicSite(shell)
     write_home(site, concerts, yakais, songs, releases, performed)
-    write_concerts(site, concerts, songs)
+    write_concerts(site, concerts, lives, songs)
+    write_other_lives(site, lives, songs)
     write_yakais(site, yakais, songs)
-    write_songs(site, songs, included, performed, staged, concerts, yakais, released)
+    write_songs(site, songs, included, performed, staged, concerts, yakais, lives, released)
     write_releases(site, releases, songs)
     write_archive(site, releases, songs)
 
@@ -880,7 +941,7 @@ def generate_pages():
         encoding="utf-8",
     )
     (WEB / "robots.txt").write_text(f"User-agent: *\nSitemap: {ORIGIN}/sitemap.xml\n", encoding="utf-8")
-    print(f"已產生 {len(site.paths)} 個公開頁：演唱會 {len(concerts)}、夜会 {len(yakais)}、歌曲 {len(songs)}、作品 {len(releases)}、"
+    print(f"已產生 {len(site.paths)} 個公開頁：演唱會 {len(concerts)}、其他現場 {len(lives)}、夜会 {len(yakais)}、歌曲 {len(songs)}、作品 {len(releases)}、"
           f"資料室 {sum(path.startswith('/archive') for path in site.paths)}", flush=True)
 
 
