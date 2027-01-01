@@ -646,10 +646,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get release_tracklist => 'Tracklist';
 
   @override
-  String get release_partial_tracklist => 'Only confirmed tracks are listed';
+  String get release_price => 'Price';
 
   @override
-  String get release_no_credits => 'Credits unavailable for this version';
+  String get release_partial_tracklist => 'Only confirmed tracks are listed';
 
   @override
   String get release_credit_short_lyricist => 'LYR';

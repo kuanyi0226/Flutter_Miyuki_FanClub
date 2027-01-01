@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -341,4 +342,24 @@ class YukiWebBinding extends WidgetsFlutterBinding {
       scheduleFrameCallback(_tick);
     }
   }
+}
+
+Timer? _revealTimer;
+
+/// 把正在輸入的那一行捲到看得見。Flutter 只在引擎回報鍵盤高度時才會自己捲，
+/// 網頁版的鍵盤高度是另外量的（webKeyboardInset），所以鍵盤升起後由這裡補上。
+void revealFocusedField() {
+  _revealTimer?.cancel();
+  // 等視窗縮到鍵盤上方（AlertDialog 的動畫 0.1 秒）再捲
+  _revealTimer = Timer(const Duration(milliseconds: 150), () {
+    final field = FocusManager.instance.primaryFocus?.context
+        ?.findAncestorStateOfType<EditableTextState>();
+    if (field == null || !field.textEditingValue.selection.isValid) return;
+    final caret = field.textEditingValue.selection.extent;
+    field.bringIntoView(caret);
+    field.renderEditable.showOnScreen(
+      rect: field.widget.scrollPadding
+          .inflateRect(field.renderEditable.getLocalRectForCaret(caret)),
+    );
+  });
 }

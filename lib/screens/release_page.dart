@@ -370,9 +370,13 @@ class _ReleasePageState extends State<ReleasePage> {
               }
               return ListView.builder(
                 padding: const EdgeInsets.all(16),
-                itemCount: release.tracks.length + 1,
+                itemCount:
+                    release.tracks.length + (release.price.isEmpty ? 1 : 2),
                 itemBuilder: (context, index) {
                   if (index == 0) return _ReleaseHeader(release: release);
+                  if (index > release.tracks.length) {
+                    return _ReleasePrices(release.price);
+                  }
                   final track = release.tracks[index - 1];
                   final songId = track.songId;
                   final title = Text(
@@ -382,30 +386,39 @@ class _ReleasePageState extends State<ReleasePage> {
                         : TextStyle(
                             color: Theme.of(context).colorScheme.primary),
                   );
-                  return ExpansionTile(
-                    key: PageStorageKey(index),
-                    leading:
-                        track.position.isEmpty ? null : Text(track.position),
-                    title: songId == null
-                        ? title
-                        : Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: Semantics(
-                              container: true,
-                              link: true,
-                              child: InkWell(
-                                onTap: () => _openSong(songId),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    vertical: 10,
-                                  ),
-                                  child: title,
+                  final leading =
+                      track.position.isEmpty ? null : Text(track.position);
+                  final heading = songId == null
+                      ? title
+                      : Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Semantics(
+                            container: true,
+                            link: true,
+                            child: InkWell(
+                              onTap: () => _openSong(songId),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 10,
                                 ),
+                                child: title,
                               ),
                             ),
                           ),
+                        );
+                  final subtitle =
+                      track.note == null ? null : Text(track.note!);
+                  // 沒有製作資料也沒有相關歌曲，就不用展開
+                  if (!track.hasCredits && track.relatedSongIds.isEmpty) {
+                    return ListTile(
+                        leading: leading, title: heading, subtitle: subtitle);
+                  }
+                  return ExpansionTile(
+                    key: PageStorageKey(index),
+                    leading: leading,
+                    title: heading,
                     trailing: const _ReleaseTrackExpandButton(),
-                    subtitle: track.note == null ? null : Text(track.note!),
+                    subtitle: subtitle,
                     expandedAlignment: AlignmentDirectional.centerStart,
                     childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
                     children: [
@@ -428,7 +441,6 @@ class _ReleasePageState extends State<ReleasePage> {
                             if (track.arranger != null) track.arranger!,
                           ],
                         ),
-                      if (!track.hasCredits) Text(strings.release_no_credits),
                       for (final relatedSongId in track.relatedSongIds)
                         TextButton(
                           onPressed: () => _openSong(relatedSongId),
@@ -539,6 +551,56 @@ class _ReleaseHeader extends StatelessWidget {
         const SizedBox(height: 16),
         Text(strings.release_tracklist, style: theme.textTheme.titleMedium),
         if (release.partialTracklist) Text(strings.release_partial_tracklist),
+      ],
+    );
+  }
+}
+
+/// 曲目與特典之後的價格表：左邊版本，右邊金額
+class _ReleasePrices extends StatelessWidget {
+  const _ReleasePrices(this.prices);
+
+  final List<String> prices;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 24),
+        Text(AppLocalizations.of(context)!.release_price,
+            style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        Card(
+          child: Column(
+            children: [
+              for (final (index, price) in prices.indexed) ...[
+                if (index > 0)
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  child: Row(
+                    children: [
+                      // 「初回盤 Blu-ray 10,000円（税込）」最後一個空格前是版本
+                      Expanded(
+                        child: Text(price.contains(' ')
+                            ? price.substring(0, price.lastIndexOf(' '))
+                            : ''),
+                      ),
+                      const SizedBox(width: 12),
+                      Text(
+                        price.split(' ').last,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
       ],
     );
   }

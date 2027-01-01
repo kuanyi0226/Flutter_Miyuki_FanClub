@@ -1282,17 +1282,17 @@ abstract class AppLocalizations {
   /// **'Tracklist'**
   String get release_tracklist;
 
+  /// No description provided for @release_price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get release_price;
+
   /// No description provided for @release_partial_tracklist.
   ///
   /// In en, this message translates to:
   /// **'Only confirmed tracks are listed'**
   String get release_partial_tracklist;
-
-  /// No description provided for @release_no_credits.
-  ///
-  /// In en, this message translates to:
-  /// **'Credits unavailable for this version'**
-  String get release_no_credits;
 
   /// No description provided for @release_credit_short_lyricist.
   ///

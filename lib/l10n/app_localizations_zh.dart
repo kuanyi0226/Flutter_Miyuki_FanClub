@@ -617,10 +617,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get release_tracklist => '收錄曲目';
 
   @override
-  String get release_partial_tracklist => '目前僅列出已確認的收錄曲目';
+  String get release_price => '價格';
 
   @override
-  String get release_no_credits => '目前沒有此版本的製作資料';
+  String get release_partial_tracklist => '目前僅列出已確認的收錄曲目';
 
   @override
   String get release_credit_short_lyricist => '詞';

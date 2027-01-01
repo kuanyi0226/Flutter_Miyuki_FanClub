@@ -587,7 +587,8 @@ void main() {
       final release = catalog.byId('miyuki-yccw-30088')!;
       expect(
           release.tracks.where((track) => track.songId == '心音'), hasLength(2));
-      expect(release.tracks.last.note, 'TV-MIX');
+      expect(release.tracks.lastWhere((track) => track.songId != null).note,
+          'TV-MIX');
       expect(catalog.forSong('心音').where((item) => item.id == release.id),
           hasLength(1));
     });

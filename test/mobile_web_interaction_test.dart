@@ -48,6 +48,55 @@ void main() {
     });
   }
 
+  testWidgets('鍵盤升起後，視窗裡正在輸入的欄位仍看得見', (tester) async {
+    // iPhone：鍵盤升起後視窗只剩上半部
+    tester.view.physicalSize = const Size(375, 760);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final inset = ValueNotifier<double>(0);
+    addTearDown(inset.dispose);
+    await tester.pumpWidget(MaterialApp(
+      builder: (context, child) => ValueListenableBuilder<double>(
+        valueListenable: inset,
+        builder: (context, bottom, _) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(viewInsets: EdgeInsets.only(bottom: bottom)),
+          child: child!,
+        ),
+      ),
+      home: const AlertDialog(
+        scrollable: true,
+        title: Text('新增廣告'),
+        content: Column(children: [
+          SizedBox(height: 230),
+          TextField(maxLines: null),
+          SizedBox(height: 12),
+          TextField(),
+        ]),
+        actions: [TextButton(onPressed: null, child: Text('儲存'))],
+      ),
+    ));
+    for (final index in [0, 1]) {
+      inset.value = 0;
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(TextField).at(index));
+      await tester.pumpAndSettle();
+      bool visible() {
+        final field = tester.getRect(find.byType(EditableText).at(index));
+        final view = tester.getRect(find.byType(SingleChildScrollView));
+        return view.top <= field.top && field.bottom <= view.bottom;
+      }
+
+      inset.value = 390;
+      await tester.pumpAndSettle();
+      if (index == 0) expect(visible(), isFalse);
+      revealFocusedField();
+      await tester.pump(const Duration(milliseconds: 150));
+      await tester.pumpAndSettle();
+      expect(visible(), isTrue, reason: '第 ${index + 1} 欄');
+    }
+  });
+
   testWidgets('等待歌曲時可返回，遲到的結果不會再開頁', (tester) async {
     final pending = Completer<Song>();
     var reads = 0;

@@ -47,6 +47,9 @@ class MusicRelease {
         artist = json['artist'] as String?,
         category = json['category'] as String,
         date = json['date'] as String?,
+        price = List.unmodifiable(
+          (json['price'] as List?)?.cast<String>() ?? const <String>[],
+        ),
         cover = json['cover'] as String?,
         partialTracklist = json['partialTracklist'] == true,
         tracks = List.unmodifiable(
@@ -60,6 +63,9 @@ class MusicRelease {
   final String? artist;
   final String category;
   final String? date;
+
+  /// 各版本的價格（「版本 金額」），顯示在作品頁的曲目與特典之後
+  final List<String> price;
   final String? cover;
   final bool partialTracklist;
   final List<ReleaseTrack> tracks;

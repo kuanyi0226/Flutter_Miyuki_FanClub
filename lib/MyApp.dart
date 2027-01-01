@@ -32,6 +32,7 @@ class _MyAppState extends State<MyApp> {
     super.initState();
     if (kIsWeb) {
       listenWebKeyboardInset();
+      webKeyboardInset.addListener(_onKeyboardInset);
       _webSession = WebSession();
       _webRouter = createWebRouter(
         _webSession,
@@ -42,9 +43,14 @@ class _MyAppState extends State<MyApp> {
     }
   }
 
+  void _onKeyboardInset() {
+    if (webKeyboardInset.value > 0) revealFocusedField();
+  }
+
   @override
   void dispose() {
     if (kIsWeb) {
+      webKeyboardInset.removeListener(_onKeyboardInset);
       _webRouter.dispose();
       _webSession.dispose();
     }

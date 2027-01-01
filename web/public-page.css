@@ -50,6 +50,11 @@ main { padding-block: 1.2rem 3rem; }
 main section { margin-top: 2.6rem; scroll-margin-top: 1rem; }
 small, .muted { color: #aeb4c5; }
 .breadcrumb { margin-bottom: 1rem; color: #aeb4c5; font-size: .88rem; }
+/* 歌名下方的讀音：兩行一樣寬，較短的一行拉開字距（長歌名會換行，不拉開） */
+.song-title { display: inline-block; margin: 0 0 1rem; }
+.song-title h1 { margin: 0; }
+.song-title.short h1, .song-title p { text-align: justify; text-align-last: justify; }
+.song-title p { margin: .1rem 0 0; color: #bdbdbd; font-size: .8rem; line-height: 1.4; }
 .lead { max-width: 46rem; margin: 0 0 1.4rem; color: #d9d5e0; }
 .intro { max-width: 50rem; white-space: pre-line; }
 

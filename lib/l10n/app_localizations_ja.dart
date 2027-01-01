@@ -618,10 +618,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get release_tracklist => '収録曲';
 
   @override
-  String get release_partial_tracklist => '確認済みの収録曲のみ掲載';
+  String get release_price => '価格';
 
   @override
-  String get release_no_credits => 'このバージョンの制作情報はありません';
+  String get release_partial_tracklist => '確認済みの収録曲のみ掲載';
 
   @override
   String get release_credit_short_lyricist => '詞';

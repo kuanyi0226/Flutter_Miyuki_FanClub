@@ -1,14 +1,43 @@
 {
   "releases": [
     {
+      "id": "miyuki-yccw-10443",
+      "title": "狼は山を向いて倒れる",
+      "artist": "中島みゆき",
+      "category": "album",
+      "date": "2027-03-17",
+      "price": ["初回盤 CD＋Blu-ray 4,950円（税込）", "初回盤 CD＋DVD 4,730円（税込）", "通常盤 CD 3,850円（税込）"],
+      "cover": "f85b8afe78c93603c0e22720.jpg",
+      "coverSource": "https://www.miyuki.jp/images/34/79f/a2c425e80bca6d73a85c1565302b6.jpg",
+      "sources": ["https://www.miyuki.jp/s/y10/news/detail/10231", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1677", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1678", "https://www.yamahamusic.co.jp/s/ymc/discography/1228", "https://www.yamahamusic.co.jp/s/ymc/discography/1229", "https://www.yamahamusic.co.jp/s/ymc/discography/1230"],
+      "tracks": [
+        {"position": "1", "title": "有謬（うびゅう）の者共（ものども）", "songId": "有謬の者共", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "2", "title": "一樹（いちじゅ）", "songId": "一樹", "note": "NHK BS特集ドラマ『まぐだら屋のマリア』主題歌", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "3", "title": "心音（しんおん）", "songId": "心音", "note": "映画『アリスとテレスのまぼろし工場』主題歌", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "4", "title": "単車行（たんしゃこう）", "songId": "単車行"},
+        {"position": "5", "title": "ちょいと火を貸して", "songId": "ちょいと火を貸して"},
+        {"position": "6", "title": "GAZELLE", "songId": "GAZELLE"},
+        {"position": "7", "title": "こおろぎ", "songId": "こおろぎ"},
+        {"position": "8", "title": "後悔はないけれど", "songId": "後悔はないけれど", "note": "『夜会VOL.20「リトル・トーキョー」』で披露された曲のセルフカバー", "lyricist": "中島みゆき", "composer": "中島みゆき"},
+        {"position": "9", "title": "ヴィンテージ来年", "songId": "ヴィンテージ来年"},
+        {"position": "10", "title": "憂（う）さの兎（うさぎ）", "songId": "憂さの兎"},
+        {"position": "11", "title": "狼は山を向いて倒れる", "songId": "狼は山を向いて倒れる"},
+        {"position": "特典-01", "title": "GAZELLE", "songId": "GAZELLE", "note": "初回盤のBlu-ray／DVDにMusic Videoも収録"},
+        {"position": "特典-02", "title": "ドキュメント映像", "note": "アルバムブックレット撮影＆MV撮影（初回盤のBlu-ray／DVD）"},
+        {"position": "特典-03", "title": "クリアファイル（A4サイズ）", "note": "先着購入特典（全国共通）"},
+        {"position": "特典-04", "title": "メガジャケット", "note": "Amazon限定の先着購入特典"}
+      ]
+    },
+    {
       "id": "miyuki-10421",
       "title": "THE FILM of Nakajima Miyuki Ⅱ",
       "artist": "中島みゆき",
       "category": "video",
       "date": "2025-12-17",
+      "price": ["Blu-ray 5,500円（税込）", "DVD 4,950円（税込）"],
       "cover": "dcfe18e9b68e894a27d142b0.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/7c0/f2ea79b95885e1ff3e9cc04592bc6.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/10421"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/10421", "https://www.yamahamusic.co.jp/s/ymc/discography/1204", "https://www.yamahamusic.co.jp/s/ymc/discography/1205", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1589"],
       "tracks": [
         {"position": "1", "title": "心音（しんおん）", "songId": "心音"},
         {"position": "2", "title": "倶（とも）に", "songId": "俱に"},
@@ -19,7 +48,9 @@
         {"position": "7", "title": "一期一会", "songId": "一期一会"},
         {"position": "特典-01", "title": "銀の龍の背に乗って", "songId": "銀の龍の背に乗って", "note": "映画『Dr.コトー診療所』予告編"},
         {"position": "特典-02", "title": "一期一会", "songId": "一期一会", "note": "映画『シサム』予告編（＊「ム」は小文字）"},
-        {"position": "特典-03", "title": "慕情", "songId": "慕情", "note": "テレビ朝日系列『帯ドラマ劇場』脚本 倉本 聰「やすらぎの郷」主題歌タイトルバック「慕情」ノンクレジット・バージョン"}
+        {"position": "特典-03", "title": "慕情", "songId": "慕情", "note": "テレビ朝日系列『帯ドラマ劇場』脚本 倉本 聰「やすらぎの郷」主題歌タイトルバック「慕情」ノンクレジット・バージョン"},
+        {"position": "特典-04", "title": "クリアファイル（B5サイズ）", "note": "先着購入特典（全国共通）"},
+        {"position": "特典-05", "title": "メガジャケット", "note": "Amazon限定の先着購入特典"}
       ]
     },
     {
@@ -28,9 +59,10 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "2025-12-17",
+      "price": ["Blu-spec CD2 3,500円（税込）"],
       "cover": "eb3426ca02c5f3374e6b4ff0.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/1c1/0f99451e15a7bc8cc1fbd372bb80b.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/10420", "https://miyukimeguri.jp/works/work-singles2000-remaster-2025", "https://www.yamahamusic.co.jp/s/ymc/discography/1206", "https://www.miyuki.jp/s/y10/discography/YCCW-00037"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/10420", "https://miyukimeguri.jp/works/work-singles2000-remaster-2025", "https://www.yamahamusic.co.jp/s/ymc/discography/1206", "https://www.miyuki.jp/s/y10/discography/YCCW-00037", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1589"],
       "tracks": [
         {"position": "1", "title": "地上の星", "songId": "地上の星", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三", "note": "NHK総合テレビ「プロジェクトX 挑戦者たち」主題歌"},
         {"position": "2", "title": "ヘッドライト・テールライト", "songId": "ヘッドライト・テールライト", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三", "note": "NHK総合テレビ「プロジェクトX 挑戦者たち」エンディングテーマ"},
@@ -45,7 +77,9 @@
         {"position": "11", "title": "旅人のうた", "songId": "旅人のうた", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三", "note": "日本テレビ系ドラマ「家なき子２」主題歌"},
         {"position": "12", "title": "SE・TSU・NA・KU・TE", "songId": "SE・TSU・NA・KU・TE", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "13", "title": "空と君のあいだに", "songId": "空と君のあいだに", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三", "note": "日本テレビ系ドラマ「家なき子」主題歌、映画「家なき子」主題歌"},
-        {"position": "14", "title": "ファイト！", "songId": "ファイト！", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "井上堯之", "note": "住友生命”ウイニングライフ”CFイメージソング"}
+        {"position": "14", "title": "ファイト！", "songId": "ファイト！", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "井上堯之", "note": "住友生命”ウイニングライフ”CFイメージソング"},
+        {"position": "特典-01", "title": "ペーパーコースター", "note": "先着購入特典（全国共通）"},
+        {"position": "特典-02", "title": "メガジャケット", "note": "Amazon限定の先着購入特典"}
       ]
     },
     {
@@ -54,6 +88,7 @@
       "artist": "中島みゆき",
       "category": "digital",
       "date": "2025-11-30",
+      "price": ["配信 261円（税込）"],
       "cover": "3e36370666cdf574c3db02b0.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/498/f1570e30f2a9c5e1c4706a5e7ac7c.jpg",
       "sources": ["https://www.miyuki.jp/s/y10/discography/10422", "https://miyukimeguri.jp/works/work-ichiju", "https://www.yamahamusic.co.jp/s/ymc/discography/1210", "https://nakajimamiyuki.lnk.to/ichiju"],
@@ -104,9 +139,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2025-03-12",
+      "price": ["初回盤 Blu-ray 10,000円（税込）", "初回盤 DVD 9,000円（税込）", "通常盤 Blu-ray 8,800円（税込）", "通常盤 DVD 7,700円（税込）"],
       "cover": "c691bf628b9f40a98d4db7cf.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/31a/fc2c1d914fa40d7aab327045ee043.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/10419"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/10419", "https://www.yamahamusic.co.jp/s/ymc/discography/1182", "https://www.yamahamusic.co.jp/s/ymc/discography/1184", "https://www.yamahamusic.co.jp/s/ymc/discography/1183", "https://www.yamahamusic.co.jp/s/ymc/discography/1185", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1528"],
       "tracks": [
         {"position": "1-01", "title": "はじめまして", "songId": "はじめまして", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "1-02", "title": "歌うことが許されなければ", "songId": "歌うことが許されなければ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -126,7 +162,10 @@
         {"position": "1-16", "title": "ひまわり\"SUNWARD\"", "songId": "ひまわり“SUNWARD”", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "1-17", "title": "心音（しんおん）", "songId": "心音", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "1-18", "title": "野ウサギのように", "songId": "野ウサギのように", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "1-19", "title": "地上の星", "songId": "地上の星", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
+        {"position": "1-19", "title": "地上の星", "songId": "地上の星", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "特典-01", "title": "中島みゆき コンサート「歌会 VOL.1」 16/16+", "note": "コンサート・ドキュメンタリー映像（約52分、初回盤ボーナスDisc）"},
+        {"position": "特典-02", "title": "クリアファイル（A4サイズ）", "note": "先着購入特典（全国共通）"},
+        {"position": "特典-03", "title": "メガジャケット", "note": "Amazon限定の先着購入特典"}
       ]
     },
     {
@@ -135,9 +174,10 @@
       "artist": "中島みゆき",
       "category": "live",
       "date": "2025-03-12",
+      "price": ["CD 3,300円（税込）"],
       "cover": "3ffb071b62c11b9a03f1f6c7.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/d9d/8a7c018511bfe21e8bc8e42ec5ccd.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/10418", "https://miyukimeguri.jp/works/work-utakai-live-selection", "https://www.yamahamusic.co.jp/s/ymc/discography/1186", "https://www.yamahamusic.co.jp/files/34/ymc/miyuki_utakaivol1/"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/10418", "https://miyukimeguri.jp/works/work-utakai-live-selection", "https://www.yamahamusic.co.jp/s/ymc/discography/1186", "https://www.yamahamusic.co.jp/files/34/ymc/miyuki_utakaivol1/", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1528"],
       "tracks": [
         {"position": "1", "title": "俱（とも）に", "songId": "俱に", "lyricist": "中島みゆき", "composer": "中島みゆき"},
         {"position": "2", "title": "病院童（びょういんわらし）", "songId": "病院童", "lyricist": "中島みゆき", "composer": "中島みゆき"},
@@ -149,7 +189,9 @@
         {"position": "8", "title": "体温", "songId": "体温", "lyricist": "中島みゆき", "composer": "中島みゆき"},
         {"position": "9", "title": "ひまわり“SUNWARD”", "songId": "ひまわり“SUNWARD”", "lyricist": "中島みゆき", "composer": "中島みゆき"},
         {"position": "10", "title": "心音（しんおん）", "songId": "心音", "lyricist": "中島みゆき", "composer": "中島みゆき"},
-        {"position": "11", "title": "地上の星", "songId": "地上の星", "lyricist": "中島みゆき", "composer": "中島みゆき"}
+        {"position": "11", "title": "地上の星", "songId": "地上の星", "lyricist": "中島みゆき", "composer": "中島みゆき"},
+        {"position": "特典-01", "title": "クリアコースター", "note": "先着購入特典（全国共通）"},
+        {"position": "特典-02", "title": "メガジャケット", "note": "Amazon限定の先着購入特典"}
       ]
     },
     {
@@ -158,9 +200,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2024-01-17",
+      "price": ["LP 4,400円（税込）"],
       "cover": "e7b3a3fb950c8756810651ed.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/532/d0bbce3fa07115d9135bd389a05d2.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCJW-10012", "https://miyukimeguri.jp/works/al-44", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1411", "https://www.moma-bd.com/miyuki.sekai.htm"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCJW-10012", "https://miyukimeguri.jp/works/al-44", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1411", "https://www.moma-bd.com/miyuki.sekai.htm", "https://www.yamahamusic.co.jp/s/ymc/discography/1166", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1473"],
       "tracks": [
         {"position": "1", "title": "俱（とも）に", "songId": "俱に", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "島より", "songId": "島より", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -171,7 +214,8 @@
         {"position": "7", "title": "噤（つぐみ）", "songId": "噤", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "8", "title": "心月（つき）", "songId": "心月", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "9", "title": "天女の話", "songId": "天女の話", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "10", "title": "夢の京（みやこ）", "songId": "夢の京", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
+        {"position": "10", "title": "夢の京（みやこ）", "songId": "夢の京", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "特典-01", "title": "メガジャケット", "note": "Amazon限定の先着購入特典"}
       ]
     },
     {
@@ -180,9 +224,10 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "2024-01-17",
+      "price": ["3CD 5,500円（税込）"],
       "cover": "05be0ae0acf099b56b06ec43.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/1d9/1e4b5f8d7c108a7cfcb78444cf18a.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10420-2", "https://miyukimeguri.jp/works/work-singles-remaster-2024", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1480"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10420-2", "https://miyukimeguri.jp/works/work-singles-remaster-2024", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1480", "https://www.yamahamusic.co.jp/s/ymc/discography/1165", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1474"],
       "tracks": [
         {"position": "1-01", "title": "やまねこ", "songId": "やまねこ", "lyricist": "中島みゆき", "composer": "中島みゆき"},
         {"position": "1-02", "title": "シーサイド・コーポラス", "songId": "シーサイド・コーポラス", "lyricist": "中島みゆき", "composer": "中島みゆき"},
@@ -223,7 +268,9 @@
         {"position": "3-11", "title": "時代", "songId": "時代", "lyricist": "中島みゆき", "composer": "中島みゆき"},
         {"position": "3-12", "title": "傷ついた翼", "songId": "傷ついた翼", "lyricist": "中島みゆき", "composer": "中島みゆき"},
         {"position": "3-13", "title": "アザミ嬢のララバイ", "songId": "アザミ嬢のララバイ", "lyricist": "中島みゆき", "composer": "中島みゆき"},
-        {"position": "3-14", "title": "さよなら さよなら", "songId": "さよなら_さよなら", "lyricist": "中島みゆき", "composer": "中島みゆき"}
+        {"position": "3-14", "title": "さよなら さよなら", "songId": "さよなら_さよなら", "lyricist": "中島みゆき", "composer": "中島みゆき"},
+        {"position": "特典-01", "title": "オリジナル・コースター（2枚1セット）", "note": "先着購入特典（全国共通）"},
+        {"position": "特典-02", "title": "メガジャケット", "note": "Amazon限定の先着購入特典"}
       ]
     },
     {
@@ -232,9 +279,10 @@
       "artist": "Various Artists",
       "category": "live",
       "date": "2024-01-17",
+      "price": ["CD 3,300円（税込）"],
       "cover": "3f0de9a905a4284d9ce4b459.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/e0e/9deb894975b36d3356bbd5110eb02.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10416", "https://miyukimeguri.jp/works/work-utaenishi2023"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10416", "https://miyukimeguri.jp/works/work-utaenishi2023", "https://www.yamahamusic.co.jp/s/ymc/discography/1164"],
       "tracks": [
         {"position": "1", "title": "たかが愛", "songId": "たかが愛", "artist": "山本彩", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "高田 漣"},
         {"position": "2", "title": "流浪（さすらい）の詩（うた）", "songId": "流浪の詩", "artist": "ハンバート ハンバート", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "高田 漣"},
@@ -253,14 +301,19 @@
       "artist": "中島みゆき",
       "category": "single",
       "date": "2023-09-13",
+      "price": ["CD 1,320円（税込）"],
       "cover": "92f5b4de76412f12ef7a0c12.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/336/820f7e0392194a953f82d41566809.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30088", "https://miyukimeguri.jp/works/work-3e2079a5010c"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30088", "https://miyukimeguri.jp/works/work-3e2079a5010c", "https://www.yamahamusic.co.jp/s/ymc/discography/1156", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1442"],
       "tracks": [
         {"position": "1", "title": "心音（しんおん）", "songId": "心音", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "有謬（うびゅう）の者共（ものども）", "songId": "有謬の者共", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "3", "title": "心音（しんおん）", "songId": "心音", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "4", "title": "有謬（うびゅう）の者共（ものども）", "songId": "有謬の者共", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
+        {"position": "4", "title": "有謬（うびゅう）の者共（ものども）", "songId": "有謬の者共", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "特典-01", "title": "クリアファイル（A4サイズ、アニメ絵柄）", "note": "先着購入特典（アニメイト）"},
+        {"position": "特典-02", "title": "ジャケットステッカー（2枚1セット）", "note": "先着購入特典（HMV・Loppi）"},
+        {"position": "特典-03", "title": "CDジャケットサイズ・ステッカー（アニメ絵柄）", "note": "先着購入特典（全国のCDショップなど）"},
+        {"position": "特典-04", "title": "メガジャケット", "note": "Amazon限定の先着購入特典"}
       ]
     },
     {
@@ -269,9 +322,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2023-03-01",
+      "price": ["CD 3,300円（税込）"],
       "cover": "4f45c85ece1256469ba367e6.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/8de/a71f7290328a226bf13e95dc8e0e4.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10414", "https://miyukimeguri.jp/works/al-44", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1411", "https://www.moma-bd.com/miyuki.sekai.htm"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10414", "https://miyukimeguri.jp/works/al-44", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1411", "https://www.moma-bd.com/miyuki.sekai.htm", "https://www.yamahamusic.co.jp/s/ymc/discography/1141", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1397"],
       "tracks": [
         {"position": "1", "title": "俱（とも）に", "songId": "俱に", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "島より", "songId": "島より", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -282,7 +336,12 @@
         {"position": "7", "title": "噤（つぐみ）", "songId": "噤", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "8", "title": "心月（つき）", "songId": "心月", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "9", "title": "天女の話", "songId": "天女の話", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "10", "title": "夢の京（みやこ）", "songId": "夢の京", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
+        {"position": "10", "title": "夢の京（みやこ）", "songId": "夢の京", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "特典-01", "title": "オリジナル・クリアファイル（A4サイズ）", "note": "先着購入特典（全国のCDショップなど）"},
+        {"position": "特典-02", "title": "アクリルキーホルダー", "note": "先着購入特典（楽天ブックス）"},
+        {"position": "特典-03", "title": "ミニスマホスタンド・キーホルダー", "note": "先着購入特典（セブンネットショッピング）"},
+        {"position": "特典-04", "title": "メガジャケット", "note": "Amazon限定の先着購入特典"},
+        {"position": "特典-05", "title": "POP UP SHOP限定ポストカード", "note": "購入特典（タワーレコード新宿店、イベント期間中）"}
       ]
     },
     {
@@ -291,14 +350,16 @@
       "artist": "中島みゆき",
       "category": "single",
       "date": "2022-12-14",
+      "price": ["CD 1,100円（税込）"],
       "cover": "3bbd409d27dec096db7a3a80.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/bac/06d308c068cebc93e61753951a36b.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30087", "https://miyukimeguri.jp/works/work-38729dc08481"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30087", "https://miyukimeguri.jp/works/work-38729dc08481", "https://www.yamahamusic.co.jp/s/ymc/discography/1136", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1382"],
       "tracks": [
         {"position": "1", "title": "俱に（とも）に", "songId": "俱に", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "銀の龍の背に乗って", "songId": "銀の龍の背に乗って", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "3", "title": "俱に（とも）に", "songId": "俱に", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "4", "title": "銀の龍の背に乗って", "songId": "銀の龍の背に乗って", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
+        {"position": "4", "title": "銀の龍の背に乗って", "songId": "銀の龍の背に乗って", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "特典-01", "title": "クリアファイル", "note": "先着購入特典（全国共通）"}
       ]
     },
     {
@@ -307,9 +368,10 @@
       "artist": "中島みゆき",
       "category": "live",
       "date": "2022-02-02",
+      "price": ["CD 4,400円（税込）"],
       "cover": "a38fc0d6818ba70768bde39b.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/43e/50a34250d814da495d099b5db1692.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10400-1", "https://miyukimeguri.jp/works/work-44ac88f3ce92"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10400-1", "https://miyukimeguri.jp/works/work-44ac88f3ce92", "https://www.yamahamusic.co.jp/s/ymc/discography/1116", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1329"],
       "tracks": [
         {"position": "1-01", "title": "一期一会", "songId": "一期一会", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "1-02", "title": "アザミ嬢のララバイ", "songId": "アザミ嬢のララバイ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -331,7 +393,11 @@
         {"position": "2-09", "title": "誕 生", "songId": "誕生", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2-10", "title": "人生の素人（しろうと）", "songId": "人生の素人", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2-11", "title": "土用波", "songId": "土用波", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "2-12", "title": "はじめまして", "songId": "はじめまして", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
+        {"position": "2-12", "title": "はじめまして", "songId": "はじめまして", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "特典-01", "title": "メガジャケット", "note": "Amazon限定の先着購入特典"},
+        {"position": "特典-02", "title": "チケットホルダー", "note": "先着購入特典（楽天ブックス）"},
+        {"position": "特典-03", "title": "スマホスタンド", "note": "先着購入特典（セブンネットショッピング）"},
+        {"position": "特典-04", "title": "クリアファイル（A4サイズ）", "note": "先着購入特典（全国のCDショップなど）"}
       ]
     },
     {
@@ -340,9 +406,10 @@
       "artist": "中島みゆき",
       "category": "live",
       "date": "2022-02-02",
+      "price": ["2CD＋DVD 7,150円（税込）"],
       "cover": "a38fc0d6818ba70768bde39b.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/673/e6af8c4b6ad616c68320e0f41d71a.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10398-9", "https://miyukimeguri.jp/works/work-44ac88f3ce92"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10398-9", "https://miyukimeguri.jp/works/work-44ac88f3ce92", "https://www.yamahamusic.co.jp/s/ymc/discography/1115", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1329"],
       "tracks": [
         {"position": "1-01", "title": "一期一会", "songId": "一期一会", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "1-02", "title": "アザミ嬢のララバイ", "songId": "アザミ嬢のララバイ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -364,7 +431,12 @@
         {"position": "2-09", "title": "誕 生", "songId": "誕生", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2-10", "title": "人生の素人（しろうと）", "songId": "人生の素人", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2-11", "title": "土用波", "songId": "土用波", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "2-12", "title": "はじめまして", "songId": "はじめまして", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
+        {"position": "2-12", "title": "はじめまして", "songId": "はじめまして", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "特典-01", "title": "ライヴ・ドキュメント映像", "note": "初回盤特典映像（約50分）"},
+        {"position": "特典-02", "title": "メガジャケット", "note": "Amazon限定の先着購入特典"},
+        {"position": "特典-03", "title": "チケットホルダー", "note": "先着購入特典（楽天ブックス）"},
+        {"position": "特典-04", "title": "スマホスタンド", "note": "先着購入特典（セブンネットショッピング）"},
+        {"position": "特典-05", "title": "クリアファイル（A4サイズ）", "note": "先着購入特典（全国のCDショップなど）"}
       ]
     },
     {
@@ -373,9 +445,10 @@
       "artist": "中島みゆき",
       "category": "live",
       "date": "2022-02-02",
+      "price": ["2CD＋Blu-ray 7,700円（税込）"],
       "cover": "a38fc0d6818ba70768bde39b.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/30b/c845e415db48e633f2c4f61669ce7.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10396-7", "https://miyukimeguri.jp/works/work-44ac88f3ce92"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10396-7", "https://miyukimeguri.jp/works/work-44ac88f3ce92", "https://www.yamahamusic.co.jp/s/ymc/discography/1114", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1329"],
       "tracks": [
         {"position": "1-01", "title": "一期一会", "songId": "一期一会", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "1-02", "title": "アザミ嬢のララバイ", "songId": "アザミ嬢のララバイ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -397,7 +470,12 @@
         {"position": "2-09", "title": "誕 生", "songId": "誕生", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2-10", "title": "人生の素人（しろうと）", "songId": "人生の素人", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2-11", "title": "土用波", "songId": "土用波", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "2-12", "title": "はじめまして", "songId": "はじめまして", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
+        {"position": "2-12", "title": "はじめまして", "songId": "はじめまして", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "特典-01", "title": "ライヴ・ドキュメント映像", "note": "初回盤特典映像（約50分）"},
+        {"position": "特典-02", "title": "メガジャケット", "note": "Amazon限定の先着購入特典"},
+        {"position": "特典-03", "title": "チケットホルダー", "note": "先着購入特典（楽天ブックス）"},
+        {"position": "特典-04", "title": "スマホスタンド", "note": "先着購入特典（セブンネットショッピング）"},
+        {"position": "特典-05", "title": "クリアファイル（A4サイズ）", "note": "先着購入特典（全国のCDショップなど）"}
       ]
     },
     {
@@ -419,9 +497,10 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "2020-12-02",
+      "price": ["2CD 4,400円（税込）"],
       "cover": "86ad2677e1c54077c38e00af.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/d8c/213ca7a6cef828cf71b0b2dbb88ec.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10380-1", "https://miyukimeguri.jp/works/work-ca9a0e0fe203"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10380-1", "https://miyukimeguri.jp/works/work-ca9a0e0fe203", "https://www.yamahamusic.co.jp/s/ymc/discography/1080", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1222"],
       "tracks": [
         {"position": "1-01", "title": "空と君のあいだに", "songId": "空と君のあいだに", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "1-02", "title": "旅人のうた", "songId": "旅人のうた", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -448,7 +527,11 @@
         {"position": "2-10", "title": "帰 省", "songId": "帰省", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2-11", "title": "たかが愛", "songId": "たかが愛", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2-12", "title": "風の笛", "songId": "風の笛", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "2-13", "title": "誕 生", "songId": "誕生", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
+        {"position": "2-13", "title": "誕 生", "songId": "誕生", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "特典-01", "title": "メガジャケット", "note": "Amazon限定の先着購入特典"},
+        {"position": "特典-02", "title": "マルチケース", "note": "先着購入特典（セブンネットショッピング）"},
+        {"position": "特典-03", "title": "ICカードステッカー", "note": "先着購入特典（楽天ブックス）"},
+        {"position": "特典-04", "title": "クリアファイル（A5サイズ）", "note": "先着購入特典（全国のCDショップなど）"}
       ]
     },
     {
@@ -457,9 +540,10 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "2020-12-02",
+      "price": ["2CD＋DVD 4,950円（税込）"],
       "cover": "075fcf44c0426c4b252ade80.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/b51/4147606018d17f7178f32691df11b.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10378-9", "https://miyukimeguri.jp/works/work-ca9a0e0fe203"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10378-9", "https://miyukimeguri.jp/works/work-ca9a0e0fe203", "https://www.yamahamusic.co.jp/s/ymc/discography/1079", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1222"],
       "tracks": [
         {"position": "1-01", "title": "空と君のあいだに", "songId": "空と君のあいだに", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "1-02", "title": "旅人のうた", "songId": "旅人のうた", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -487,7 +571,11 @@
         {"position": "2-11", "title": "たかが愛", "songId": "たかが愛", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2-12", "title": "風の笛", "songId": "風の笛", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2-13", "title": "誕 生", "songId": "誕生", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "特典-01", "title": "Nobody Is Right", "songId": "Nobody_Is_Right", "note": "中島みゆき TOUR 2010 より"}
+        {"position": "特典-01", "title": "Nobody Is Right", "songId": "Nobody_Is_Right", "note": "中島みゆき TOUR 2010 より"},
+        {"position": "特典-02", "title": "メガジャケット", "note": "Amazon限定の先着購入特典"},
+        {"position": "特典-03", "title": "マルチケース", "note": "先着購入特典（セブンネットショッピング）"},
+        {"position": "特典-04", "title": "ICカードステッカー", "note": "先着購入特典（楽天ブックス）"},
+        {"position": "特典-05", "title": "クリアファイル（A5サイズ）", "note": "先着購入特典（全国のCDショップなど）"}
       ]
     },
     {
@@ -513,9 +601,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2020-02-12",
+      "price": ["LP 4,400円（税込）"],
       "cover": "43a134dc8694923d55dbe960.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/e6a/d75a75be28af099493cc501aea53a.png",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCJW-10011", "https://miyukimeguri.jp/works/al-43"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCJW-10011", "https://miyukimeguri.jp/works/al-43", "https://www.yamahamusic.co.jp/s/ymc/discography/1059"],
       "tracks": [
         {"position": "A-01", "title": "終(おわ)り初物(はつもの)", "songId": "終り初物"},
         {"position": "A-02", "title": "おはよう", "songId": "おはよう", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -535,9 +624,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2020-01-08",
+      "price": ["CD 3,300円（税込）"],
       "cover": "d03129de7efe2e14c2e09314.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/989/45cc02554373780239dbdf927b701.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10375", "https://miyukimeguri.jp/works/al-43"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10375", "https://miyukimeguri.jp/works/al-43", "https://www.yamahamusic.co.jp/s/ymc/discography/1053", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1133"],
       "tracks": [
         {"position": "1", "title": "終(おわ)り初物(はつもの)", "songId": "終り初物", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "おはよう", "songId": "おはよう", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -550,7 +640,11 @@
         {"position": "9", "title": "離郷の歌", "songId": "離郷の歌", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三・小林信吾"},
         {"position": "10", "title": "進化樹", "songId": "進化樹", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "11", "title": "終(おわ)り初物(はつもの)", "songId": "終り初物", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "12", "title": "観音(かんのん)橋(ばし)", "songId": "観音橋", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
+        {"position": "12", "title": "観音(かんのん)橋(ばし)", "songId": "観音橋", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "特典-01", "title": "カレンダーポスター（A2サイズ）", "note": "先着購入特典（全国のCDショップなど）"},
+        {"position": "特典-02", "title": "ミニクリアファイル（A5サイズ）", "note": "Amazon限定の先着購入特典"},
+        {"position": "特典-03", "title": "オリジナルチケットホルダー", "note": "先着購入特典（セブンネットショッピング）"},
+        {"position": "特典-04", "title": "オリジナル缶ミラー", "note": "先着購入特典（楽天ブックス）"}
       ]
     },
     {
@@ -559,9 +653,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2019-11-27",
+      "price": ["Blu-ray 9,900円（税込）", "DVD 8,800円（税込）"],
       "cover": "0dc9b51b4ceb76006d10e12f.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/8ee/830afacb2d252131fda336793b30a.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCXW-10014"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCXW-10014", "https://www.yamahamusic.co.jp/s/ymc/discography/1048", "https://www.yamahamusic.co.jp/s/ymc/discography/1047", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1101"],
       "tracks": [
         {"position": "1", "title": "リトル・トーキョー", "songId": "リトル・トーキョー", "note": "Inst."},
         {"position": "2", "title": "渡らず鳥", "songId": "渡らず鳥"},
@@ -594,7 +689,9 @@
         {"position": "29", "title": "放生（ほうじょう）", "songId": "放生"},
         {"position": "30", "title": "いつ帰ってくるの", "songId": "いつ帰ってくるの"},
         {"position": "31", "title": "放生（ほうじょう）", "songId": "放生"},
-        {"position": "32", "title": "リトル・トーキョー", "songId": "リトル・トーキョー", "note": "Inst."}
+        {"position": "32", "title": "リトル・トーキョー", "songId": "リトル・トーキョー", "note": "Inst."},
+        {"position": "特典-01", "title": "ミニクリアファイル（A5サイズ）", "note": "Amazon限定の先着購入特典"},
+        {"position": "特典-02", "title": "しおり付きポストカード", "note": "先着購入特典（Amazonを除く全国のCDショップ）"}
       ]
     },
     {
@@ -603,14 +700,17 @@
       "artist": "中島みゆき",
       "category": "single",
       "date": "2019-09-25",
+      "price": ["CD 1,100円（税込）"],
       "cover": "3ed090aba04c3ec7b3a753ff.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/be2/d54d045c8d521000d32d62704b5ec.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30079", "https://miyukimeguri.jp/works/work-9ff69ce03858"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30079", "https://miyukimeguri.jp/works/work-9ff69ce03858", "https://www.yamahamusic.co.jp/s/ymc/discography/1033", "https://www.yamahamusic.co.jp/s/ymc/news/detail/1080"],
       "tracks": [
         {"position": "1", "title": "離郷の歌", "songId": "離郷の歌", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "進化樹", "songId": "進化樹", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "3", "title": "離郷の歌", "songId": "離郷の歌", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "4", "title": "進化樹", "songId": "進化樹", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
+        {"position": "4", "title": "進化樹", "songId": "進化樹", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "特典-01", "title": "オリジナル・歌詞入りミニポスター（A3サイズ）", "note": "先着購入特典（全国共通）"},
+        {"position": "特典-02", "title": "デカジャケ", "note": "Amazon限定の先着購入特典"}
       ]
     },
     {
@@ -619,9 +719,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2018-12-19",
+      "price": ["Blu-ray 9,900円（税込）", "DVD 8,800円（税込）"],
       "cover": "e1b95949fd7e2fa9b4584a97.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/10d/587982211123a06e81621d93c5e02.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCXW-10013"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCXW-10013", "https://www.yamahamusic.co.jp/s/ymc/discography/982", "https://www.yamahamusic.co.jp/s/ymc/discography/983", "https://www.yamahamusic.co.jp/s/ymc/news/detail/997"],
       "tracks": [
         {"position": "1", "title": "二雙(そう)の舟", "songId": "二隻の舟", "note": "Inst."},
         {"position": "2", "title": "泣きたい夜に", "songId": "泣きたい夜に"},
@@ -648,7 +749,9 @@
         {"position": "26", "title": "思い出させてあげる", "songId": "思い出させてあげる"},
         {"position": "27", "title": "旅人よ我に帰れ（幸せになりなさい）", "songId": "旅人よ我に帰れ"},
         {"position": "28", "title": "あなたの言葉がわからない", "songId": "あなたの言葉がわからない"},
-        {"position": "29", "title": "産声", "songId": "産声"}
+        {"position": "29", "title": "産声", "songId": "産声"},
+        {"position": "特典-01", "title": "オリジナルしおり", "note": "Amazon限定の先着購入特典"},
+        {"position": "特典-02", "title": "オリジナルポストカード", "note": "先着購入特典（Amazonを除く全国のショップ）"}
       ]
     },
     {
@@ -657,9 +760,10 @@
       "artist": "中島みゆき",
       "category": "live",
       "date": "2018-12-19",
+      "price": ["CD 3,300円（税込）"],
       "cover": "2fc218ca83acf90be60f6022.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/47d/32ac2292d436da098ae2fac1feb88.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10353", "https://miyukimeguri.jp/works/work-54342c6899e9"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10353", "https://miyukimeguri.jp/works/work-54342c6899e9", "https://www.yamahamusic.co.jp/s/ymc/discography/985", "https://www.yamahamusic.co.jp/s/ymc/news/detail/997"],
       "tracks": [
         {"position": "1", "title": "もう桟橋に灯りは点らない", "songId": "もう桟橋に灯りは点らない", "note": "一会", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "ピアニシモ", "songId": "ピアニシモ", "note": "一会", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -672,7 +776,15 @@
         {"position": "9", "title": "世情", "songId": "世情", "note": "縁会", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "10", "title": "風の笛", "songId": "風の笛", "note": "縁会", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "11", "title": "夜行", "songId": "夜行", "note": "一会", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "12", "title": "ジョークにしないか", "songId": "ジョークにしないか", "note": "一会", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
+        {"position": "12", "title": "ジョークにしないか", "songId": "ジョークにしないか", "note": "一会", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "特典-01", "title": "ポストカード", "note": "Amazon限定の先着購入特典"},
+        {"position": "特典-02", "title": "クリアファイル（A5サイズ）", "note": "先着購入特典（楽天ブックス）"},
+        {"position": "特典-03", "title": "ポケットカレンダー", "note": "先着購入特典（TSUTAYA RECORDS）"},
+        {"position": "特典-04", "title": "卓上カレンダー", "note": "先着購入特典（タワーレコード）"},
+        {"position": "特典-05", "title": "ステッカー", "note": "先着購入特典（HMV）"},
+        {"position": "特典-06", "title": "しおり", "note": "先着購入特典（新星堂・WonderGOO）"},
+        {"position": "特典-07", "title": "クリアファイル（A4サイズ）", "note": "先着購入特典（山野楽器）"},
+        {"position": "特典-08", "title": "告知ポスター（B2サイズ）", "note": "先着購入特典（その他のCDショップ）"}
       ]
     },
     {
@@ -681,9 +793,10 @@
       "artist": "中島みゆき",
       "category": "live",
       "date": "2018-12-19",
+      "price": ["CD＋DVD 4,950円（税込）"],
       "cover": "865789117cc3dbc1493b2b1f.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/52a/5740fc348f03d7154b3d4d5f0f347.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10352", "https://miyukimeguri.jp/works/work-54342c6899e9"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10352", "https://miyukimeguri.jp/works/work-54342c6899e9", "https://www.yamahamusic.co.jp/s/ymc/discography/984", "https://www.yamahamusic.co.jp/s/ymc/news/detail/997"],
       "tracks": [
         {"position": "1", "title": "もう桟橋に灯りは点らない", "songId": "もう桟橋に灯りは点らない", "note": "一会", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "ピアニシモ", "songId": "ピアニシモ", "note": "一会", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -699,7 +812,15 @@
         {"position": "12", "title": "ジョークにしないか", "songId": "ジョークにしないか", "note": "一会", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "特典-01", "title": "ホームにて", "songId": "ホームにて", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三", "note": "歌旅・初回盤特典DVD"},
         {"position": "特典-02", "title": "蕎麦屋", "songId": "蕎麦屋", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三", "note": "歌旅・初回盤特典DVD"},
-        {"position": "特典-03", "title": "EAST ASIA", "songId": "EAST_ASIA", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三", "note": "歌旅・初回盤特典DVD"}
+        {"position": "特典-03", "title": "EAST ASIA", "songId": "EAST_ASIA", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三", "note": "歌旅・初回盤特典DVD"},
+        {"position": "特典-04", "title": "ポストカード", "note": "Amazon限定の先着購入特典"},
+        {"position": "特典-05", "title": "クリアファイル（A5サイズ）", "note": "先着購入特典（楽天ブックス）"},
+        {"position": "特典-06", "title": "ポケットカレンダー", "note": "先着購入特典（TSUTAYA RECORDS）"},
+        {"position": "特典-07", "title": "卓上カレンダー", "note": "先着購入特典（タワーレコード）"},
+        {"position": "特典-08", "title": "ステッカー", "note": "先着購入特典（HMV）"},
+        {"position": "特典-09", "title": "しおり", "note": "先着購入特典（新星堂・WonderGOO）"},
+        {"position": "特典-10", "title": "クリアファイル（A4サイズ）", "note": "先着購入特典（山野楽器）"},
+        {"position": "特典-11", "title": "告知ポスター（B2サイズ）", "note": "先着購入特典（その他のCDショップ）"}
       ]
     },
     {
@@ -708,9 +829,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2018-01-10",
+      "price": ["LP 5,500円（税込）"],
       "cover": "cb2b006f363670077f1f1f5c.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/14d/abe23b7074289c36c179da3cdb76c.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCJW-10009-10", "https://miyukimeguri.jp/works/al-42"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCJW-10009-10", "https://miyukimeguri.jp/works/al-42", "https://www.yamahamusic.co.jp/s/ymc/discography/937"],
       "tracks": [
         {"position": "1", "title": "秘密の花園", "songId": "秘密の花園", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "小春日和", "songId": "小春日和", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -730,9 +852,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2017-11-22",
+      "price": ["CD 3,300円（税込）"],
       "cover": "cb2b006f363670077f1f1f5c.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/3ad/2686d7c76ab02ce48b07974af82de.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10315", "https://miyukimeguri.jp/works/al-42"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10315", "https://miyukimeguri.jp/works/al-42", "https://www.yamahamusic.co.jp/s/ymc/discography/932"],
       "tracks": [
         {"position": "1", "title": "秘密の花園", "songId": "秘密の花園", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "小春日和", "songId": "小春日和", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -752,14 +875,16 @@
       "artist": "中島みゆき",
       "category": "single",
       "date": "2017-08-23",
+      "price": ["CD 1,100円（税込）"],
       "cover": "3838d96e518d81227668f4c4.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/88e/550e5a53631cbbfe9e008c65f21ae.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30064", "https://miyukimeguri.jp/works/work-78b0f61f0ac7"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30064", "https://miyukimeguri.jp/works/work-78b0f61f0ac7", "https://www.yamahamusic.co.jp/s/ymc/discography/924"],
       "tracks": [
         {"position": "1", "title": "慕情", "songId": "慕情", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "人生の素人（しろうと）", "songId": "人生の素人", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "3", "title": "慕情", "songId": "慕情", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "4", "title": "人生の素人（しろうと）", "songId": "人生の素人", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
+        {"position": "4", "title": "人生の素人（しろうと）", "songId": "人生の素人", "note": "TV-MIX", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "特典-01", "title": "オリジナル・ポケットカレンダー", "note": "先着購入特典（全国共通）"}
       ]
     },
     {
@@ -792,9 +917,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2016-11-16",
+      "price": ["Blu-ray 8,800円（税込）", "DVD 7,700円（税込）"],
       "cover": "d8ede01fb121968005e967d6.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/938/dc4f122c242e2a78ed8d6db415ed6.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCXW-10010"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCXW-10010", "https://www.yamahamusic.co.jp/s/ymc/discography/883", "https://www.yamahamusic.co.jp/s/ymc/discography/882"],
       "tracks": [
         {"position": "1", "title": "もう桟橋に灯りは点らない", "songId": "もう桟橋に灯りは点らない"},
         {"position": "2", "title": "やまねこ", "songId": "やまねこ"},
@@ -824,9 +950,10 @@
       "artist": "中島みゆき",
       "category": "live",
       "date": "2016-11-16",
+      "price": ["CD 3,056円（税込）"],
       "cover": "f1615296f50320ed88a38b4d.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/d02/bd39fdaaed1531a5b10e42bef3c72.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10284", "https://miyukimeguri.jp/works/work-219153c394f5"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10284", "https://miyukimeguri.jp/works/work-219153c394f5", "https://www.yamahamusic.co.jp/s/ymc/discography/881"],
       "tracks": [
         {"position": "1", "title": "やまねこ", "songId": "やまねこ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "六花", "songId": "六花", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -848,9 +975,10 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "2016-11-16",
+      "price": ["CD 3,080円（税込）"],
       "cover": "94c3c4b4f3c3c184eb2edb7c.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/3ec/614bb6cb23c31203dc960bf1eb949.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10283", "https://miyukimeguri.jp/works/work-4410e775d2d6"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10283", "https://miyukimeguri.jp/works/work-4410e775d2d6", "https://www.yamahamusic.co.jp/s/ymc/discography/880"],
       "tracks": [
         {"position": "1", "title": "銀の龍の背に乗って", "songId": "銀の龍の背に乗って", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "地上の星", "songId": "地上の星", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -920,6 +1048,7 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2015-12-09",
+      "price": ["LP 4,400円（税込）"],
       "cover": "aaa28ae235379f8da2ca759a.jpg",
       "coverSource": "https://www.yamahamusic.co.jp/images/34/070/abfe51ab227c812c107456e3dc6cd.jpg",
       "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10265", "https://miyukimeguri.jp/works/al-41", "https://www.yamahamusic.co.jp/s/ymc/discography/831", "https://www.moma-bd.com/miyuki.suite.htm"],
@@ -942,9 +1071,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2015-11-11",
+      "price": ["Blu-ray 9,900円（税込）", "DVD 8,800円（税込）"],
       "cover": "709aa57d030762bfd10a99f7.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/866/cc1a96facd308206b2c1dcf2c2f4c.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCXW-10007"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCXW-10007", "https://www.yamahamusic.co.jp/s/ymc/discography/813", "https://www.yamahamusic.co.jp/s/ymc/discography/814"],
       "tracks": [
         {"position": "1", "title": "なぜか橋の下", "songId": "なぜか橋の下"},
         {"position": "2", "title": "水晶球(すいしょうきゅう)", "songId": "水晶球"},
@@ -1000,9 +1130,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2015-11-11",
+      "price": ["CD 3,300円（税込）"],
       "cover": "adcc4d709f575979a19f4a05.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/d95/8d8ab6087e7690d39a03408167130.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10265", "https://miyukimeguri.jp/works/al-41", "https://www.moma-bd.com/miyuki.suite.htm"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10265", "https://miyukimeguri.jp/works/al-41", "https://www.moma-bd.com/miyuki.suite.htm", "https://www.yamahamusic.co.jp/s/ymc/discography/812"],
       "tracks": [
         {"position": "1", "title": "３６時間", "songId": "３６時間", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三、小林信吾"},
         {"position": "2", "title": "愛と云わないラヴレター", "songId": "愛と云わないラヴレター", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -1052,9 +1183,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2014-11-12",
+      "price": ["Blu-ray 8,800円（税込）", "DVD 7,700円（税込）"],
       "cover": "f805d90101105e033aaea369.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/b55/07bfb1246843131aa0eb2a8810de9.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCXW-10006"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCXW-10006", "https://www.yamahamusic.co.jp/s/ymc/discography/770", "https://www.yamahamusic.co.jp/s/ymc/discography/771"],
       "tracks": [
         {"position": "1", "title": "空と君のあいだに", "songId": "空と君のあいだに"},
         {"position": "2", "title": "あした", "songId": "あした"},
@@ -1084,9 +1216,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2014-11-12",
+      "price": ["CD 3,300円（税込）"],
       "cover": "8f96e20341fbad5afb832e96.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/7f9/bbab56e095a95d37ea2c122f2ee1b.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10237", "https://miyukimeguri.jp/works/al-40"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10237", "https://miyukimeguri.jp/works/al-40", "https://www.yamahamusic.co.jp/s/ymc/discography/769"],
       "tracks": [
         {"position": "1", "title": "愛詞（あいことば）", "songId": "愛詞（あいことば）", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "麦の唄", "songId": "麦の唄", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -1138,9 +1271,10 @@
       "artist": "中島みゆき",
       "category": "single",
       "date": "2014-10-29",
+      "price": ["CD 1,100円（税込）"],
       "cover": "974187eec293333fed0034b9.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/f68/9c825777284869f45814714f3613b.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30041", "https://miyukimeguri.jp/works/work-ae27bb4a93c7"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30041", "https://miyukimeguri.jp/works/work-ae27bb4a93c7", "https://www.yamahamusic.co.jp/s/ymc/discography/766"],
       "tracks": [
         {"position": "1", "title": "麦の唄", "songId": "麦の唄", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "泣いてもいいんだよ", "songId": "泣いてもいいんだよ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -1154,9 +1288,10 @@
       "artist": "中島みゆき",
       "category": "live",
       "date": "2014-10-29",
+      "price": ["CD 3,056円（税込）"],
       "cover": "f6d1a7b8004ef2a4f0922757.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/771/d9cf8b17440025764940949d4ee34.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10236", "https://miyukimeguri.jp/works/work-e2997f6b866a"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10236", "https://miyukimeguri.jp/works/work-e2997f6b866a", "https://www.yamahamusic.co.jp/s/ymc/discography/767"],
       "tracks": [
         {"position": "1", "title": "空と君のあいだに", "songId": "空と君のあいだに", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "最後の女神", "songId": "最後の女神", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -1214,9 +1349,10 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "2013-11-20",
+      "price": ["初回限定盤 CD＋DVD 3,630円（税込）", "通常盤 CD 3,300円（税込）"],
       "cover": "af2646f270300c9f9a38834c.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/b0c/dfb3e72580f6a7469f873de5dd3af.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10205", "https://miyukimeguri.jp/works/work-414c2cfc49b8"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10205", "https://miyukimeguri.jp/works/work-414c2cfc49b8", "https://www.yamahamusic.co.jp/s/ymc/discography/713", "https://www.yamahamusic.co.jp/s/ymc/discography/712"],
       "tracks": [
         {"position": "1", "title": "恩知らず", "songId": "恩知らず", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "時代", "songId": "時代", "note": "ライヴ 2010～11", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -1229,7 +1365,8 @@
         {"position": "9", "title": "帰れない者たちへ", "songId": "帰れない者たちへ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "10", "title": "命のリレー", "songId": "命のリレー", "note": "’04夜会ヴァージョン", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "11", "title": "銀の龍の背に乗って", "songId": "銀の龍の背に乗って", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
-        {"position": "12", "title": "恋文", "songId": "恋文", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
+        {"position": "12", "title": "恋文", "songId": "恋文", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
+        {"position": "特典-01", "title": "時代 - ライヴ 2010～2011 -", "songId": "時代", "note": "初回限定盤特典DVD"}
       ]
     },
     {
@@ -1238,9 +1375,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2013-11-11",
+      "price": ["Blu-ray 9,900円（税込）", "DVD 8,800円（税込）"],
       "cover": "06f67358e6f9398f149f2e03.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/44b/48a9683a78f832209835da54a3359.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCXW-10005"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCXW-10005", "https://www.yamahamusic.co.jp/s/ymc/discography/715", "https://www.yamahamusic.co.jp/s/ymc/discography/716"],
       "tracks": [
         {"position": "1", "title": "旅は始まる", "songId": "旅は始まる"},
         {"position": "2", "title": "新しい風", "songId": "新しい風"},
@@ -1406,9 +1544,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2012-10-24",
+      "price": ["CD 3,300円（税込）"],
       "cover": "4323ff0f4454ca3e800519a6.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/001/c63a72e089884a880ca9645a897b7.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10179", "https://miyukimeguri.jp/works/al-39"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10179", "https://miyukimeguri.jp/works/al-39", "https://www.yamahamusic.co.jp/s/ymc/discography/653"],
       "tracks": [
         {"position": "1", "title": "常夜灯", "songId": "常夜灯", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "ピアニシモ", "songId": "ピアニシモ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -1430,9 +1569,10 @@
       "artist": "中島みゆき",
       "category": "single",
       "date": "2012-10-10",
+      "price": ["CD 1,100円（税込）"],
       "cover": "cd7a5545f226dbe9c65f7423.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/079/4215cb4dd0706da20aaae046b2b5e.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30029", "https://miyukimeguri.jp/works/work-3a722e4d1828"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30029", "https://miyukimeguri.jp/works/work-3a722e4d1828", "https://www.yamahamusic.co.jp/s/ymc/discography/652"],
       "tracks": [
         {"position": "1", "title": "恩知らず", "songId": "恩知らず", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "時代", "songId": "時代", "note": "ライヴ 2010～11", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -1445,9 +1585,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2011-11-16",
+      "price": ["CD 3,300円（税込）"],
       "cover": "ddfabf9c3d31c2b705ddd93c.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/c5e/55e237e80bc0e86089ab390e76d19.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10160", "https://miyukimeguri.jp/works/al-38"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10160", "https://miyukimeguri.jp/works/al-38", "https://www.yamahamusic.co.jp/s/ymc/discography/608"],
       "tracks": [
         {"position": "1", "title": "荒野より", "songId": "荒野より", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "バクです", "songId": "バクです", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -1468,9 +1609,10 @@
       "artist": "中島みゆき",
       "category": "single",
       "date": "2011-10-26",
+      "price": ["CD 1,100円（税込）"],
       "cover": "63d2e6701a65c8c213a7e681.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/7ef/514f8ddf260480ddc88859c2f1fd8.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30027", "https://miyukimeguri.jp/works/work-e941a411099b"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30027", "https://miyukimeguri.jp/works/work-e941a411099b", "https://www.yamahamusic.co.jp/s/ymc/discography/607"],
       "tracks": [
         {"position": "1", "title": "荒野より", "songId": "荒野より", "lyricist": "中島みゆき", "composer": "中島みゆき"},
         {"position": "2", "title": "バクです", "songId": "バクです", "lyricist": "中島みゆき", "composer": "中島みゆき"},
@@ -1484,9 +1626,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2010-10-13",
+      "price": ["Blu-ray 9,900円（税込）", "DVD 8,800円（税込）"],
       "cover": "439df5ee6a8e8dcf8a57b175.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/5c8/97b4e04857fe1de13403ffd99d0ef.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCXW-10001"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCXW-10001", "https://www.yamahamusic.co.jp/s/ymc/discography/572", "https://www.yamahamusic.co.jp/s/ymc/discography/571"],
       "tracks": [
         {"position": "1", "title": "十二天", "songId": "十二天", "note": "Inst."},
         {"position": "2", "title": "暦売りの歌", "songId": "暦売りの歌"},
@@ -1533,9 +1676,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2010-10-13",
+      "price": ["CD 3,300円（税込）"],
       "cover": "2c5d3a5630cde84b6ec0bf90.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/060/d6aa0e2286146c26f5a709a3da8ec.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10121", "https://miyukimeguri.jp/works/al-37"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10121", "https://miyukimeguri.jp/works/al-37", "https://www.yamahamusic.co.jp/s/ymc/discography/575"],
       "tracks": [
         {"position": "1", "title": "今日以来", "songId": "今日以来", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三・中村哲"},
         {"position": "2", "title": "真夜中の動物園", "songId": "真夜中の動物園", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -1557,9 +1701,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2009-11-18",
+      "price": ["CD 3,300円（税込）"],
       "cover": "2a836d2d08359662420f065d.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/052/115f8be4ef90507fdd3f2d84cfb00.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10106", "https://miyukimeguri.jp/works/al-36"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10106", "https://miyukimeguri.jp/works/al-36", "https://www.yamahamusic.co.jp/s/ymc/discography/518"],
       "tracks": [
         {"position": "1", "title": "翼をあげて", "songId": "翼をあげて", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "こどもの宝", "songId": "こどもの宝", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -1582,9 +1727,10 @@
       "artist": "中島みゆき",
       "category": "single",
       "date": "2009-11-04",
+      "price": ["CD 1,100円（税込）"],
       "cover": "94b5781f6fe71a559719d27f.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/616/c8cca6e6e6dc9f332ecf9f2a56fa2.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30023", "https://miyukimeguri.jp/works/work-de2ebfd712e0"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30023", "https://miyukimeguri.jp/works/work-de2ebfd712e0", "https://www.yamahamusic.co.jp/s/ymc/discography/517"],
       "tracks": [
         {"position": "1", "title": "愛だけを残せ", "songId": "愛だけを残せ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "闘りゃんせ", "songId": "闘りゃんせ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -1624,9 +1770,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2008-11-19",
+      "price": ["DVD 7,700円（税込）"],
       "cover": "f0270bb9061ce5beafe70669.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/871/b07e42a44341fabd3305d7a61efd8.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-10017"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-10017", "https://www.yamahamusic.co.jp/s/ymc/discography/488"],
       "tracks": [
         {"position": "1", "title": "サヨナラ・コンニチハ", "songId": "サヨナラ・コンニチハ"},
         {"position": "2", "title": "線路の外の風景", "songId": "線路の外の風景"},
@@ -1732,9 +1879,10 @@
       "artist": "中島みゆき",
       "category": "live",
       "date": "2008-06-11",
+      "price": ["CD 3,300円（税込）"],
       "cover": "78a981bef104f3ff441eba6d.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/b80/27a580593ddfc2f339287187d37cd.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10047", "https://miyukimeguri.jp/works/work-d10e0e22eab1"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10047", "https://miyukimeguri.jp/works/work-d10e0e22eab1", "https://www.yamahamusic.co.jp/s/ymc/discography/468"],
       "tracks": [
         {"position": "1", "title": "御機嫌如何", "songId": "御機嫌如何", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "ホームにて", "songId": "ホームにて", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -1756,9 +1904,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2008-06-11",
+      "price": ["DVD 7,700円（税込）", "Blu-ray（2011年発売） 8,800円（税込）"],
       "cover": "267fd7c6baab570a0614ac53.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/042/f160c0214d03242d5d036a96701ef.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-10013-14"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-10013-14", "https://www.yamahamusic.co.jp/s/ymc/discography/469", "https://www.yamahamusic.co.jp/s/ymc/discography/590"],
       "tracks": [
         {"position": "1-01", "title": "御機嫌如何", "songId": "御機嫌如何"},
         {"position": "1-02", "title": "１人で生まれてきたのだから", "songId": "１人で生まれて来たのだから"},
@@ -1982,9 +2131,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2007-10-03",
+      "price": ["CD 3,300円（税込）"],
       "cover": "8bb59bb1adb84dbb50aee1ae.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/025/9a8a5105d2725c29bf0c62d1dd06d.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10037", "https://miyukimeguri.jp/works/al-35"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10037", "https://miyukimeguri.jp/works/al-35", "https://www.yamahamusic.co.jp/s/ymc/discography/441"],
       "tracks": [
         {"position": "1", "title": "本日、 未熟者", "songId": "本日、未熟者", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三・中村哲"},
         {"position": "2", "title": "顔のない街の中で", "songId": "顔のない街の中で", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -2082,9 +2232,10 @@
       "artist": "中島みゆき",
       "category": "single",
       "date": "2007-07-11",
+      "price": ["CD 1,100円（税込）"],
       "cover": "d16c4146fdd2590ca439a0b0.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/157/3c55a8917345dbacd85bddae7624c.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30011", "https://miyukimeguri.jp/works/work-820d695fc11f"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30011", "https://miyukimeguri.jp/works/work-820d695fc11f", "https://www.yamahamusic.co.jp/s/ymc/discography/431"],
       "tracks": [
         {"position": "1", "title": "一期一会", "songId": "一期一会", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "昔から雨が降ってくる", "songId": "昔から雨が降ってくる", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -2193,9 +2344,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2006-11-22",
+      "price": ["CD 3,300円（税込）"],
       "cover": "ed9f0d34bf9ac3ce84b39350.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/c55/f971ea2af7316e5c09004477cb92e.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10030", "https://miyukimeguri.jp/works/al-34"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10030", "https://miyukimeguri.jp/works/al-34", "https://www.yamahamusic.co.jp/s/ymc/discography/414"],
       "tracks": [
         {"position": "1", "title": "桜らららら", "songId": "桜らららら", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "ただ・愛のためにだけ", "songId": "ただ・愛のためにだけ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -2425,9 +2577,10 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "2006-06-14",
+      "price": ["CD 3,080円（税込）"],
       "cover": "970e83793997ed3382d7826c.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/bca/76d3ce2f689c126192b2332df73bf.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10026", "https://miyukimeguri.jp/works/work-62745bacb815"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10026", "https://miyukimeguri.jp/works/work-62745bacb815", "https://www.yamahamusic.co.jp/s/ymc/discography/28"],
       "tracks": [
         {"position": "1", "title": "糸", "songId": "糸", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "狼になりたい", "songId": "狼になりたい", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "石川鷹彦"},
@@ -2489,9 +2642,10 @@
       "artist": "中島みゆき",
       "category": "single",
       "date": "2006-02-01",
+      "price": ["CD 1,100円（税込）"],
       "cover": "d9e8ac8cec565c688864a74c.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/fa9/24a3dfca24cc5fb6a1c379ca70b6a.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30007", "https://miyukimeguri.jp/works/work-611c25ff6636"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-30007", "https://miyukimeguri.jp/works/work-611c25ff6636", "https://www.yamahamusic.co.jp/s/ymc/discography/29"],
       "tracks": [
         {"position": "1", "title": "帰れない者たちへ", "songId": "帰れない者たちへ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "命のリレー", "songId": "命のリレー", "note": "'04夜会ヴァージョン", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"}
@@ -2531,9 +2685,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2005-11-16",
+      "price": ["CD 3,300円（税込）"],
       "cover": "fe49fdd63f818ddc2eee43b5.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/871/897513f1fdc4e17bce7b10ce946b9.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10017", "https://miyukimeguri.jp/works/al-33"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10017", "https://miyukimeguri.jp/works/al-33", "https://www.yamahamusic.co.jp/s/ymc/discography/30"],
       "tracks": [
         {"position": "1", "title": "遺失物預り所", "songId": "遺失物預り所", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "帰れない者たちへ", "songId": "帰れない者たちへ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -2676,9 +2831,10 @@
       "artist": "中島みゆき",
       "category": "live",
       "date": "2005-03-23",
+      "price": ["CD 3,300円（税込）"],
       "cover": "fba476a5c70c858d288517ed.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/c62/0465445a5526d26d3e9c161d69904.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10014", "https://miyukimeguri.jp/works/work-8b839b579ba1"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10014", "https://miyukimeguri.jp/works/work-8b839b579ba1", "https://www.yamahamusic.co.jp/s/ymc/discography/33"],
       "tracks": [
         {"position": "1", "title": "この空を飛べたら", "songId": "この空を飛べたら", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "地上の星", "songId": "地上の星", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -2695,9 +2851,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2005-03-23",
+      "price": ["DVD 5,170円（税込）", "Blu-ray（2011年発売） 6,270円（税込）"],
       "cover": "83a3308fc49ed537983cee24.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/055/e3a4d3143b86808bcdcb4c8ec2cef.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-10004"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-10004", "https://www.yamahamusic.co.jp/s/ymc/discography/32", "https://www.yamahamusic.co.jp/s/ymc/discography/589"],
       "tracks": [
         {"position": "1", "title": "この空を飛べたら", "songId": "この空を飛べたら"},
         {"position": "2", "title": "地上の星", "songId": "地上の星"},
@@ -2764,9 +2921,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2004-12-23",
+      "price": ["DVD 2,200円（税込）"],
       "cover": "66c6d1dd7a57bdba60c35ab2.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/58b/13c30c3e4de070ef3e45a09bc4954.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-10003"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-10003", "https://www.yamahamusic.co.jp/s/ymc/discography/34"],
       "tracks": [
         {"position": "1", "title": "歌姫", "songId": "歌姫"},
         {"position": "2", "title": "銀の龍の背に乗って", "songId": "銀の龍の背に乗って"},
@@ -2795,9 +2953,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2004-12-15",
+      "price": ["DVD 7,700円（税込）"],
       "cover": "82170af285b0c40e54552384.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/3b9/fe85cd9352041c5df4a0686734c81.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-10002"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-10002", "https://www.yamahamusic.co.jp/s/ymc/discography/35"],
       "tracks": [
         {"position": "1", "title": "サヨナラ・コンニチハ", "songId": "サヨナラ・コンニチハ"},
         {"position": "2", "title": "線路の外の風景", "songId": "線路の外の風景"},
@@ -2849,9 +3008,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2004-11-17",
+      "price": ["CD 3,300円（税込）"],
       "cover": "207dac033928b3126e5335dd.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/a3c/25bb23ad24bef85d3b4f36e7916d2.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10010", "https://miyukimeguri.jp/works/al-32"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10010", "https://miyukimeguri.jp/works/al-32", "https://www.yamahamusic.co.jp/s/ymc/discography/36"],
       "tracks": [
         {"position": "1", "title": "あぶな坂", "songId": "あぶな坂", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "わかれうた", "songId": "わかれうた", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -3031,9 +3191,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2003-12-03",
+      "price": ["DVD 4,180円（税込）"],
       "cover": "cde0e4a7adf464e5f0d8b439.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/6ab/f85a0442ad52306efab9ff555bb67.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00008"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00008", "https://www.yamahamusic.co.jp/s/ymc/discography/41"],
       "tracks": [
         {"position": "1", "title": "二隻(そう)の舟", "songId": "二隻の舟", "note": "95年「夜会展」より"},
         {"position": "2", "title": "ふたりは", "songId": "ふたりは", "note": "「夜会1990」より"},
@@ -3048,7 +3209,8 @@
         {"position": "11", "title": "六花", "songId": "六花", "note": "「夜会Vol.11 ウィンター・ガーデン」より"},
         {"position": "12", "title": "街路樹", "songId": "街路樹", "note": "「夜会Vol.12 ウィンター・ガーデン」より"},
         {"position": "13", "title": "氷脈", "songId": "氷脈", "note": "「夜会Vol.12 ウィンター・ガーデン」より"},
-        {"position": "14", "title": "記憶", "songId": "記憶", "note": "「夜会Vol.12 ウィンター・ガーデン」より"}
+        {"position": "14", "title": "記憶", "songId": "記憶", "note": "「夜会Vol.12 ウィンター・ガーデン」より"},
+        {"position": "特典-01", "title": "夜会オフショット・ギャラリー", "note": "特典映像"}
       ]
     },
     {
@@ -3085,9 +3247,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2003-11-19",
+      "price": ["CD 3,300円（税込）"],
       "cover": "544639c2ff2b7b226f72133b.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/934/f761fe3e44a684b2583bfad7980dd.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00044", "https://miyukimeguri.jp/works/al-31"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00044", "https://miyukimeguri.jp/works/al-31", "https://www.yamahamusic.co.jp/s/ymc/discography/42"],
       "tracks": [
         {"position": "1", "title": "銀の龍の背に乗って", "songId": "銀の龍の背に乗って", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "恋とはかぎらない", "songId": "恋とはかぎらない", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -3288,9 +3451,10 @@
       "artist": "中島みゆき",
       "category": "single",
       "date": "2003-07-23",
+      "price": ["CD 1,100円（税込）"],
       "cover": "05d3dcfd2b7a5761e9b439d8.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/708/f043af3103175b6d9271dd0c1dfad.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCDW-00014", "https://miyukimeguri.jp/works/work-ddd252474ea3"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCDW-00014", "https://miyukimeguri.jp/works/work-ddd252474ea3", "https://www.yamahamusic.co.jp/s/ymc/discography/43"],
       "tracks": [
         {"position": "1", "title": "銀の龍の背に乗って", "songId": "銀の龍の背に乗って", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "恋文", "songId": "恋文", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -3514,9 +3678,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2002-10-23",
+      "price": ["CD 3,300円（税込）"],
       "cover": "104373faaf79b1c5dc897e09.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/f9b/8fee19c9bffb08684aba74641670f.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00039", "https://miyukimeguri.jp/works/al-30"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00039", "https://miyukimeguri.jp/works/al-30", "https://www.yamahamusic.co.jp/s/ymc/discography/44"],
       "tracks": [
         {"position": "1", "title": "陽紡ぎ唄", "songId": "陽紡ぎ唄", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "シャングリラ", "songId": "シャングリラ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -3633,9 +3798,10 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "2002-04-17",
+      "price": ["CD 3,080円（税込）"],
       "cover": "d571ef8a4efadc26ccaf5cad.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/a88/b20449ab4adf4c192b5599bbef66c.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00037", "https://miyukimeguri.jp/works/work-87bedd4e219a"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00037", "https://miyukimeguri.jp/works/work-87bedd4e219a", "https://www.yamahamusic.co.jp/s/ymc/discography/45"],
       "tracks": [
         {"position": "1", "title": "地上の星", "songId": "地上の星", "note": "NHK総合テレビ「プロジェクトX 挑戦者たち」主題歌", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "ヘッドライト・テールライト", "songId": "ヘッドライト・テールライト", "note": "NHK総合テレビ「プロジェクトX 挑戦者たち」エンディングテーマ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -3699,9 +3865,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2001-09-19",
+      "price": ["CD 3,300円（税込）"],
       "cover": "01b74caa71c0ac09788b22b4.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/25f/a16d76291b8aa70776e5ecce9d7ae.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00029", "https://miyukimeguri.jp/works/al-29"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00029", "https://miyukimeguri.jp/works/al-29", "https://www.yamahamusic.co.jp/s/ymc/discography/47"],
       "tracks": [
         {"position": "1", "title": "囁く雨", "songId": "囁く雨", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "相席", "songId": "相席", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -3784,9 +3951,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "2000-11-15",
+      "price": ["CD 3,300円（税込）"],
       "cover": "29caca37f3b8646ef6970795.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/a40/6e1516509f215b7672d3ec73bdf31.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00002", "https://miyukimeguri.jp/works/al-28"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00002", "https://miyukimeguri.jp/works/al-28", "https://www.yamahamusic.co.jp/s/ymc/discography/48"],
       "tracks": [
         {"position": "1", "title": "地上の星", "songId": "地上の星", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "帰省", "songId": "帰省", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -3845,9 +4013,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "2000-08-02",
+      "price": ["DVD（2005年発売） 4,180円（税込）"],
       "cover": "46463e79f8c83e56a4234dd9.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/d58/c9426762878bc882f93464b3c204e.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-10007"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-10007", "https://www.yamahamusic.co.jp/s/ymc/discography/31"],
       "tracks": [
         {"position": "1", "title": "トーキョー迷子", "songId": "トーキョー迷子"},
         {"position": "2", "title": "夜を往(ゆ)け", "songId": "夜を往け"},
@@ -3868,9 +4037,10 @@
       "artist": "中島みゆき",
       "category": "single",
       "date": "2000-07-19",
+      "price": ["CD 1,100円（税込）"],
       "cover": "619d9aa7310c22d1b04a8368.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/e1e/06030fb675b1af1e8ff646ee89eb2.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCDW-00001", "https://miyukimeguri.jp/works/work-f52958323f5d"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCDW-00001", "https://miyukimeguri.jp/works/work-f52958323f5d", "https://www.yamahamusic.co.jp/s/ymc/discography/49"],
       "tracks": [
         {"position": "1", "title": "地上の星", "songId": "地上の星", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "ヘッドライト・テールライト", "songId": "ヘッドライト・テールライト", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -3914,9 +4084,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "1999-12-01",
+      "price": ["DVD（2004年発売） 7,700円（税込）"],
       "cover": "ed72d6b4eedc10b62e4c4fb0.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/ceb/77b39fcfc0e6eeb08f36573cb898c.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-10001"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-10001", "https://www.yamahamusic.co.jp/s/ymc/discography/38"],
       "tracks": [
         {"position": "1", "title": "故国", "songId": "故国", "note": "Inst."},
         {"position": "2", "title": "夢を叶えて", "songId": "夢を叶えて"},
@@ -3973,9 +4144,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1999-11-03",
+      "price": ["再発盤CD 3,190円（税込）"],
       "cover": "9c0e5ba5f32e472c8ab22dce.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/b45/43cdbfc6958e120b4bb61e089d18a.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00032", "https://miyukimeguri.jp/works/al-27"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00032", "https://miyukimeguri.jp/works/al-27", "https://www.yamahamusic.co.jp/s/ymc/discography/307"],
       "tracks": [
         {"position": "1", "title": "１人で生まれて来たのだから", "songId": "１人で生まれて来たのだから", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "紅い河", "songId": "紅い河", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -3994,9 +4166,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1999-11-03",
+      "price": ["再発盤CD 3,190円（税込）"],
       "cover": "8aaa45e7272d22e4bd6d06e5.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/2d8/6201ae9b22cc26f84a8c3f36c73c8.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00031", "https://miyukimeguri.jp/works/al-26"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00031", "https://miyukimeguri.jp/works/al-26", "https://www.yamahamusic.co.jp/s/ymc/discography/306"],
       "tracks": [
         {"position": "1", "title": "竹の歌", "songId": "竹の歌", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "NEVER CRY OVER SPILT MILK", "songId": "NEVER_CRY_OVER_SPILT_MILK", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -4146,9 +4319,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1998-03-18",
+      "price": ["再発盤CD 3,190円（税込）"],
       "cover": "db5a8551890053f45b9ddea9.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/0f6/cc4bd4e221c6201fff145de9d1c91.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00028", "https://miyukimeguri.jp/works/al-25"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00028", "https://miyukimeguri.jp/works/al-25", "https://www.yamahamusic.co.jp/s/ymc/discography/304"],
       "tracks": [
         {"position": "1", "title": "わたしの子供になりなさい", "songId": "わたしの子供になりなさい", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三 David Campbell"},
         {"position": "2", "title": "下町の上、山の手の下", "songId": "下町の上、山の手の下", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -4381,9 +4555,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "1997-11-19",
+      "price": ["DVD（2000年発売） 9,900円（税込）"],
       "cover": "bfc66904bd442d45d4e0cfc2.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/b44/bbb74b79560035b78cb96ebb96ef2.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00007"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00007", "https://www.yamahamusic.co.jp/s/ymc/discography/241"],
       "tracks": [
         {"position": "1", "title": "誰だってナイフになれる", "songId": "誰だってナイフになれる"},
         {"position": "2", "title": "エコー", "songId": "エコー"},
@@ -4452,6 +4627,7 @@
       "artist": "中島みゆき",
       "category": "other",
       "date": "1997-10-17",
+      "price": ["7,800円（税別）"],
       "cover": "ac2fbce0eeaf1e264e366742.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/839/d1994e8766872a497e8729b7e91f5.jpg",
       "partialTracklist": true,
@@ -4632,9 +4808,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "1996-11-07",
+      "price": ["DVD（2000年発売） 8,800円（税込）"],
       "cover": "1967e28396089307ae4c018f.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/fcf/a922c988ed00aca3c867ccd56e552.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00006"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00006", "https://www.yamahamusic.co.jp/s/ymc/discography/240"],
       "tracks": [
         {"position": "1", "title": "LAST SCENE", "songId": "LAST_SCENE", "note": "Inst."},
         {"position": "2", "title": "TOURIST", "songId": "TOURIST"},
@@ -4684,9 +4861,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1996-10-18",
+      "price": ["再発盤CD 3,190円（税込）"],
       "cover": "398655b8f0225253dc19340c.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/af2/d0b023e5ace6117d016fa7544f4b4.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00027", "https://miyukimeguri.jp/works/al-24"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00027", "https://miyukimeguri.jp/works/al-24", "https://www.yamahamusic.co.jp/s/ymc/discography/303"],
       "tracks": [
         {"position": "1", "title": "旅人のうた", "songId": "旅人のうた", "note": "2nd Version", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "伝説", "songId": "伝説", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -4722,9 +4900,10 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "1996-03-21",
+      "price": ["再発盤CD 3,190円（税込）"],
       "cover": "a3aaf05d1efb2a71876925ea.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/243/0e927f909bc6f2d1b6beda4ffe472.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00034", "https://miyukimeguri.jp/works/work-95d4be860fd5", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba040.shtml"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00034", "https://miyukimeguri.jp/works/work-95d4be860fd5", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba040.shtml", "https://www.yamahamusic.co.jp/s/ymc/discography/46"],
       "tracks": [
         {"position": "1", "title": "空と君のあいだに", "songId": "空と君のあいだに", "note": "シングル・バージョン", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "悪女", "songId": "悪女", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
@@ -4762,9 +4941,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "1995-11-01",
+      "price": ["DVD（2000年発売） 8,800円（税込）"],
       "cover": "7efdbc097ceec5c66d40edb4.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/305/8c8e4932d4f9a500806eae180e6cd.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00005"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00005", "https://www.yamahamusic.co.jp/s/ymc/discography/237"],
       "tracks": [
         {"position": "1", "title": "思い出させてあげる", "songId": "思い出させてあげる", "note": "Inst."},
         {"position": "2", "title": "怜子", "songId": "怜子"},
@@ -4803,9 +4983,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1995-10-20",
+      "price": ["再発盤CD 3,190円（税込）"],
       "cover": "f4ba981d1552040e731a54fa.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/a9e/a6237eebda35f9276450651ef90d1.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00026", "https://miyukimeguri.jp/works/al-23"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00026", "https://miyukimeguri.jp/works/al-23", "https://www.yamahamusic.co.jp/s/ymc/discography/300"],
       "tracks": [
         {"position": "1", "title": "二隻(そう)の舟", "songId": "二隻の舟", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "思い出させてあげる", "songId": "思い出させてあげる", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -4925,9 +5106,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "1994-11-02",
+      "price": ["DVD（2000年発売） 8,800円（税込）"],
       "cover": "a687ef14839c297f952355de.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/b09/b557a66e379b9d6660ee519d9ff57.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00004"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00004", "https://www.yamahamusic.co.jp/s/ymc/discography/235"],
       "tracks": [
         {"position": "1", "title": "どこにいても", "songId": "どこにいても"},
         {"position": "2", "title": "雨が空を捨てる日は", "songId": "雨が空を捨てる日は"},
@@ -5013,9 +5195,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1994-10-21",
+      "price": ["再発盤CD 3,190円（税込）"],
       "cover": "591228835be0302a4e46d079.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/26a/f9e672239a2d1e3b7e6b910a32d70.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00025", "https://miyukimeguri.jp/works/al-22"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00025", "https://miyukimeguri.jp/works/al-22", "https://www.yamahamusic.co.jp/s/ymc/discography/297"],
       "tracks": [
         {"position": "1", "title": "空と君のあいだに", "songId": "空と君のあいだに", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三 David Campbell"},
         {"position": "2", "title": "もう桟橋に灯りは点らない", "songId": "もう桟橋に灯りは点らない", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -5113,9 +5296,10 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "1994-04-21",
+      "price": ["再発盤CD 3,850円（税込）"],
       "cover": "671559fb8e7ae89832f139b2.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/225/8adb1f7f3d55fc9f3a8a1a9c13818.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10005-6", "https://miyukimeguri.jp/works/work-48f7379c4feb"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10005-6", "https://miyukimeguri.jp/works/work-48f7379c4feb", "https://www.yamahamusic.co.jp/s/ymc/discography/40"],
       "tracks": [
         {"position": "T-01", "title": "時代", "songId": "時代", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "T-02", "title": "最後の女神", "songId": "最後の女神", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -5185,9 +5369,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "1993-11-03",
+      "price": ["DVD（2000年発売） 8,800円（税込）"],
       "cover": "b3f25de7669566b88851bf9b.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/36f/9c0c28ee08d7f215e3ad6a22bd91e.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00003"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00003", "https://www.yamahamusic.co.jp/s/ymc/discography/232"],
       "tracks": [
         {"position": "1", "title": "インストゥルメンタル「金環蝕」", "songId": "インストゥルメンタル「金環蝕」"},
         {"position": "2", "title": "C.Q.", "songId": "C.Q."},
@@ -5223,9 +5408,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1993-10-21",
+      "price": ["再発盤CD 3,190円（税込）"],
       "cover": "956ce0b80be08cd61bf27d04.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/3f6/176f4f4abcd2f93b1a6b677398342.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00024", "https://miyukimeguri.jp/works/al-21"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00024", "https://miyukimeguri.jp/works/al-21", "https://www.yamahamusic.co.jp/s/ymc/discography/295"],
       "tracks": [
         {"position": "1", "title": "時代", "songId": "時代", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三 David Campbell"},
         {"position": "2", "title": "風の姿", "songId": "風の姿", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "倉田信雄"},
@@ -5428,9 +5614,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "1992-10-21",
+      "price": ["DVD（2000年発売） 7,150円（税込）"],
       "cover": "383e71c443de08f98657420f.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/05e/fe131b493488b159ad8b2e2f3baea.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00002"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00002", "https://www.yamahamusic.co.jp/s/ymc/discography/231"],
       "tracks": [
         {"position": "1", "title": "涙-Made in tears-", "songId": "涙─Made_in_tears─"},
         {"position": "2", "title": "トーキョー迷子", "songId": "トーキョー迷子"},
@@ -5466,9 +5653,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1992-10-07",
+      "price": ["再発盤CD 3,190円（税込）"],
       "cover": "70b8ebbb7b01582f7b49f01a.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/50b/0de138b69fac7676d41e7a6f2c56d.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00023", "https://miyukimeguri.jp/works/al-20"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00023", "https://miyukimeguri.jp/works/al-20", "https://www.yamahamusic.co.jp/s/ymc/discography/290"],
       "tracks": [
         {"position": "1", "title": "EAST ASIA", "songId": "EAST_ASIA", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三 David Campbell"},
         {"position": "2", "title": "やばい恋", "songId": "やばい恋", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -5574,9 +5762,10 @@
       "artist": "中島みゆき",
       "category": "video",
       "date": "1991-11-07",
+      "price": ["DVD（2000年発売） 5,500円（税込）"],
       "cover": "0829321a651e1d432c6ff990.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/6b5/5eab2887b41d3ff01a0230d191f51.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00001"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCBW-00001", "https://www.yamahamusic.co.jp/s/ymc/discography/230"],
       "tracks": [
         {"position": "1", "title": "二隻(そう)の舟", "songId": "二隻の舟"},
         {"position": "2", "title": "彼女によろしく", "songId": "彼女によろしく"},
@@ -5602,9 +5791,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1991-10-23",
+      "price": ["再発盤CD 3,190円（税込）"],
       "cover": "c35b7143eeee6fb9a53da769.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/acc/bd1036d0b090fd5da380ea467f4f3.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00022", "https://miyukimeguri.jp/works/al-19"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00022", "https://miyukimeguri.jp/works/al-19", "https://www.yamahamusic.co.jp/s/ymc/discography/289"],
       "tracks": [
         {"position": "1", "title": "C.Q.", "songId": "C.Q.", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "おだやかな時代", "songId": "おだやかな時代", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -5773,9 +5963,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1990-06-13",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "e980962eee887203f628ff33.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/22e/077032c0fc2cd04d5cbbcad116061.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00021", "https://miyukimeguri.jp/works/al-18"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00021", "https://miyukimeguri.jp/works/al-18", "https://www.yamahamusic.co.jp/s/ymc/discography/287"],
       "tracks": [
         {"position": "1", "title": "夜を往(ゆ)け", "songId": "夜を往け", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "ふたつの炎", "songId": "ふたつの炎", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -5873,9 +6064,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1989-11-15",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "4071c86ab0dacd812bbd831b.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/acd/ff0187c669e208065e9b70420176e.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00020", "https://miyukimeguri.jp/works/al-17"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00020", "https://miyukimeguri.jp/works/al-17", "https://www.yamahamusic.co.jp/s/ymc/discography/286"],
       "tracks": [
         {"position": "1", "title": "黄砂に吹かれて", "songId": "黄砂に吹かれて", "lyricist": "中島みゆき", "composer": "後藤次利", "arranger": "瀬尾一三"},
         {"position": "2", "title": "肩幅の未来", "songId": "肩幅の未来", "lyricist": "中島みゆき", "composer": "筒美京平", "arranger": "瀬尾一三"},
@@ -5987,9 +6179,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1988-11-16",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "91910a658930d7a31ee00662.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/793/4bc9d24aac1321640f87493a3867a.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00019", "https://miyukimeguri.jp/works/al-16"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00019", "https://miyukimeguri.jp/works/al-16", "https://www.yamahamusic.co.jp/s/ymc/discography/283"],
       "tracks": [
         {"position": "1", "title": "野ウサギのように", "songId": "野ウサギのように", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
         {"position": "2", "title": "ふらふら", "songId": "ふらふら", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "瀬尾一三"},
@@ -6161,9 +6354,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1988-03-16",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "1258c13c05968a386e0b6d27.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/10f/a54745cf1e717712d07ccbf0e9d0f.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00018", "https://miyukimeguri.jp/works/al-15"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00018", "https://miyukimeguri.jp/works/al-15", "https://www.yamahamusic.co.jp/s/ymc/discography/282"],
       "tracks": [
         {"position": "1", "title": "湾岸24時", "songId": "湾岸24時", "lyricist": "中島みゆき", "composer": "椎名和夫", "arranger": "椎名和夫"},
         {"position": "2", "title": "御機嫌如何", "songId": "御機嫌如何", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "椎名和夫"},
@@ -6238,9 +6432,10 @@
       "artist": "中島みゆき",
       "category": "compilation",
       "date": "1987-08-21",
+      "price": ["再発盤CD 4,950円（税込）"],
       "cover": "b862372821e801865e7d9afd.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/497/f3f6f9770ba90615cb4363852e502.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10002-4", "https://miyukimeguri.jp/works/work-5bdb02bf7cdf", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba038.shtml"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10002-4", "https://miyukimeguri.jp/works/work-5bdb02bf7cdf", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba038.shtml", "https://www.yamahamusic.co.jp/s/ymc/discography/39"],
       "tracks": [
         {"position": "T-01", "title": "やまねこ", "songId": "やまねこ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "船山基紀"},
         {"position": "T-02", "title": "シーサイド・コーポラス", "songId": "シーサイド・コーポラス", "lyricist": "中島みゆき", "composer": "中島みゆき"},
@@ -6312,9 +6507,10 @@
       "artist": "中島みゆき",
       "category": "live",
       "date": "1987-02-21",
+      "price": ["CD（2008年発売） 3,190円（税込）"],
       "cover": "76f1965292891ec398f5b898.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/05d/f653d99fc633cf988ab62f024bd29.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10093", "https://miyukimeguri.jp/works/work-2b48c0162dd7"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-10093", "https://miyukimeguri.jp/works/work-2b48c0162dd7", "https://www.yamahamusic.co.jp/s/ymc/discography/487"],
       "tracks": [
         {"position": "1", "title": "片想'86", "songId": "片想", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "椎名和夫"},
         {"position": "2", "title": "狼になりたい", "songId": "狼になりたい", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "椎名和夫"},
@@ -6402,9 +6598,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1986-11-12",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "d43f16e86730adaad0a94727.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/ce7/1e4f2f2ac895944546c8e55dda4b8.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00017", "https://miyukimeguri.jp/works/al-14"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00017", "https://miyukimeguri.jp/works/al-14", "https://www.yamahamusic.co.jp/s/ymc/discography/281"],
       "tracks": [
         {"position": "1", "title": "あたいの夏休み", "songId": "あたいの夏休み", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "後藤次利"},
         {"position": "2", "title": "最悪", "songId": "最悪", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "久石譲"},
@@ -6575,9 +6772,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1985-11-07",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "6f43120bccbf2ecb47cbe21a.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/749/ff8524cc2bc74ae4f60cfe215659d.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00016", "https://miyukimeguri.jp/works/al-13"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00016", "https://miyukimeguri.jp/works/al-13", "https://www.yamahamusic.co.jp/s/ymc/discography/280"],
       "tracks": [
         {"position": "1", "title": "極楽通りへいらっしゃい", "songId": "極楽通りへいらっしゃい", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "後藤次利"},
         {"position": "2", "title": "あしたバーボンハウスで", "songId": "あしたバーボンハウスで", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "後藤次利"},
@@ -6695,9 +6893,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1985-04-17",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "a6718514982fb6912d551335.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/9db/f8d7f694e26c676c8d355cc9c21af.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00015", "https://miyukimeguri.jp/works/al-12", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba058.shtml"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00015", "https://miyukimeguri.jp/works/al-12", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba058.shtml", "https://www.yamahamusic.co.jp/s/ymc/discography/279"],
       "tracks": [
         {"position": "1", "title": "ひとりぽっちで踊らせて", "songId": "ひとりぽっちで踊らせて", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "チト河内"},
         {"position": "2", "title": "すずめ", "songId": "すずめ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "告井延隆"},
@@ -6752,9 +6951,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1984-10-24",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "0541c7710e8955237bc4c9bd.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/746/ae1e223c8bfe73b0eecb17ebba724.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00014", "https://miyukimeguri.jp/works/al-11"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00014", "https://miyukimeguri.jp/works/al-11", "https://www.yamahamusic.co.jp/s/ymc/discography/278"],
       "tracks": [
         {"position": "1", "title": "僕は青い鳥", "songId": "僕は青い鳥", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "小野崎孝輔"},
         {"position": "2", "title": "幸福論", "songId": "幸福論", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "小野崎孝輔"},
@@ -7115,9 +7315,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1983-03-05",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "33ff7a2ec4c323b521d9fd25.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/743/107a8208beb7c8690e5b037ceb7e2.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00013", "https://miyukimeguri.jp/works/al-10"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00013", "https://miyukimeguri.jp/works/al-10", "https://www.yamahamusic.co.jp/s/ymc/discography/274"],
       "tracks": [
         {"position": "1", "title": "この世に二人だけ", "songId": "この世に二人だけ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "中島みゆき"},
         {"position": "2", "title": "夏土産", "songId": "夏土産", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "中島みゆき"},
@@ -7374,9 +7575,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1982-03-21",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "20aac2a4b156f2ae448b255e.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/cc4/fa63cea3e18a9f0011b8906ab65d3.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00012", "https://miyukimeguri.jp/works/al-09"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00012", "https://miyukimeguri.jp/works/al-09", "https://www.yamahamusic.co.jp/s/ymc/discography/273"],
       "tracks": [
         {"position": "1", "title": "悪女", "songId": "悪女", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "後藤次利"},
         {"position": "2", "title": "傾斜", "songId": "傾斜", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "後藤次利"},
@@ -7549,9 +7751,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1981-03-05",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "164a4c75ab0146ebf004b201.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/4af/63a3f01f71b89615636dc6d77bf8f.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00011", "https://miyukimeguri.jp/works/al-08"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00011", "https://miyukimeguri.jp/works/al-08", "https://www.yamahamusic.co.jp/s/ymc/discography/272"],
       "tracks": [
         {"position": "1", "title": "あした天気になれ", "songId": "あした天気になれ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "星勝"},
         {"position": "2", "title": "あなたが海を見ているうちに", "songId": "あなたが海を見ているうちに", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "安田裕美"},
@@ -7635,9 +7838,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1980-04-05",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "b50388ea37b2afbd4c05f2cf.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/27d/dfd12f6315c3f6652bc57fee643c5.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00010", "https://miyukimeguri.jp/works/al-07"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00010", "https://miyukimeguri.jp/works/al-07", "https://www.yamahamusic.co.jp/s/ymc/discography/271"],
       "tracks": [
         {"position": "1", "title": "うらみ・ます", "songId": "うらみ・ます", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "後藤次利"},
         {"position": "2", "title": "泣きたい夜に", "songId": "泣きたい夜に", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "後藤次利"},
@@ -7669,9 +7873,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1979-11-21",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "c97bfd2b89160a015da5afee.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/b10/2e3b16a84e33113f990b742cf1bab.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00009", "https://miyukimeguri.jp/works/al-06", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba027.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba030.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba040.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba080.shtml"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00009", "https://miyukimeguri.jp/works/al-06", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba027.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba030.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba040.shtml", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba080.shtml", "https://www.yamahamusic.co.jp/s/ymc/discography/270"],
       "tracks": [
         {"position": "1", "title": "あばよ", "songId": "あばよ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "後藤次利"},
         {"position": "2", "title": "髪", "songId": "髪", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "福井崚"},
@@ -7801,9 +8006,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1979-03-21",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "ed00b237961a7f71e3afd6ad.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/7e5/bc425048ef01507c1cac0cbeb6819.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00008", "https://miyukimeguri.jp/works/al-05"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00008", "https://miyukimeguri.jp/works/al-05", "https://www.yamahamusic.co.jp/s/ymc/discography/268"],
       "tracks": [
         {"position": "1", "title": "裸足で走れ", "songId": "裸足で走れ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "石川鷹彦"},
         {"position": "2", "title": "タクシードライバー", "songId": "タクシー_ドライバー", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "福井崚"},
@@ -8079,9 +8285,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1978-04-10",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "76863859ef9719954968ccd4.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/7c2/faa2e4d5c29ba96caf79be15b057d.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00007", "https://miyukimeguri.jp/works/al-04"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00007", "https://miyukimeguri.jp/works/al-04", "https://www.yamahamusic.co.jp/s/ymc/discography/266"],
       "tracks": [
         {"position": "1", "title": "元気ですか", "songId": "「元気ですか」", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "吉野金次"},
         {"position": "2", "title": "怜子", "songId": "怜子", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "吉野金次・福井崚"},
@@ -8333,9 +8540,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1977-06-25",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "aa40609c4322e87ac611fcd3.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/2c0/8f0de123aee4363a90f07f716aaed.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00006", "https://miyukimeguri.jp/works/al-03", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba048.shtml"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00006", "https://miyukimeguri.jp/works/al-03", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba048.shtml", "https://www.yamahamusic.co.jp/s/ymc/discography/264"],
       "tracks": [
         {"position": "1", "title": "遍路", "songId": "遍路", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "吉野金次"},
         {"position": "2", "title": "店の名はライフ", "songId": "店の名はライフ", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "吉野金次・福井崚"},
@@ -8368,9 +8576,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1976-10-25",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "6cba5cde45d9d45319d78aa2.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/ba0/0c6704e84635c02b7351f10c7af4d.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00005", "https://miyukimeguri.jp/works/al-02", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba024.shtml"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00005", "https://miyukimeguri.jp/works/al-02", "https://web.archive.org/web/20240922005514id_/http://miyuki-lab.jp/disco/song/ba024.shtml", "https://www.yamahamusic.co.jp/s/ymc/discography/262"],
       "tracks": [
         {"position": "1", "title": "雨が空を捨てる日は", "songId": "雨が空を捨てる日は", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "エジソン"},
         {"position": "2", "title": "彼女の生き方", "songId": "彼女の生き方", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "エジソン"},
@@ -8458,9 +8667,10 @@
       "artist": "中島みゆき",
       "category": "album",
       "date": "1976-04-25",
+      "price": ["再発盤CD 2,970円（税込）"],
       "cover": "6a252f87814580dcae61c4e1.jpg",
       "coverSource": "https://www.miyuki.jp/images/34/4ca/94e7ee97a2a308a44ff730d9a4860.jpg",
-      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00004", "https://miyukimeguri.jp/works/al-01"],
+      "sources": ["https://www.miyuki.jp/s/y10/discography/YCCW-00004", "https://miyukimeguri.jp/works/al-01", "https://www.yamahamusic.co.jp/s/ymc/discography/259"],
       "tracks": [
         {"position": "1", "title": "あぶな坂", "songId": "あぶな坂", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "西崎進"},
         {"position": "2", "title": "あたしのやさしい人", "songId": "あたしのやさしい人", "lyricist": "中島みゆき", "composer": "中島みゆき", "arranger": "西崎進"},

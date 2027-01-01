@@ -81,13 +81,15 @@ class StringService {
   }
 
   //judge the matched song in searching system
-  static bool judgeSearchSongMatched(String query, String song) {
+  /// [kana] 是歌名的讀音，用假名也能找到
+  static bool judgeSearchSongMatched(String query, String song,
+      {String? kana}) {
     bool matched = false;
     String queryString = StringService.katakanaToHiragana(
         StringService.fullwidthToHalfwidth(query.trim().toLowerCase()));
     String songString = StringService.fullwidthToHalfwidth(
         StringService.katakanaToHiragana(
-            StringService.dashToSpace(song.toLowerCase())));
+            StringService.dashToSpace('$song\n${kana ?? ''}'.toLowerCase())));
     List<String> queryList = queryString.split(' ');
 
     for (var query in queryList) {
@@ -111,6 +113,10 @@ class StringService {
 
     return matched;
   }
+
+  /// 歌名後面的括號就是讀音時（「根雪（ねゆき）」），只留前面的歌名
+  static String withoutKana(String title, String kana) =>
+      title.replaceFirst(RegExp('[（(]${RegExp.escape(kana)}[）)]\$'), '');
 
   //Song Name
   static String dashToSpace(String originalString) {

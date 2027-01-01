@@ -525,11 +525,12 @@ def write_releases(site, releases, songs):
         first = "、".join(dict.fromkeys(track["title"] for track in tracks[:6]))
         site.write(
             path, f"{name}曲目・発売日｜{kind}",
-            f"{name}（{item['date']}発売、{kind}）の収録曲一覧。{first}など{len(tracks)}トラック。作詞・作曲・編曲も掲載。",
+            f"{name}（{item['date']}発売、{kind}）の収録曲一覧。{first}など{sum('特典' not in track['position'] for track in tracks)}トラック。作詞・作曲・編曲も掲載。",
             f'{breadcrumb(("作品", "/#releases"))}<h1>{escape(item["title"])}</h1><dl class="facts">'
             f'<dt>アーティスト</dt><dd>{escape(item["artist"])}</dd><dt>種類</dt><dd>{kind}</dd>'
             f'<dt>発売日</dt><dd><time datetime="{item["date"]}">{item["date"]}</time></dd>'
-            f'<dt>出典</dt><dd><a href="{escape(official)}">公式情報を見る</a></dd></dl>'
+            + (f'<dt>価格</dt><dd>{"<br>".join(map(escape, item["price"]))}</dd>' if item.get("price") else "")
+            + f'<dt>出典</dt><dd><a href="{escape(official)}">公式情報を見る</a></dd></dl>'
             + section("収録曲", partial + table(("No.", "曲名", "作詞 / 作曲", "編曲"), track_rows, "numbered")),
             [breadcrumb_ld((item["title"], path))],
         )
@@ -662,9 +663,17 @@ def write_songs(site, songs, included, performed, staged, concerts, yakais, live
     """released：每首歌在全部資料（含不公開條目）中最早的發售日。"""
     concert_info = dict(concerts)
     yakai_info = {yakai_id: (name, items) for yakai_id, name, items in yakais}
+    readings = json.loads((ROOT / "assets/song_kana.json").read_text(encoding="utf-8"))
     for song in songs:
         path = song_path(song)
         name = song_name(song)
+        kana = readings.get(song, "")
+        heading = f"<h1>{escape(name)}</h1>"
+        if kana:
+            # 歌名後面的括號就是讀音時（「根雪（ねゆき）」），只留前面的歌名
+            name = re.sub(f"[（(]{re.escape(kana)}[）)]$", "", name)
+            short = " short" if len(name) <= 10 else ""
+            heading = f'<div class="song-title{short}"><h1>{escape(name)}</h1><p>{escape(kana)}</p></div>'
         entries = included.get(song, [])
         shows = performed.get(song, [])
         stages = staged.get(song, [])
@@ -707,6 +716,8 @@ def write_songs(site, songs, included, performed, staged, concerts, yakais, live
         ]
         note = MEMBER_NOTE.format("ログインすると、この曲の歌詞やファンのコメントを見られます。", escape(login_url(path)))
         json_ld = {"@type": "MusicComposition", "name": name, "url": ORIGIN + path}
+        if kana:
+            json_ld["alternateName"] = kana
         for key in ("lyricist", "composer"):
             if credit[key]:
                 json_ld[key] = {"@type": "Person", "name": credit[key]}
@@ -715,9 +726,9 @@ def write_songs(site, songs, included, performed, staged, concerts, yakais, live
         )))
         site.write(
             path, f"{name}｜中島みゆき {topics}",
-            f"中島みゆきの楽曲「{name}」。{''.join(f'{tie_up}。' for tie_up in tie_ups[:1])}{summary}。"
+            f"中島みゆきの楽曲「{name}」{f'（{kana}）' if kana else ''}。{''.join(f'{tie_up}。' for tie_up in tie_ups[:1])}{summary}。"
             + ("歌われた公演の曲順と前後の曲も掲載。" if shows or stages else "発売日・編曲・同じ作品のほかの曲も掲載。"),
-            f'{breadcrumb(("楽曲", "/#songs"))}<h1>{escape(name)}</h1>'
+            f'{breadcrumb(("楽曲", "/#songs"))}{heading}'
             f'<p class="lead">{escape("".join(story))}</p>'
             + (f'<dl class="facts">{facts}</dl>' if facts else "")
             + section("収録作品", table(("発売日", "作品", "種類", "編曲", "備考"), song_release_rows(entries), "dated"))

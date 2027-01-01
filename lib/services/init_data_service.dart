@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/services.dart';
 
 import '../class/MiyukiUser.dart';
 import '../l10n/l10n.dart';
@@ -35,6 +38,7 @@ class InitDataService {
     final results = await Future.wait<Object>([
       _loadMiyukiUser(user, isCurrentSession: isCurrentSession),
       RemoteConfigService().fetchAllSongs(),
+      _loadSongKana(),
     ]);
     if (!isCurrentSession()) return;
 
@@ -42,6 +46,17 @@ class InitDataService {
     final songs = results[1] as List<String>;
     _applyMiyukiUser(member);
     InitData.allSongs = songs;
+    InitData.songKana = results[2] as Map<String, String>;
+  }
+
+  static Future<Map<String, String>> _loadSongKana() async {
+    try {
+      final json = await rootBundle.loadString('assets/song_kana.json');
+      return Map<String, String>.from(jsonDecode(json));
+    } catch (_) {
+      // 讀不到讀音就只顯示歌名，不影響登入
+      return {};
+    }
   }
 
   static void clearWebAccountData() {

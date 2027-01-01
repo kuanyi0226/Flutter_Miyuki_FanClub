@@ -5,8 +5,10 @@ import '../class/MyDecoder.dart';
 import '../class/OtherLive.dart';
 import '../class/Song.dart';
 import '../l10n/app_localizations.dart';
+import '../materials/InitData.dart';
 import '../navigation/web_paths.dart';
 import '../services/string_service.dart';
+import '../widgets/KanaTitle.dart';
 import 'song_page.dart';
 
 class WebSongEntry extends StatefulWidget {
@@ -98,8 +100,15 @@ class _WebSongEntryState extends State<WebSongEntry> {
           }
           return Scaffold(
             appBar: AppBar(
-                title: Text(StringService.dashToSpace(widget.songId),
-                    maxLines: 2, overflow: TextOverflow.ellipsis)),
+                // 與歌曲頁的標題相同，載入完成時不會跳動
+                title: SizedBox(
+                  width: 230,
+                  child: KanaTitle(
+                    StringService.dashToSpace(widget.songId),
+                    kana: InitData.songKana[widget.songId],
+                    style: const TextStyle(fontSize: 18),
+                  ),
+                )),
             body: Center(
                 child: snapshot.connectionState != ConnectionState.done
                     ? const CircularProgressIndicator()

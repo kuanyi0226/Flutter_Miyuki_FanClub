@@ -71,4 +71,7 @@ class InitData {
     'y2019': '2019-01-30',
   };
   static List<String> allSongs = [];
+
+  /// 含漢字的歌名 → 整句讀音（assets/song_kana.json，新增歌曲時一併補上）
+  static Map<String, String> songKana = {};
 }

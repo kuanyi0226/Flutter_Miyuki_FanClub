@@ -35,7 +35,8 @@ class CustomSearchDelegate extends SearchDelegate {
     // show the match
     List<String> matchQuery = [];
     for (var song in InitData.allSongs) {
-      if (StringService.judgeSearchSongMatched(query, song)) {
+      if (StringService.judgeSearchSongMatched(query, song,
+          kana: InitData.songKana[song])) {
         matchQuery.add(song);
       }
     }
@@ -68,7 +69,8 @@ class CustomSearchDelegate extends SearchDelegate {
     // show the match
     List<String> matchQuery = [];
     for (var song in InitData.allSongs) {
-      if (StringService.judgeSearchSongMatched(query, song)) {
+      if (StringService.judgeSearchSongMatched(query, song,
+          kana: InitData.songKana[song])) {
         matchQuery.add(song);
       }
     }

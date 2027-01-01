@@ -26,6 +26,7 @@ import 'release_page.dart';
 import 'web_song_entry.dart';
 import '../class/Song.dart';
 import '../widgets/NetworkVideoPlayer.dart';
+import '../widgets/KanaTitle.dart';
 import '../widgets/RubyText.dart';
 import '../widgets/VideoPlayerWidget.dart';
 import 'package:project5_miyuki/l10n/app_localizations.dart';
@@ -1010,11 +1011,10 @@ class _SongPageState extends State<SongPage> with TickerProviderStateMixin {
       (Icons.lyrics, l10n.lyrics),
       (Icons.comment, l10n.comment),
     ];
-    final title = SelectableText(
+    final title = KanaTitle(
       StringService.dashToSpace(song!.name),
+      kana: InitData.songKana[song!.name],
       style: TextStyle(fontSize: 18),
-      minLines: 1,
-      maxLines: landscape ? 1 : 3,
     );
     void openSearch() =>
         showSearch(context: context, delegate: CustomSearchDelegate());
